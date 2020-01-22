@@ -2689,12 +2689,12 @@ static int handle_control_grab(vdr_input_plugin_t *this, const char *cmd)
 	printf_control(this, "GRAB %d 0\r\n", this->token);
       }
 
-      pthread_mutex_lock(&this->vdr_entry_lock);
-
-      if(data) {
-	free(data->data);
-	free(data);
+      if (data) {
+        free(data->data);
+        free(data);
       }
+
+      pthread_mutex_lock(&this->vdr_entry_lock);
 
       return CONTROL_OK;
     }
