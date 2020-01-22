@@ -1658,7 +1658,6 @@ static post_plugin_t *open_plugin(post_class_t *class_gen, int inputs,
 					 xine_video_port_t **video_target)
 {
   warp_plugin_t     *this     = calloc(1, sizeof(warp_plugin_t));
-  post_plugin_t     *this_gen = (post_plugin_t *) this;
   post_in_t         *input;
   post_out_t        *output;
   post_video_port_t *port;
@@ -1681,18 +1680,18 @@ static post_plugin_t *open_plugin(post_class_t *class_gen, int inputs,
     return NULL;
   }
   
-  _x_post_init(this_gen, 0, 1);
+  _x_post_init(&this->post, 0, 1);
   
-  port = _x_post_intercept_video_port(this_gen, video_target[0], &input, &output);
+  port = _x_post_intercept_video_port(&this->post, video_target[0], &input, &output);
   port->intercept_frame = intercept_frame_yuy;
   port->new_frame->draw = post_draw;
   input->xine_in.name   = "video";
   output->xine_out.name = "video (scaled)";
-  this_gen->xine_post.video_input[0] = &port->new_port;
+  this->post.xine_post.video_input[0] = &port->new_port;
 
-  this_gen->dispose = warp_dispose;
+  this->post.dispose = warp_dispose;
 
-  xine_list_push_back(this_gen->input, (void *)&input_param);
+  xine_list_push_back(this->post.input, (void *)&input_param);
 
   this->config.output_aspect  = 0.0; /* -> do not change aspect ratio */
   this->config.output_width   = 0;   /* -> do not change width */
@@ -1702,7 +1701,7 @@ static post_plugin_t *open_plugin(post_class_t *class_gen, int inputs,
   this->input_width  = 0; /* not known yet, triggers initialization later */
   this->input_height = 0;
 
-  return this_gen;
+  return &this->post;
 }
 
 /*
