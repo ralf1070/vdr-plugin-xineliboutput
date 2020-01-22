@@ -61,6 +61,9 @@ vo_driver_t *vo_frameoutput_init(void *handle, void (*cb)(void*, vo_frame_t*))
 {
   frameoutput_hook_t *this = calloc(1, sizeof(frameoutput_hook_t));
 
+  if (!this)
+    return NULL;
+
   this->h.vo.display_frame = display_frame;
 
   this->handle = handle;

@@ -93,6 +93,9 @@ vo_driver_t *osd_reorder_init(void)
 {
   osdreorder_hook_t *this = calloc(1, sizeof(osdreorder_hook_t));
 
+  if (!this)
+    return NULL;
+
   /* OSD interface */
   this->h.vo.overlay_blend    = osdreorder_overlay_blend;
   this->h.vo.overlay_end      = osdreorder_overlay_end;

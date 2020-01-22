@@ -59,19 +59,19 @@
 static void intercept_video_driver(xine_video_port_t *video_port)
 {
   vo_driver_t *osdscaler = osdscaler_init();
-  if (! wire_video_driver(video_port, osdscaler)) {
+  if (osdscaler && !wire_video_driver(video_port, osdscaler)) {
     LOGMSG("wire_video_driver() for osdscaler failed");
     osdscaler->dispose(osdscaler);
   }
 
   vo_driver_t *osdreorder = osd_reorder_init();
-  if (! wire_video_driver(video_port, osdreorder)) {
+  if (osdreorder && !wire_video_driver(video_port, osdreorder)) {
     LOGMSG("wire_video_driver() for osdreorder failed");
     osdreorder->dispose(osdreorder);
   }
 
   vo_driver_t *lastpts = vo_lastpts_init();
-  if (! wire_video_driver(video_port, lastpts)) {
+  if (lastpts && !wire_video_driver(video_port, lastpts)) {
     LOGMSG("wire_video_driver() for vo_lastpts failed");
     lastpts->dispose(lastpts);
   }
@@ -792,7 +792,7 @@ static int fe_xine_init(frontend_t *this_gen, const char *audio_driver,
   intercept_video_driver(this->video_port);
   if (this->frame_draw_cb) {
     vo_driver_t *frameoutput = vo_frameoutput_init(this, this->frame_draw_cb);
-    if (! wire_video_driver(this->video_port, frameoutput)) {
+    if (frameoutput && !wire_video_driver(this->video_port, frameoutput)) {
       LOGMSG("wire_video_driver() for frame output handler failed");
       frameoutput->dispose(frameoutput);
     }

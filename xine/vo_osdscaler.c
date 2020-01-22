@@ -130,6 +130,9 @@ static osd_data_t *osd_data_init(vo_overlay_t *ovl, osd_data_t *next,
 {
   osd_data_t *data = calloc(1, sizeof(osd_data_t));
 
+  if (!data)
+    return NULL;
+
   data->source = ovl;
   data->next   = next;
 
@@ -356,14 +359,18 @@ static vo_overlay_t *scale_overlay(osdscaler_hook_t *this, vo_frame_t *frame, vo
     /* not scaled found ? */
     if (!scaled) {
       LOGOSD("scaling OSD");
-      scaled = this->active_osds = osd_data_init(overlay, this->active_osds,
-                                                 this->factor_x, this->factor_y);
-      scaled->output_width  = this->output_width;
-      scaled->output_height = this->output_height;
+      scaled = osd_data_init(overlay, this->active_osds,
+                             this->factor_x, this->factor_y);
+      if (scaled) {
+        this->active_osds = scaled;
+        scaled->output_width  = this->output_width;
+        scaled->output_height = this->output_height;
+      }
     }
 
     /* override */
-    overlay = &scaled->ovl;
+    if (scaled)
+      overlay = &scaled->ovl;
   }
 
   return overlay;
@@ -470,6 +477,9 @@ static void osdscaler_dispose(vo_driver_t *self)
 vo_driver_t *osdscaler_init(void)
 {
   osdscaler_hook_t *this = calloc(1, sizeof(osdscaler_hook_t));
+
+  if (!this)
+    return NULL;
 
   /* OSD interface */
   this->h.vo.overlay_begin    = osdscaler_overlay_begin;

@@ -1253,6 +1253,9 @@ static demux_plugin_t *demux_xvdr_open_plugin (demux_class_t *class_gen,
     return NULL;
 
   this         = calloc(1, sizeof(demux_xvdr_t));
+  if (!this)
+    return NULL;
+
   this->stream = stream;
   this->input  = input;
 

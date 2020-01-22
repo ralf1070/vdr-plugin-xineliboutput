@@ -1988,6 +1988,9 @@ static input_plugin_t *fifo_class_get_instance (input_class_t *class_gen,
   fifo_input_plugin_t *slave = calloc(1, sizeof(fifo_input_plugin_t));
   void *vpmaster;
 
+  if (!slave)
+    return NULL;
+
   LOGDBG("fifo_class_get_instance");
 
   sscanf(data+15, "%p", &vpmaster);
@@ -5987,6 +5990,8 @@ static input_plugin_t *vdr_class_get_instance (input_class_t *class_gen,
   }
 
   this = calloc(1, sizeof(vdr_input_plugin_t));
+  if (!this)
+    return NULL;
 
   this->stream       = stream;
   this->mrl          = strdup(mrl); 
@@ -6152,6 +6157,8 @@ void *input_xvdr_init_class (xine_t *xine, void *data)
   }
 
   this = calloc(1, sizeof (vdr_input_class_t));
+  if (!this)
+    return NULL;
 
   this->xine   = xine;
 
