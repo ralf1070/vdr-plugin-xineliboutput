@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xineliboutput 1.1.0\n"
 "Report-Msgid-Bugs-To: <phintuka@users.sourceforge.net>\n"
-"POT-Creation-Date: 2018-02-15 12:25+0200\n"
+"POT-Creation-Date: 2020-01-22 11:52+0200\n"
 "PO-Revision-Date: 2011-07-10 02:27+0100\n"
 "Last-Translator: Diego Pierotto <vdr-italian@tiscali.it>\n"
 "Language-Team: Italian <vdr@linuxtv.org>\n"
@@ -18,17 +18,320 @@ msgstr ""
 "X-Poedit-Country: ITALY\n"
 "X-Poedit-SourceCharset: utf-8\n"
 
-msgid "Audio"
-msgstr "Audio"
+msgid "custom"
+msgstr "personalizza"
 
-msgid "Volume control"
-msgstr "Controllo volume"
+msgid "tiny"
+msgstr "molto piccolo"
+
+msgid "small"
+msgstr "piccolo"
+
+msgid "medium"
+msgstr "medio"
+
+msgid "large"
+msgstr "grande"
+
+msgid "huge"
+msgstr "enorme"
+
+msgid "automatic"
+msgstr "automatica"
+
+msgid "default"
+msgstr "predefinita"
+
+msgid "Pan&Scan"
+msgstr "Pan&Scan"
+
+msgid "CenterCutOut"
+msgstr "CenterCutOut"
+
+msgid "square"
+msgstr "quadrato"
+
+msgid "anamorphic"
+msgstr "anamorfico"
+
+msgid "DVB"
+msgstr "DVB"
+
+msgid "off"
+msgstr "spento"
+
+msgid "no audio"
+msgstr "niente audio"
+
+msgid "no video"
+msgstr "niente video"
+
+msgid "Off"
+msgstr "Spento"
+
+msgid "Goom"
+msgstr "Goom"
+
+msgid "Oscilloscope"
+msgstr "Oscilloscopio"
+
+msgid "FFT Scope"
+msgstr "Spettro FFT"
+
+msgid "FFT Graph"
+msgstr "Grafico FFT"
+
+msgid "Image"
+msgstr ""
+
+msgid "Mono 1.0"
+msgstr "Mono 1.0"
+
+msgid "Stereo 2.0"
+msgstr "Stereo 2.0"
+
+msgid "Headphones 2.0"
+msgstr "Cuffie 2.0"
+
+msgid "Stereo 2.1"
+msgstr "Stereo 2.1"
+
+msgid "Surround 3.0"
+msgstr "Surround 3.0"
+
+msgid "Surround 4.0"
+msgstr "Surround 4.0"
+
+msgid "Surround 4.1"
+msgstr "Surround 4.1"
+
+msgid "Surround 5.0"
+msgstr "Surround 5.0"
+
+msgid "Surround 5.1"
+msgstr "Surround 5.1"
+
+msgid "Surround 6.0"
+msgstr "Surround 6.0"
+
+msgid "Surround 6.1"
+msgstr "Surround 6.1"
+
+msgid "Surround 7.1"
+msgstr "Surround 7.1"
+
+msgid "Pass Through"
+msgstr "Pass Through"
+
+msgid "very large"
+msgstr "molto grande"
+
+msgid "Software"
+msgstr "Software"
 
 msgid "Hardware"
 msgstr "Hardware"
 
-msgid "Software"
-msgstr "Software"
+msgid "no"
+msgstr "no"
+
+msgid "grayscale"
+msgstr "scala di grigi"
+
+msgid "transparent"
+msgstr "trasparente"
+
+msgid "transparent grayscale"
+msgstr "scala di grigi trasparente"
+
+msgid "yes"
+msgstr "sì"
+
+msgid "nearest"
+msgstr "più vicino"
+
+msgid "bilinear"
+msgstr "bilineare"
+
+msgid "LUT8"
+msgstr ""
+
+msgid "TrueColor"
+msgstr ""
+
+msgid "video stream"
+msgstr "flusso video"
+
+msgid "none"
+msgstr "nessuno"
+
+msgid "nonref"
+msgstr "nessun riferimento"
+
+msgid "bidir"
+msgstr "bidirezionale"
+
+msgid "nonkey"
+msgstr "nessuna chiave"
+
+msgid "all"
+msgstr "tutti"
+
+msgid "Frontend initialization failed"
+msgstr "Inizializzazione frontend fallita"
+
+msgid "Server initialization failed"
+msgstr "Inizializzazione server fallita"
+
+msgid "Playlist"
+msgstr "Lista esecuzione"
+
+msgid "Button$Random"
+msgstr "Casuale"
+
+msgid "Button$Normal"
+msgstr "Normale"
+
+msgid "Button$Add files"
+msgstr "Aggiungi files"
+
+msgid "Button$Remove"
+msgstr "Rimuovi"
+
+msgid "Button$Mark"
+msgstr ""
+
+msgid "Queued to playlist"
+msgstr "Accoda alla lista esecuzione"
+
+msgid "Random play"
+msgstr "Riproduzione casuale"
+
+msgid "Normal play"
+msgstr "Riproduzione normale"
+
+msgid "DVD Menu"
+msgstr "Menu DVD"
+
+msgid "Exit DVD menu"
+msgstr "Esci dal menu DVD"
+
+msgid "DVD Root menu"
+msgstr "Menu principale DVD"
+
+msgid "DVD Title menu"
+msgstr "Titolo menu DVD"
+
+msgid "DVD SPU menu"
+msgstr "SPU menu DVD"
+
+msgid "DVD Audio menu"
+msgstr "Audio menu DVD"
+
+msgid "Close menu"
+msgstr "Chiudi menu"
+
+msgid "BluRay Top menu"
+msgstr ""
+
+msgid "Toggle Pop-Up menu"
+msgstr ""
+
+msgid "Next title"
+msgstr ""
+
+msgid "Previous title"
+msgstr ""
+
+msgid "Delete image ?"
+msgstr "Eliminare immagine ?"
+
+msgid "Play movie title"
+msgstr ""
+
+msgid "Play disc"
+msgstr ""
+
+msgid "Images"
+msgstr "Immagini"
+
+msgid "Play music"
+msgstr "Riproduci musica"
+
+msgid "Add to playlist"
+msgstr "Aggiungi alla lista esec."
+
+msgid "Play file"
+msgstr "Riproduci file"
+
+msgid "Button$Queue"
+msgstr "Coda"
+
+msgid "Media"
+msgstr "Media"
+
+msgid "View images"
+msgstr "Visualizza immagini"
+
+msgid "Play DVD disc"
+msgstr "Riproduci disco DVD"
+
+msgid "Play BluRay disc"
+msgstr "Riproduci disco BluRay"
+
+msgid "Play audio CD"
+msgstr "Riproduci CD audio"
+
+msgid "Video settings"
+msgstr "Impostazioni video"
+
+msgid "Play only audio"
+msgstr "Riproduci solo audio"
+
+msgid "Crop letterbox 4:3 to 16:9"
+msgstr "Ritaglia letterbox 4:3 a 16:9"
+
+msgid "Overscan (crop image borders)"
+msgstr "Overscan (ritaglia bordi immagine)"
+
+msgid "Audio settings"
+msgstr "Impostazioni audio"
+
+msgid "Audio Compression"
+msgstr "Compressione audio"
+
+msgid "Audio equalizer"
+msgstr "Equalizzatore audio"
+
+msgid "Local Frontend"
+msgstr "Frontend locale"
+
+msgid "Aspect ratio"
+msgstr "Formato"
+
+msgid "Video aspect ratio"
+msgstr "Formato video"
+
+msgid "On"
+msgstr "Attivo"
+
+msgid "Deinterlacing"
+msgstr "Deinterlacciamento"
+
+msgid "Upmix stereo to 5.1"
+msgstr "Suono da Stereo a 5.1"
+
+msgid "Downmix AC3 to surround"
+msgstr "Suono da AC3 a Surround"
+
+msgid "Default playlist not found"
+msgstr "Lista esec. predefinita non trovata"
+
+msgid "Default playlist is not symlink"
+msgstr "La lista esec. predefinita non è un link simbolico"
+
+msgid "Default playlist not defined"
+msgstr "Lista esec. predefinita non definita"
 
 msgid "Delay"
 msgstr "Ritardo"
@@ -36,17 +339,15 @@ msgstr "Ritardo"
 msgid "ms"
 msgstr "ms"
 
-msgid "Off"
-msgstr "Spento"
+#, c-format
+msgid "xineliboutput: hotkey %s not binded"
+msgstr "xineliboutput: tasto %s non associato"
 
-msgid "Audio Compression"
-msgstr "Compressione audio"
+msgid "Audio"
+msgstr "Audio"
 
-msgid "Upmix stereo to 5.1"
-msgstr "Suono da Stereo a 5.1"
-
-msgid "Downmix AC3 to surround"
-msgstr "Suono da AC3 a Surround"
+msgid "Volume control"
+msgstr "Controllo volume"
 
 msgid "Mix to headphones"
 msgstr "Suono a cuffie"
@@ -78,9 +379,6 @@ msgstr "Equalizzatore audio"
 msgid "Use Video-Out Driver"
 msgstr "Utilizza driver uscita video"
 
-msgid "none"
-msgstr "nessuno"
-
 msgid "vector"
 msgstr "vettoriale"
 
@@ -95,12 +393,6 @@ msgstr "metà (inferiore)"
 
 msgid "Video"
 msgstr "Video"
-
-msgid "Aspect ratio"
-msgstr "Formato"
-
-msgid "Crop letterbox 4:3 to 16:9"
-msgstr "Ritaglia letterbox 4:3 a 16:9"
 
 msgid "Use driver crop"
 msgstr "Utilizza driver taglio"
@@ -156,9 +448,6 @@ msgstr "Cambia dimensione video"
 msgid "Allow downscaling"
 msgstr "Permetti ridimensionamento"
 
-msgid "Overscan (crop image borders)"
-msgstr "Overscan (ritaglia bordi immagine)"
-
 msgid "Post processing (ffmpeg)"
 msgstr "Codifica (ffmpeg)"
 
@@ -167,9 +456,6 @@ msgstr "Qualità"
 
 msgid "Mode"
 msgstr "Modalità"
-
-msgid "Deinterlacing"
-msgstr "Deinterlacciamento"
 
 msgid "Method"
 msgstr "Metodo"
@@ -296,9 +582,6 @@ msgstr "Dimensione buffer"
 
 msgid "Number of PES packets"
 msgstr "Numero di pacchetti PES"
-
-msgid "Local Frontend"
-msgstr "Frontend locale"
 
 msgid "Local Display Frontend"
 msgstr "Frontend visualizzazione locale"
@@ -432,30 +715,6 @@ msgstr ""
 msgid "Media Player"
 msgstr "Lettore multimediale"
 
-msgid "Play file"
-msgstr "Riproduci file"
-
-msgid "Play music"
-msgstr "Riproduci musica"
-
-msgid "View images"
-msgstr "Visualizza immagini"
-
-msgid "Play DVD disc"
-msgstr "Riproduci disco DVD"
-
-msgid "Play audio CD"
-msgstr "Riproduci CD audio"
-
-msgid "Play BluRay disc"
-msgstr "Riproduci disco BluRay"
-
-msgid "Video settings"
-msgstr "Impostazioni video"
-
-msgid "Audio settings"
-msgstr "Impostazioni audio"
-
 msgid "Grayscale"
 msgstr "Scala di grigi"
 
@@ -468,267 +727,8 @@ msgstr "OSD"
 msgid "Test Images"
 msgstr "Prova immagini"
 
-msgid "Play movie title"
-msgstr ""
-
-msgid "Play disc"
-msgstr ""
-
-msgid "Images"
-msgstr "Immagini"
-
-msgid "Add to playlist"
-msgstr "Aggiungi alla lista esec."
-
-msgid "Button$Queue"
-msgstr "Coda"
-
-msgid "Media"
-msgstr "Media"
-
-msgid "Play only audio"
-msgstr "Riproduci solo audio"
-
-msgid "Audio equalizer"
-msgstr "Equalizzatore audio"
-
-msgid "Video aspect ratio"
-msgstr "Formato video"
-
-msgid "automatic"
-msgstr "automatica"
-
-msgid "On"
-msgstr "Attivo"
-
-msgid "Default playlist not found"
-msgstr "Lista esec. predefinita non trovata"
-
-msgid "Default playlist is not symlink"
-msgstr "La lista esec. predefinita non è un link simbolico"
-
-msgid "Default playlist not defined"
-msgstr "Lista esec. predefinita non definita"
-
-#, c-format
-msgid "xineliboutput: hotkey %s not binded"
-msgstr "xineliboutput: tasto %s non associato"
-
 msgid "X11/xine-lib output plugin"
 msgstr "Plugin uscita X11/xine-lib"
-
-msgid "custom"
-msgstr "personalizza"
-
-msgid "tiny"
-msgstr "molto piccolo"
-
-msgid "small"
-msgstr "piccolo"
-
-msgid "medium"
-msgstr "medio"
-
-msgid "large"
-msgstr "grande"
-
-msgid "huge"
-msgstr "enorme"
-
-msgid "default"
-msgstr "predefinita"
-
-msgid "Pan&Scan"
-msgstr "Pan&Scan"
-
-msgid "CenterCutOut"
-msgstr "CenterCutOut"
-
-msgid "square"
-msgstr "quadrato"
-
-msgid "anamorphic"
-msgstr "anamorfico"
-
-msgid "DVB"
-msgstr "DVB"
-
-msgid "off"
-msgstr "spento"
-
-msgid "no audio"
-msgstr "niente audio"
-
-msgid "no video"
-msgstr "niente video"
-
-msgid "Goom"
-msgstr "Goom"
-
-msgid "Oscilloscope"
-msgstr "Oscilloscopio"
-
-msgid "FFT Scope"
-msgstr "Spettro FFT"
-
-msgid "FFT Graph"
-msgstr "Grafico FFT"
-
-msgid "Image"
-msgstr ""
-
-msgid "Mono 1.0"
-msgstr "Mono 1.0"
-
-msgid "Stereo 2.0"
-msgstr "Stereo 2.0"
-
-msgid "Headphones 2.0"
-msgstr "Cuffie 2.0"
-
-msgid "Stereo 2.1"
-msgstr "Stereo 2.1"
-
-msgid "Surround 3.0"
-msgstr "Surround 3.0"
-
-msgid "Surround 4.0"
-msgstr "Surround 4.0"
-
-msgid "Surround 4.1"
-msgstr "Surround 4.1"
-
-msgid "Surround 5.0"
-msgstr "Surround 5.0"
-
-msgid "Surround 5.1"
-msgstr "Surround 5.1"
-
-msgid "Surround 6.0"
-msgstr "Surround 6.0"
-
-msgid "Surround 6.1"
-msgstr "Surround 6.1"
-
-msgid "Surround 7.1"
-msgstr "Surround 7.1"
-
-msgid "Pass Through"
-msgstr "Pass Through"
-
-msgid "very large"
-msgstr "molto grande"
-
-msgid "no"
-msgstr "no"
-
-msgid "grayscale"
-msgstr "scala di grigi"
-
-msgid "transparent"
-msgstr "trasparente"
-
-msgid "transparent grayscale"
-msgstr "scala di grigi trasparente"
-
-msgid "yes"
-msgstr "sì"
-
-msgid "nearest"
-msgstr "più vicino"
-
-msgid "bilinear"
-msgstr "bilineare"
-
-msgid "LUT8"
-msgstr ""
-
-msgid "TrueColor"
-msgstr ""
-
-msgid "video stream"
-msgstr "flusso video"
-
-msgid "nonref"
-msgstr "nessun riferimento"
-
-msgid "bidir"
-msgstr "bidirezionale"
-
-msgid "nonkey"
-msgstr "nessuna chiave"
-
-msgid "all"
-msgstr "tutti"
-
-msgid "Frontend initialization failed"
-msgstr "Inizializzazione frontend fallita"
-
-msgid "Server initialization failed"
-msgstr "Inizializzazione server fallita"
-
-msgid "Playlist"
-msgstr "Lista esecuzione"
-
-msgid "Button$Random"
-msgstr "Casuale"
-
-msgid "Button$Normal"
-msgstr "Normale"
-
-msgid "Button$Add files"
-msgstr "Aggiungi files"
-
-msgid "Button$Remove"
-msgstr "Rimuovi"
-
-msgid "Button$Mark"
-msgstr ""
-
-msgid "Queued to playlist"
-msgstr "Accoda alla lista esecuzione"
-
-msgid "Random play"
-msgstr "Riproduzione casuale"
-
-msgid "Normal play"
-msgstr "Riproduzione normale"
-
-msgid "DVD Menu"
-msgstr "Menu DVD"
-
-msgid "Exit DVD menu"
-msgstr "Esci dal menu DVD"
-
-msgid "DVD Root menu"
-msgstr "Menu principale DVD"
-
-msgid "DVD Title menu"
-msgstr "Titolo menu DVD"
-
-msgid "DVD SPU menu"
-msgstr "SPU menu DVD"
-
-msgid "DVD Audio menu"
-msgstr "Audio menu DVD"
-
-msgid "Close menu"
-msgstr "Chiudi menu"
-
-msgid "BluRay Top menu"
-msgstr ""
-
-msgid "Toggle Pop-Up menu"
-msgstr ""
-
-msgid "Next title"
-msgstr ""
-
-msgid "Previous title"
-msgstr ""
-
-msgid "Delete image ?"
-msgstr "Eliminare immagine ?"
 
 #~ msgid "normal"
 #~ msgstr "normale"

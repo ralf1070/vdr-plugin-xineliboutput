@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xineliboutput 1.1.0\n"
 "Report-Msgid-Bugs-To: <phintuka@users.sourceforge.net>\n"
-"POT-Creation-Date: 2018-02-15 12:25+0200\n"
+"POT-Creation-Date: 2020-01-22 11:52+0200\n"
 "PO-Revision-Date: 2008-03-20 23:57+0100\n"
 "Last-Translator: Maya <maja373@gmail.com>\n"
 "Language-Team: Czech <vdr@linuxtv.org>\n"
@@ -17,17 +17,320 @@ msgstr ""
 "X-Poedit-Language: Czech\n"
 "X-Poedit-Country: CZECH REPUBLIC\n"
 
-msgid "Audio"
-msgstr "Zvuk"
+msgid "custom"
+msgstr "uživatelský"
 
-msgid "Volume control"
-msgstr "Ovládání hlasitosti"
+msgid "tiny"
+msgstr "nejmenší"
+
+msgid "small"
+msgstr "malý"
+
+msgid "medium"
+msgstr "střední"
+
+msgid "large"
+msgstr "velký"
+
+msgid "huge"
+msgstr "největší"
+
+msgid "automatic"
+msgstr "automaticky"
+
+msgid "default"
+msgstr "výchozí"
+
+msgid "Pan&Scan"
+msgstr "Pan&Scan"
+
+msgid "CenterCutOut"
+msgstr ""
+
+msgid "square"
+msgstr "čtvercový"
+
+msgid "anamorphic"
+msgstr "anamorfní"
+
+msgid "DVB"
+msgstr "DVB"
+
+msgid "off"
+msgstr "vypnuto"
+
+msgid "no audio"
+msgstr "bez zvuku"
+
+msgid "no video"
+msgstr "bez obrazu"
+
+msgid "Off"
+msgstr "vypnuto"
+
+msgid "Goom"
+msgstr "Soutěska"
+
+msgid "Oscilloscope"
+msgstr "Osciloskop"
+
+msgid "FFT Scope"
+msgstr "FFT spektrum"
+
+msgid "FFT Graph"
+msgstr "FFT graf"
+
+msgid "Image"
+msgstr ""
+
+msgid "Mono 1.0"
+msgstr "Mono 1.0"
+
+msgid "Stereo 2.0"
+msgstr "Stereo 2.0"
+
+msgid "Headphones 2.0"
+msgstr "Sluchátka 2.0"
+
+msgid "Stereo 2.1"
+msgstr "Stereo 2.1"
+
+msgid "Surround 3.0"
+msgstr "Surround 3.0"
+
+msgid "Surround 4.0"
+msgstr "Surround 4.0"
+
+msgid "Surround 4.1"
+msgstr "Surround 4.1"
+
+msgid "Surround 5.0"
+msgstr "Surround 5.0"
+
+msgid "Surround 5.1"
+msgstr "Surround 5.1"
+
+msgid "Surround 6.0"
+msgstr "Surround 6.0"
+
+msgid "Surround 6.1"
+msgstr "Surround 6.1"
+
+msgid "Surround 7.1"
+msgstr "Surround 7.1"
+
+msgid "Pass Through"
+msgstr "Průchozí"
+
+msgid "very large"
+msgstr "velmi velký"
+
+msgid "Software"
+msgstr "softwarové"
 
 msgid "Hardware"
 msgstr "hardwarové"
 
-msgid "Software"
-msgstr "softwarové"
+msgid "no"
+msgstr "ne"
+
+msgid "grayscale"
+msgstr "odstíny šedi"
+
+msgid "transparent"
+msgstr "průhledný"
+
+msgid "transparent grayscale"
+msgstr ""
+
+msgid "yes"
+msgstr "ano"
+
+msgid "nearest"
+msgstr ""
+
+msgid "bilinear"
+msgstr ""
+
+msgid "LUT8"
+msgstr ""
+
+msgid "TrueColor"
+msgstr ""
+
+msgid "video stream"
+msgstr ""
+
+msgid "none"
+msgstr ""
+
+msgid "nonref"
+msgstr ""
+
+msgid "bidir"
+msgstr ""
+
+msgid "nonkey"
+msgstr ""
+
+msgid "all"
+msgstr ""
+
+msgid "Frontend initialization failed"
+msgstr "Inicializace rozhraní selhala"
+
+msgid "Server initialization failed"
+msgstr "Inicializace serveru selhala"
+
+msgid "Playlist"
+msgstr "Seznam stop"
+
+msgid "Button$Random"
+msgstr "Náhodné"
+
+msgid "Button$Normal"
+msgstr "Normální"
+
+msgid "Button$Add files"
+msgstr "Přidat soubory"
+
+msgid "Button$Remove"
+msgstr "Odstranit"
+
+msgid "Button$Mark"
+msgstr ""
+
+msgid "Queued to playlist"
+msgstr "Přidáno do seznamu stop"
+
+msgid "Random play"
+msgstr "Náhodné přehrávání"
+
+msgid "Normal play"
+msgstr "Normální přehrávání"
+
+msgid "DVD Menu"
+msgstr ""
+
+msgid "Exit DVD menu"
+msgstr ""
+
+msgid "DVD Root menu"
+msgstr ""
+
+msgid "DVD Title menu"
+msgstr ""
+
+msgid "DVD SPU menu"
+msgstr ""
+
+msgid "DVD Audio menu"
+msgstr ""
+
+msgid "Close menu"
+msgstr ""
+
+msgid "BluRay Top menu"
+msgstr ""
+
+msgid "Toggle Pop-Up menu"
+msgstr ""
+
+msgid "Next title"
+msgstr ""
+
+msgid "Previous title"
+msgstr ""
+
+msgid "Delete image ?"
+msgstr "Smazat obrázek ?"
+
+msgid "Play movie title"
+msgstr ""
+
+msgid "Play disc"
+msgstr ""
+
+msgid "Images"
+msgstr "Obrázky"
+
+msgid "Play music"
+msgstr "Přehrát hudbu"
+
+msgid "Add to playlist"
+msgstr "Přidat do seznamu stop"
+
+msgid "Play file"
+msgstr "Přehrát soubor"
+
+msgid "Button$Queue"
+msgstr "Fronta"
+
+msgid "Media"
+msgstr "Média"
+
+msgid "View images"
+msgstr "Prohlížet obrázky"
+
+msgid "Play DVD disc"
+msgstr "Přehrát DVD"
+
+msgid "Play BluRay disc"
+msgstr "Přehrát BluRay"
+
+msgid "Play audio CD"
+msgstr "Přehrát zvukové CD"
+
+msgid "Video settings"
+msgstr "Nastavení obrazu"
+
+msgid "Play only audio"
+msgstr "Přehrávat pouze zvuk"
+
+msgid "Crop letterbox 4:3 to 16:9"
+msgstr "Oříznout letterbox 4:3 na 16:9"
+
+msgid "Overscan (crop image borders)"
+msgstr "Overscan (ořez okrajů obrazu)"
+
+msgid "Audio settings"
+msgstr "Nastavení zvuku"
+
+msgid "Audio Compression"
+msgstr ""
+
+msgid "Audio equalizer"
+msgstr "Korekce zvuku (ekvalizér)"
+
+msgid "Local Frontend"
+msgstr "Lokální rozhraní"
+
+msgid "Aspect ratio"
+msgstr "Poměr stran"
+
+msgid "Video aspect ratio"
+msgstr "Poměr stran obrazu"
+
+msgid "On"
+msgstr "zapnuto"
+
+msgid "Deinterlacing"
+msgstr "Odstranění prokládání"
+
+msgid "Upmix stereo to 5.1"
+msgstr "Převzorkovat stereo na 5.1"
+
+msgid "Downmix AC3 to surround"
+msgstr "Převzorkovat AC3 na surround"
+
+msgid "Default playlist not found"
+msgstr "Výchozí seznam stop nenalezen"
+
+msgid "Default playlist is not symlink"
+msgstr "Výchozí seznam stop není symbolický odkaz"
+
+msgid "Default playlist not defined"
+msgstr "Výchozí seznam stop není definován"
 
 msgid "Delay"
 msgstr "Zpoždění"
@@ -35,17 +338,15 @@ msgstr "Zpoždění"
 msgid "ms"
 msgstr "ms"
 
-msgid "Off"
-msgstr "vypnuto"
+#, c-format
+msgid "xineliboutput: hotkey %s not binded"
+msgstr "xineliboutput:  horká klávesa %s není přiřazena"
 
-msgid "Audio Compression"
-msgstr ""
+msgid "Audio"
+msgstr "Zvuk"
 
-msgid "Upmix stereo to 5.1"
-msgstr "Převzorkovat stereo na 5.1"
-
-msgid "Downmix AC3 to surround"
-msgstr "Převzorkovat AC3 na surround"
+msgid "Volume control"
+msgstr "Ovládání hlasitosti"
 
 msgid "Mix to headphones"
 msgstr ""
@@ -77,9 +378,6 @@ msgstr "Korekce zvuku"
 msgid "Use Video-Out Driver"
 msgstr ""
 
-msgid "none"
-msgstr ""
-
 msgid "vector"
 msgstr ""
 
@@ -94,12 +392,6 @@ msgstr ""
 
 msgid "Video"
 msgstr "Obraz"
-
-msgid "Aspect ratio"
-msgstr "Poměr stran"
-
-msgid "Crop letterbox 4:3 to 16:9"
-msgstr "Oříznout letterbox 4:3 na 16:9"
 
 msgid "Use driver crop"
 msgstr ""
@@ -155,9 +447,6 @@ msgstr "Změnit velikost obrazu"
 msgid "Allow downscaling"
 msgstr "Povolit zmenšení"
 
-msgid "Overscan (crop image borders)"
-msgstr "Overscan (ořez okrajů obrazu)"
-
 msgid "Post processing (ffmpeg)"
 msgstr "Post processing (ffmpeg)"
 
@@ -166,9 +455,6 @@ msgstr "Kvalita"
 
 msgid "Mode"
 msgstr "Mód"
-
-msgid "Deinterlacing"
-msgstr "Odstranění prokládání"
 
 msgid "Method"
 msgstr "Metoda"
@@ -295,9 +581,6 @@ msgstr "Velikost vyrovnávací paměti"
 
 msgid "Number of PES packets"
 msgstr "Počet PES paketů"
-
-msgid "Local Frontend"
-msgstr "Lokální rozhraní"
 
 msgid "Local Display Frontend"
 msgstr "Lokální zobrazovací rozhraní"
@@ -431,30 +714,6 @@ msgstr ""
 msgid "Media Player"
 msgstr "Přehrávač médií"
 
-msgid "Play file"
-msgstr "Přehrát soubor"
-
-msgid "Play music"
-msgstr "Přehrát hudbu"
-
-msgid "View images"
-msgstr "Prohlížet obrázky"
-
-msgid "Play DVD disc"
-msgstr "Přehrát DVD"
-
-msgid "Play audio CD"
-msgstr "Přehrát zvukové CD"
-
-msgid "Play BluRay disc"
-msgstr "Přehrát BluRay"
-
-msgid "Video settings"
-msgstr "Nastavení obrazu"
-
-msgid "Audio settings"
-msgstr "Nastavení zvuku"
-
 msgid "Grayscale"
 msgstr "Odstíny šedi"
 
@@ -467,267 +726,8 @@ msgstr "OSD"
 msgid "Test Images"
 msgstr "Zkušební obrazce"
 
-msgid "Play movie title"
-msgstr ""
-
-msgid "Play disc"
-msgstr ""
-
-msgid "Images"
-msgstr "Obrázky"
-
-msgid "Add to playlist"
-msgstr "Přidat do seznamu stop"
-
-msgid "Button$Queue"
-msgstr "Fronta"
-
-msgid "Media"
-msgstr "Média"
-
-msgid "Play only audio"
-msgstr "Přehrávat pouze zvuk"
-
-msgid "Audio equalizer"
-msgstr "Korekce zvuku (ekvalizér)"
-
-msgid "Video aspect ratio"
-msgstr "Poměr stran obrazu"
-
-msgid "automatic"
-msgstr "automaticky"
-
-msgid "On"
-msgstr "zapnuto"
-
-msgid "Default playlist not found"
-msgstr "Výchozí seznam stop nenalezen"
-
-msgid "Default playlist is not symlink"
-msgstr "Výchozí seznam stop není symbolický odkaz"
-
-msgid "Default playlist not defined"
-msgstr "Výchozí seznam stop není definován"
-
-#, c-format
-msgid "xineliboutput: hotkey %s not binded"
-msgstr "xineliboutput:  horká klávesa %s není přiřazena"
-
 msgid "X11/xine-lib output plugin"
 msgstr "X11/xine-lib výstupní plugin"
-
-msgid "custom"
-msgstr "uživatelský"
-
-msgid "tiny"
-msgstr "nejmenší"
-
-msgid "small"
-msgstr "malý"
-
-msgid "medium"
-msgstr "střední"
-
-msgid "large"
-msgstr "velký"
-
-msgid "huge"
-msgstr "největší"
-
-msgid "default"
-msgstr "výchozí"
-
-msgid "Pan&Scan"
-msgstr "Pan&Scan"
-
-msgid "CenterCutOut"
-msgstr ""
-
-msgid "square"
-msgstr "čtvercový"
-
-msgid "anamorphic"
-msgstr "anamorfní"
-
-msgid "DVB"
-msgstr "DVB"
-
-msgid "off"
-msgstr "vypnuto"
-
-msgid "no audio"
-msgstr "bez zvuku"
-
-msgid "no video"
-msgstr "bez obrazu"
-
-msgid "Goom"
-msgstr "Soutěska"
-
-msgid "Oscilloscope"
-msgstr "Osciloskop"
-
-msgid "FFT Scope"
-msgstr "FFT spektrum"
-
-msgid "FFT Graph"
-msgstr "FFT graf"
-
-msgid "Image"
-msgstr ""
-
-msgid "Mono 1.0"
-msgstr "Mono 1.0"
-
-msgid "Stereo 2.0"
-msgstr "Stereo 2.0"
-
-msgid "Headphones 2.0"
-msgstr "Sluchátka 2.0"
-
-msgid "Stereo 2.1"
-msgstr "Stereo 2.1"
-
-msgid "Surround 3.0"
-msgstr "Surround 3.0"
-
-msgid "Surround 4.0"
-msgstr "Surround 4.0"
-
-msgid "Surround 4.1"
-msgstr "Surround 4.1"
-
-msgid "Surround 5.0"
-msgstr "Surround 5.0"
-
-msgid "Surround 5.1"
-msgstr "Surround 5.1"
-
-msgid "Surround 6.0"
-msgstr "Surround 6.0"
-
-msgid "Surround 6.1"
-msgstr "Surround 6.1"
-
-msgid "Surround 7.1"
-msgstr "Surround 7.1"
-
-msgid "Pass Through"
-msgstr "Průchozí"
-
-msgid "very large"
-msgstr "velmi velký"
-
-msgid "no"
-msgstr "ne"
-
-msgid "grayscale"
-msgstr "odstíny šedi"
-
-msgid "transparent"
-msgstr "průhledný"
-
-msgid "transparent grayscale"
-msgstr ""
-
-msgid "yes"
-msgstr "ano"
-
-msgid "nearest"
-msgstr ""
-
-msgid "bilinear"
-msgstr ""
-
-msgid "LUT8"
-msgstr ""
-
-msgid "TrueColor"
-msgstr ""
-
-msgid "video stream"
-msgstr ""
-
-msgid "nonref"
-msgstr ""
-
-msgid "bidir"
-msgstr ""
-
-msgid "nonkey"
-msgstr ""
-
-msgid "all"
-msgstr ""
-
-msgid "Frontend initialization failed"
-msgstr "Inicializace rozhraní selhala"
-
-msgid "Server initialization failed"
-msgstr "Inicializace serveru selhala"
-
-msgid "Playlist"
-msgstr "Seznam stop"
-
-msgid "Button$Random"
-msgstr "Náhodné"
-
-msgid "Button$Normal"
-msgstr "Normální"
-
-msgid "Button$Add files"
-msgstr "Přidat soubory"
-
-msgid "Button$Remove"
-msgstr "Odstranit"
-
-msgid "Button$Mark"
-msgstr ""
-
-msgid "Queued to playlist"
-msgstr "Přidáno do seznamu stop"
-
-msgid "Random play"
-msgstr "Náhodné přehrávání"
-
-msgid "Normal play"
-msgstr "Normální přehrávání"
-
-msgid "DVD Menu"
-msgstr ""
-
-msgid "Exit DVD menu"
-msgstr ""
-
-msgid "DVD Root menu"
-msgstr ""
-
-msgid "DVD Title menu"
-msgstr ""
-
-msgid "DVD SPU menu"
-msgstr ""
-
-msgid "DVD Audio menu"
-msgstr ""
-
-msgid "Close menu"
-msgstr ""
-
-msgid "BluRay Top menu"
-msgstr ""
-
-msgid "Toggle Pop-Up menu"
-msgstr ""
-
-msgid "Next title"
-msgstr ""
-
-msgid "Previous title"
-msgstr ""
-
-msgid "Delete image ?"
-msgstr "Smazat obrázek ?"
 
 #~ msgid "normal"
 #~ msgstr "normální"

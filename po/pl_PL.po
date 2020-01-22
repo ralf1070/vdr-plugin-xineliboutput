@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xineliboutput 1.1.0\n"
 "Report-Msgid-Bugs-To: <phintuka@users.sourceforge.net>\n"
-"POT-Creation-Date: 2018-02-15 12:25+0200\n"
+"POT-Creation-Date: 2020-01-22 11:52+0200\n"
 "PO-Revision-Date: 2014-11-16 20:03+0100\n"
 "Last-Translator: Tomasz Maciej Nowak <tomek_n@o2.pl>\n"
 "Language-Team: Polish <vdr@linuxtv.org>\n"
@@ -17,17 +17,321 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 1.6.10\n"
 
-msgid "Audio"
-msgstr "Dźwięk"
+msgid "custom"
+msgstr "własny"
 
-msgid "Volume control"
-msgstr "Kontrola głośności"
+msgid "tiny"
+msgstr "tycie"
+
+msgid "small"
+msgstr "małe"
+
+msgid "medium"
+msgstr "średnie"
+
+msgid "large"
+msgstr "duże"
+
+msgid "huge"
+msgstr "ogromne"
+
+msgid "automatic"
+msgstr "automatyczne"
+
+msgid "default"
+msgstr "standardowe"
+
+msgid "Pan&Scan"
+msgstr "Pan&Scan"
+
+msgid "CenterCutOut"
+msgstr "CenterCutOut"
+
+msgid "square"
+msgstr "kwadratowe"
+
+msgid "anamorphic"
+msgstr "anamorficzne"
+
+msgid "DVB"
+msgstr "DVB"
+
+msgid "off"
+msgstr "wyłączone"
+
+msgid "no audio"
+msgstr "brak dźwięku"
+
+msgid "no video"
+msgstr "brak obrazu"
+
+msgid "Off"
+msgstr "Wyłączone"
+
+msgid "Goom"
+msgstr "Goom"
+
+msgid "Oscilloscope"
+msgstr "Oscyloskop"
+
+msgid "FFT Scope"
+msgstr "Spektrum FFT"
+
+msgid "FFT Graph"
+msgstr "Graficzne FFT"
+
+msgid "Image"
+msgstr "Zdjęcie"
+
+msgid "Mono 1.0"
+msgstr "Mono 1.0"
+
+msgid "Stereo 2.0"
+msgstr "Stereo 2.0"
+
+msgid "Headphones 2.0"
+msgstr "Słuchawki 2.0"
+
+msgid "Stereo 2.1"
+msgstr "Stereo 2.1"
+
+msgid "Surround 3.0"
+msgstr "Surround 3.0"
+
+msgid "Surround 4.0"
+msgstr "Surround 4.0"
+
+msgid "Surround 4.1"
+msgstr "Surround 4.1"
+
+msgid "Surround 5.0"
+msgstr "Surround 5.0"
+
+msgid "Surround 5.1"
+msgstr "Surround 5.1"
+
+msgid "Surround 6.0"
+msgstr "Surround 6.0"
+
+msgid "Surround 6.1"
+msgstr "Surround 6.1"
+
+msgid "Surround 7.1"
+msgstr "Surround 7.1"
+
+msgid "Pass Through"
+msgstr "Przekaż dźwięk dalej"
+
+msgid "very large"
+msgstr "bardzo duże"
+
+msgid "Software"
+msgstr "Programowo"
 
 msgid "Hardware"
 msgstr "Sprzętowo"
 
-msgid "Software"
-msgstr "Programowo"
+msgid "no"
+msgstr "nie"
+
+msgid "grayscale"
+msgstr "odcień szarości"
+
+msgid "transparent"
+msgstr "przeźroczyste"
+
+msgid "transparent grayscale"
+msgstr "przeźroczyste z odcieniem szarości"
+
+msgid "yes"
+msgstr "tak"
+
+msgid "nearest"
+msgstr "najbliższe"
+
+msgid "bilinear"
+msgstr "dwuliniowe"
+
+msgid "LUT8"
+msgstr "LUT8"
+
+msgid "TrueColor"
+msgstr "TrueColor"
+
+msgid "video stream"
+msgstr "strumień wideo"
+
+msgid "none"
+msgstr "żadne"
+
+msgid "nonref"
+msgstr "bez referencji"
+
+#, fuzzy
+msgid "bidir"
+msgstr "tylko ramki B"
+
+msgid "nonkey"
+msgstr "bez klucza"
+
+msgid "all"
+msgstr "wszystko"
+
+msgid "Frontend initialization failed"
+msgstr "Inicjalizacja klienta nie powiodła się"
+
+msgid "Server initialization failed"
+msgstr "Inicjalizacja serwera nie powiodła się"
+
+msgid "Playlist"
+msgstr "Lista odtwarzania"
+
+msgid "Button$Random"
+msgstr "Losowo"
+
+msgid "Button$Normal"
+msgstr "Standardowe"
+
+msgid "Button$Add files"
+msgstr "Dodaj pliki"
+
+msgid "Button$Remove"
+msgstr "Usuń"
+
+msgid "Button$Mark"
+msgstr "Zaznacz"
+
+msgid "Queued to playlist"
+msgstr "Dodane do listy odtwarzania"
+
+msgid "Random play"
+msgstr "Odtwarzanie losowe"
+
+msgid "Normal play"
+msgstr "Odtwarzanie"
+
+msgid "DVD Menu"
+msgstr "Menu DVD"
+
+msgid "Exit DVD menu"
+msgstr "Wyjdź z menu DVD"
+
+msgid "DVD Root menu"
+msgstr "Menu główne DVD"
+
+msgid "DVD Title menu"
+msgstr "Menu tytułów DVD"
+
+msgid "DVD SPU menu"
+msgstr "Menu SPU DVD"
+
+msgid "DVD Audio menu"
+msgstr "Menu dźwięku DVD"
+
+msgid "Close menu"
+msgstr "Zamknij menu"
+
+msgid "BluRay Top menu"
+msgstr "Menu główne BluRay"
+
+msgid "Toggle Pop-Up menu"
+msgstr "Przełącz na menu Pop-Up"
+
+msgid "Next title"
+msgstr "Następny tytuł"
+
+msgid "Previous title"
+msgstr "Poprzedni tytuł"
+
+msgid "Delete image ?"
+msgstr "Usunąć zdjęcie?"
+
+msgid "Play movie title"
+msgstr "Odtwarzaj film"
+
+msgid "Play disc"
+msgstr "Odtwarzaj dysk"
+
+msgid "Images"
+msgstr "Zdjęcia"
+
+msgid "Play music"
+msgstr "Odtwarzaj muzykę"
+
+msgid "Add to playlist"
+msgstr "Dodaj do listy odtwarzania"
+
+msgid "Play file"
+msgstr "Odtwarzaj plik"
+
+msgid "Button$Queue"
+msgstr "Zakolejkuj"
+
+msgid "Media"
+msgstr "Media"
+
+msgid "View images"
+msgstr "Wyświetlaj zdjęcia"
+
+msgid "Play DVD disc"
+msgstr "Odtwarzaj DVD"
+
+msgid "Play BluRay disc"
+msgstr "Odtwarzaj BluRay"
+
+msgid "Play audio CD"
+msgstr "Odtwarzaj CD"
+
+msgid "Video settings"
+msgstr "Ustawienia obrazu"
+
+msgid "Play only audio"
+msgstr "Odtwarzaj tylko dźwięk"
+
+msgid "Crop letterbox 4:3 to 16:9"
+msgstr "Przytnij letterbox z 4:3 na 16:9"
+
+msgid "Overscan (crop image borders)"
+msgstr "Przycięcie krawędzi obrazu"
+
+msgid "Audio settings"
+msgstr "Ustawienia dźwięku"
+
+msgid "Audio Compression"
+msgstr "Kompresja dźwięku"
+
+msgid "Audio equalizer"
+msgstr "Equalizer dźwięku"
+
+msgid "Local Frontend"
+msgstr "Klienci lokalni"
+
+msgid "Aspect ratio"
+msgstr "Proporcje obrazu"
+
+msgid "Video aspect ratio"
+msgstr "Proporcje obrazu wideo"
+
+msgid "On"
+msgstr "Włączone"
+
+msgid "Deinterlacing"
+msgstr "Usuwanie przeplotu"
+
+msgid "Upmix stereo to 5.1"
+msgstr "Miksuj stereo do 5.1"
+
+msgid "Downmix AC3 to surround"
+msgstr "Miksuj AC3 do Surround"
+
+msgid "Default playlist not found"
+msgstr "Nie odnaleziono standardowej listy odtwarzania"
+
+msgid "Default playlist is not symlink"
+msgstr "Standardowa lista odtwarzania to nie symlink"
+
+msgid "Default playlist not defined"
+msgstr "Nie zdefiniowano standardowej listy odtwarzania"
 
 msgid "Delay"
 msgstr "Opóźnienie"
@@ -35,17 +339,15 @@ msgstr "Opóźnienie"
 msgid "ms"
 msgstr "ms"
 
-msgid "Off"
-msgstr "Wyłączone"
+#, c-format
+msgid "xineliboutput: hotkey %s not binded"
+msgstr "xineliboutput: klawisz %s nie jest przypisany"
 
-msgid "Audio Compression"
-msgstr "Kompresja dźwięku"
+msgid "Audio"
+msgstr "Dźwięk"
 
-msgid "Upmix stereo to 5.1"
-msgstr "Miksuj stereo do 5.1"
-
-msgid "Downmix AC3 to surround"
-msgstr "Miksuj AC3 do Surround"
+msgid "Volume control"
+msgstr "Kontrola głośności"
 
 msgid "Mix to headphones"
 msgstr "Przełącz na słuchawki"
@@ -77,9 +379,6 @@ msgstr "Equalizer dźwięku"
 msgid "Use Video-Out Driver"
 msgstr "Użyj wyjścia Video-Out"
 
-msgid "none"
-msgstr "żadne"
-
 msgid "vector"
 msgstr "wektor"
 
@@ -94,12 +393,6 @@ msgstr "połowa (dół)"
 
 msgid "Video"
 msgstr "Obraz"
-
-msgid "Aspect ratio"
-msgstr "Proporcje obrazu"
-
-msgid "Crop letterbox 4:3 to 16:9"
-msgstr "Przytnij letterbox z 4:3 na 16:9"
 
 msgid "Use driver crop"
 msgstr "Użyj przycięcia"
@@ -158,9 +451,6 @@ msgstr "Zmień rozmiar obrazu"
 msgid "Allow downscaling"
 msgstr "Pozwól na zmniejszenie"
 
-msgid "Overscan (crop image borders)"
-msgstr "Przycięcie krawędzi obrazu"
-
 msgid "Post processing (ffmpeg)"
 msgstr "Przetwarzanie końcowe (ffmpeg)"
 
@@ -169,9 +459,6 @@ msgstr "Jakość"
 
 msgid "Mode"
 msgstr "Tryb"
-
-msgid "Deinterlacing"
-msgstr "Usuwanie przeplotu"
 
 msgid "Method"
 msgstr "Metoda"
@@ -299,9 +586,6 @@ msgstr "Rozmiar bufora"
 
 msgid "Number of PES packets"
 msgstr "Liczba pakietów PES"
-
-msgid "Local Frontend"
-msgstr "Klienci lokalni"
 
 msgid "Local Display Frontend"
 msgstr "Lokalny klient emisji"
@@ -435,30 +719,6 @@ msgstr "Pamiętaj miejsce zatrzymania odtwarzania"
 msgid "Media Player"
 msgstr "Odtwarzacz multimediów"
 
-msgid "Play file"
-msgstr "Odtwarzaj plik"
-
-msgid "Play music"
-msgstr "Odtwarzaj muzykę"
-
-msgid "View images"
-msgstr "Wyświetlaj zdjęcia"
-
-msgid "Play DVD disc"
-msgstr "Odtwarzaj DVD"
-
-msgid "Play audio CD"
-msgstr "Odtwarzaj CD"
-
-msgid "Play BluRay disc"
-msgstr "Odtwarzaj BluRay"
-
-msgid "Video settings"
-msgstr "Ustawienia obrazu"
-
-msgid "Audio settings"
-msgstr "Ustawienia dźwięku"
-
 msgid "Grayscale"
 msgstr "Odcień szarości"
 
@@ -471,268 +731,8 @@ msgstr "OSD"
 msgid "Test Images"
 msgstr "Obrazy testowe"
 
-msgid "Play movie title"
-msgstr "Odtwarzaj film"
-
-msgid "Play disc"
-msgstr "Odtwarzaj dysk"
-
-msgid "Images"
-msgstr "Zdjęcia"
-
-msgid "Add to playlist"
-msgstr "Dodaj do listy odtwarzania"
-
-msgid "Button$Queue"
-msgstr "Zakolejkuj"
-
-msgid "Media"
-msgstr "Media"
-
-msgid "Play only audio"
-msgstr "Odtwarzaj tylko dźwięk"
-
-msgid "Audio equalizer"
-msgstr "Equalizer dźwięku"
-
-msgid "Video aspect ratio"
-msgstr "Proporcje obrazu wideo"
-
-msgid "automatic"
-msgstr "automatyczne"
-
-msgid "On"
-msgstr "Włączone"
-
-msgid "Default playlist not found"
-msgstr "Nie odnaleziono standardowej listy odtwarzania"
-
-msgid "Default playlist is not symlink"
-msgstr "Standardowa lista odtwarzania to nie symlink"
-
-msgid "Default playlist not defined"
-msgstr "Nie zdefiniowano standardowej listy odtwarzania"
-
-#, c-format
-msgid "xineliboutput: hotkey %s not binded"
-msgstr "xineliboutput: klawisz %s nie jest przypisany"
-
 msgid "X11/xine-lib output plugin"
 msgstr "Emisja poprzez X11/xine-lib"
-
-msgid "custom"
-msgstr "własny"
-
-msgid "tiny"
-msgstr "tycie"
-
-msgid "small"
-msgstr "małe"
-
-msgid "medium"
-msgstr "średnie"
-
-msgid "large"
-msgstr "duże"
-
-msgid "huge"
-msgstr "ogromne"
-
-msgid "default"
-msgstr "standardowe"
-
-msgid "Pan&Scan"
-msgstr "Pan&Scan"
-
-msgid "CenterCutOut"
-msgstr "CenterCutOut"
-
-msgid "square"
-msgstr "kwadratowe"
-
-msgid "anamorphic"
-msgstr "anamorficzne"
-
-msgid "DVB"
-msgstr "DVB"
-
-msgid "off"
-msgstr "wyłączone"
-
-msgid "no audio"
-msgstr "brak dźwięku"
-
-msgid "no video"
-msgstr "brak obrazu"
-
-msgid "Goom"
-msgstr "Goom"
-
-msgid "Oscilloscope"
-msgstr "Oscyloskop"
-
-msgid "FFT Scope"
-msgstr "Spektrum FFT"
-
-msgid "FFT Graph"
-msgstr "Graficzne FFT"
-
-msgid "Image"
-msgstr "Zdjęcie"
-
-msgid "Mono 1.0"
-msgstr "Mono 1.0"
-
-msgid "Stereo 2.0"
-msgstr "Stereo 2.0"
-
-msgid "Headphones 2.0"
-msgstr "Słuchawki 2.0"
-
-msgid "Stereo 2.1"
-msgstr "Stereo 2.1"
-
-msgid "Surround 3.0"
-msgstr "Surround 3.0"
-
-msgid "Surround 4.0"
-msgstr "Surround 4.0"
-
-msgid "Surround 4.1"
-msgstr "Surround 4.1"
-
-msgid "Surround 5.0"
-msgstr "Surround 5.0"
-
-msgid "Surround 5.1"
-msgstr "Surround 5.1"
-
-msgid "Surround 6.0"
-msgstr "Surround 6.0"
-
-msgid "Surround 6.1"
-msgstr "Surround 6.1"
-
-msgid "Surround 7.1"
-msgstr "Surround 7.1"
-
-msgid "Pass Through"
-msgstr "Przekaż dźwięk dalej"
-
-msgid "very large"
-msgstr "bardzo duże"
-
-msgid "no"
-msgstr "nie"
-
-msgid "grayscale"
-msgstr "odcień szarości"
-
-msgid "transparent"
-msgstr "przeźroczyste"
-
-msgid "transparent grayscale"
-msgstr "przeźroczyste z odcieniem szarości"
-
-msgid "yes"
-msgstr "tak"
-
-msgid "nearest"
-msgstr "najbliższe"
-
-msgid "bilinear"
-msgstr "dwuliniowe"
-
-msgid "LUT8"
-msgstr "LUT8"
-
-msgid "TrueColor"
-msgstr "TrueColor"
-
-msgid "video stream"
-msgstr "strumień wideo"
-
-msgid "nonref"
-msgstr "bez referencji"
-
-#, fuzzy
-msgid "bidir"
-msgstr "tylko ramki B"
-
-msgid "nonkey"
-msgstr "bez klucza"
-
-msgid "all"
-msgstr "wszystko"
-
-msgid "Frontend initialization failed"
-msgstr "Inicjalizacja klienta nie powiodła się"
-
-msgid "Server initialization failed"
-msgstr "Inicjalizacja serwera nie powiodła się"
-
-msgid "Playlist"
-msgstr "Lista odtwarzania"
-
-msgid "Button$Random"
-msgstr "Losowo"
-
-msgid "Button$Normal"
-msgstr "Standardowe"
-
-msgid "Button$Add files"
-msgstr "Dodaj pliki"
-
-msgid "Button$Remove"
-msgstr "Usuń"
-
-msgid "Button$Mark"
-msgstr "Zaznacz"
-
-msgid "Queued to playlist"
-msgstr "Dodane do listy odtwarzania"
-
-msgid "Random play"
-msgstr "Odtwarzanie losowe"
-
-msgid "Normal play"
-msgstr "Odtwarzanie"
-
-msgid "DVD Menu"
-msgstr "Menu DVD"
-
-msgid "Exit DVD menu"
-msgstr "Wyjdź z menu DVD"
-
-msgid "DVD Root menu"
-msgstr "Menu główne DVD"
-
-msgid "DVD Title menu"
-msgstr "Menu tytułów DVD"
-
-msgid "DVD SPU menu"
-msgstr "Menu SPU DVD"
-
-msgid "DVD Audio menu"
-msgstr "Menu dźwięku DVD"
-
-msgid "Close menu"
-msgstr "Zamknij menu"
-
-msgid "BluRay Top menu"
-msgstr "Menu główne BluRay"
-
-msgid "Toggle Pop-Up menu"
-msgstr "Przełącz na menu Pop-Up"
-
-msgid "Next title"
-msgstr "Następny tytuł"
-
-msgid "Previous title"
-msgstr "Poprzedni tytuł"
-
-msgid "Delete image ?"
-msgstr "Usunąć zdjęcie?"
 
 #~ msgid "normal"
 #~ msgstr "Normalne"

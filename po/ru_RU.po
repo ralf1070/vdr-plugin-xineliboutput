@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xineliboutput 1.1.0\n"
 "Report-Msgid-Bugs-To: <phintuka@users.sourceforge.net>\n"
-"POT-Creation-Date: 2018-02-15 12:25+0200\n"
+"POT-Creation-Date: 2020-01-22 11:52+0200\n"
 "PO-Revision-Date: 2007-11-23 10:17+0200\n"
 "Last-Translator: Vladimir Monchenko\n"
 "Language-Team: Russian <vdr@linuxtv.org>\n"
@@ -16,16 +16,319 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "Audio"
-msgstr "Аудио"
+msgid "custom"
+msgstr "Пользователь"
 
-msgid "Volume control"
+msgid "tiny"
+msgstr "Очень маленький"
+
+msgid "small"
+msgstr "Маленький"
+
+msgid "medium"
+msgstr "Средний"
+
+msgid "large"
+msgstr "Большой"
+
+msgid "huge"
+msgstr "Очень больной"
+
+msgid "automatic"
+msgstr "Автоматически"
+
+msgid "default"
+msgstr "По умолчанию"
+
+msgid "Pan&Scan"
+msgstr "Pan&Scan"
+
+msgid "CenterCutOut"
+msgstr ""
+
+msgid "square"
+msgstr ""
+
+msgid "anamorphic"
+msgstr ""
+
+msgid "DVB"
+msgstr ""
+
+msgid "off"
+msgstr "Выкл."
+
+msgid "no audio"
+msgstr "Нет аудио"
+
+msgid "no video"
+msgstr "Нет видео"
+
+msgid "Off"
+msgstr ""
+
+msgid "Goom"
+msgstr ""
+
+msgid "Oscilloscope"
+msgstr ""
+
+msgid "FFT Scope"
+msgstr ""
+
+msgid "FFT Graph"
+msgstr ""
+
+msgid "Image"
+msgstr ""
+
+msgid "Mono 1.0"
+msgstr ""
+
+msgid "Stereo 2.0"
+msgstr ""
+
+msgid "Headphones 2.0"
+msgstr ""
+
+msgid "Stereo 2.1"
+msgstr ""
+
+msgid "Surround 3.0"
+msgstr ""
+
+msgid "Surround 4.0"
+msgstr ""
+
+msgid "Surround 4.1"
+msgstr ""
+
+msgid "Surround 5.0"
+msgstr ""
+
+msgid "Surround 5.1"
+msgstr ""
+
+msgid "Surround 6.0"
+msgstr ""
+
+msgid "Surround 6.1"
+msgstr ""
+
+msgid "Surround 7.1"
+msgstr ""
+
+msgid "Pass Through"
+msgstr ""
+
+msgid "very large"
+msgstr ""
+
+msgid "Software"
 msgstr ""
 
 msgid "Hardware"
 msgstr ""
 
-msgid "Software"
+msgid "no"
+msgstr ""
+
+msgid "grayscale"
+msgstr ""
+
+msgid "transparent"
+msgstr ""
+
+msgid "transparent grayscale"
+msgstr ""
+
+msgid "yes"
+msgstr ""
+
+msgid "nearest"
+msgstr ""
+
+msgid "bilinear"
+msgstr ""
+
+msgid "LUT8"
+msgstr ""
+
+msgid "TrueColor"
+msgstr ""
+
+msgid "video stream"
+msgstr ""
+
+msgid "none"
+msgstr ""
+
+msgid "nonref"
+msgstr ""
+
+msgid "bidir"
+msgstr ""
+
+msgid "nonkey"
+msgstr ""
+
+msgid "all"
+msgstr ""
+
+msgid "Frontend initialization failed"
+msgstr ""
+
+msgid "Server initialization failed"
+msgstr ""
+
+msgid "Playlist"
+msgstr ""
+
+msgid "Button$Random"
+msgstr ""
+
+msgid "Button$Normal"
+msgstr ""
+
+msgid "Button$Add files"
+msgstr ""
+
+msgid "Button$Remove"
+msgstr ""
+
+msgid "Button$Mark"
+msgstr ""
+
+msgid "Queued to playlist"
+msgstr ""
+
+msgid "Random play"
+msgstr ""
+
+msgid "Normal play"
+msgstr ""
+
+msgid "DVD Menu"
+msgstr ""
+
+msgid "Exit DVD menu"
+msgstr ""
+
+msgid "DVD Root menu"
+msgstr ""
+
+msgid "DVD Title menu"
+msgstr ""
+
+msgid "DVD SPU menu"
+msgstr ""
+
+msgid "DVD Audio menu"
+msgstr ""
+
+msgid "Close menu"
+msgstr ""
+
+msgid "BluRay Top menu"
+msgstr ""
+
+msgid "Toggle Pop-Up menu"
+msgstr ""
+
+msgid "Next title"
+msgstr ""
+
+msgid "Previous title"
+msgstr ""
+
+msgid "Delete image ?"
+msgstr "Удалить картинку ?"
+
+msgid "Play movie title"
+msgstr ""
+
+msgid "Play disc"
+msgstr ""
+
+msgid "Images"
+msgstr "Изображения"
+
+msgid "Play music"
+msgstr ""
+
+msgid "Add to playlist"
+msgstr ""
+
+msgid "Play file"
+msgstr "Проиграть файл"
+
+msgid "Button$Queue"
+msgstr ""
+
+msgid "Media"
+msgstr ""
+
+msgid "View images"
+msgstr "Просмотреть изображения"
+
+msgid "Play DVD disc"
+msgstr ""
+
+msgid "Play BluRay disc"
+msgstr ""
+
+msgid "Play audio CD"
+msgstr ""
+
+msgid "Video settings"
+msgstr ""
+
+msgid "Play only audio"
+msgstr ""
+
+msgid "Crop letterbox 4:3 to 16:9"
+msgstr ""
+
+msgid "Overscan (crop image borders)"
+msgstr ""
+
+msgid "Audio settings"
+msgstr ""
+
+msgid "Audio Compression"
+msgstr "Аудио компрессия"
+
+msgid "Audio equalizer"
+msgstr "Аудио эквалайзер"
+
+msgid "Local Frontend"
+msgstr "Локальный фронтенд"
+
+msgid "Aspect ratio"
+msgstr ""
+
+msgid "Video aspect ratio"
+msgstr ""
+
+msgid "On"
+msgstr ""
+
+msgid "Deinterlacing"
+msgstr "Деинтерлейсинг"
+
+msgid "Upmix stereo to 5.1"
+msgstr "Преобразовать стерео в 5.1"
+
+msgid "Downmix AC3 to surround"
+msgstr ""
+
+msgid "Default playlist not found"
+msgstr ""
+
+msgid "Default playlist is not symlink"
+msgstr ""
+
+msgid "Default playlist not defined"
 msgstr ""
 
 msgid "Delay"
@@ -34,16 +337,14 @@ msgstr "Задержка"
 msgid "ms"
 msgstr "ms"
 
-msgid "Off"
+#, c-format
+msgid "xineliboutput: hotkey %s not binded"
 msgstr ""
 
-msgid "Audio Compression"
-msgstr "Аудио компрессия"
+msgid "Audio"
+msgstr "Аудио"
 
-msgid "Upmix stereo to 5.1"
-msgstr "Преобразовать стерео в 5.1"
-
-msgid "Downmix AC3 to surround"
+msgid "Volume control"
 msgstr ""
 
 msgid "Mix to headphones"
@@ -76,9 +377,6 @@ msgstr "Аудио эквалайзер"
 msgid "Use Video-Out Driver"
 msgstr ""
 
-msgid "none"
-msgstr ""
-
 msgid "vector"
 msgstr ""
 
@@ -93,12 +391,6 @@ msgstr ""
 
 msgid "Video"
 msgstr "Видео"
-
-msgid "Aspect ratio"
-msgstr ""
-
-msgid "Crop letterbox 4:3 to 16:9"
-msgstr ""
 
 msgid "Use driver crop"
 msgstr ""
@@ -154,9 +446,6 @@ msgstr ""
 msgid "Allow downscaling"
 msgstr "Масштабировать с падением качества"
 
-msgid "Overscan (crop image borders)"
-msgstr ""
-
 msgid "Post processing (ffmpeg)"
 msgstr ""
 
@@ -165,9 +454,6 @@ msgstr ""
 
 msgid "Mode"
 msgstr ""
-
-msgid "Deinterlacing"
-msgstr "Деинтерлейсинг"
 
 msgid "Method"
 msgstr ""
@@ -294,9 +580,6 @@ msgstr "Размер буфера"
 
 msgid "Number of PES packets"
 msgstr "PES пакетов"
-
-msgid "Local Frontend"
-msgstr "Локальный фронтенд"
 
 msgid "Local Display Frontend"
 msgstr "Фронтенд локального экрана"
@@ -430,30 +713,6 @@ msgstr ""
 msgid "Media Player"
 msgstr "Xine-lib"
 
-msgid "Play file"
-msgstr "Проиграть файл"
-
-msgid "Play music"
-msgstr ""
-
-msgid "View images"
-msgstr "Просмотреть изображения"
-
-msgid "Play DVD disc"
-msgstr ""
-
-msgid "Play audio CD"
-msgstr ""
-
-msgid "Play BluRay disc"
-msgstr ""
-
-msgid "Video settings"
-msgstr ""
-
-msgid "Audio settings"
-msgstr ""
-
 msgid "Grayscale"
 msgstr "Оттенки серого"
 
@@ -466,267 +725,8 @@ msgstr ""
 msgid "Test Images"
 msgstr "Тестовые изображения"
 
-msgid "Play movie title"
-msgstr ""
-
-msgid "Play disc"
-msgstr ""
-
-msgid "Images"
-msgstr "Изображения"
-
-msgid "Add to playlist"
-msgstr ""
-
-msgid "Button$Queue"
-msgstr ""
-
-msgid "Media"
-msgstr ""
-
-msgid "Play only audio"
-msgstr ""
-
-msgid "Audio equalizer"
-msgstr "Аудио эквалайзер"
-
-msgid "Video aspect ratio"
-msgstr ""
-
-msgid "automatic"
-msgstr "Автоматически"
-
-msgid "On"
-msgstr ""
-
-msgid "Default playlist not found"
-msgstr ""
-
-msgid "Default playlist is not symlink"
-msgstr ""
-
-msgid "Default playlist not defined"
-msgstr ""
-
-#, c-format
-msgid "xineliboutput: hotkey %s not binded"
-msgstr ""
-
 msgid "X11/xine-lib output plugin"
 msgstr "X11/xine-lib видео модуль"
-
-msgid "custom"
-msgstr "Пользователь"
-
-msgid "tiny"
-msgstr "Очень маленький"
-
-msgid "small"
-msgstr "Маленький"
-
-msgid "medium"
-msgstr "Средний"
-
-msgid "large"
-msgstr "Большой"
-
-msgid "huge"
-msgstr "Очень больной"
-
-msgid "default"
-msgstr "По умолчанию"
-
-msgid "Pan&Scan"
-msgstr "Pan&Scan"
-
-msgid "CenterCutOut"
-msgstr ""
-
-msgid "square"
-msgstr ""
-
-msgid "anamorphic"
-msgstr ""
-
-msgid "DVB"
-msgstr ""
-
-msgid "off"
-msgstr "Выкл."
-
-msgid "no audio"
-msgstr "Нет аудио"
-
-msgid "no video"
-msgstr "Нет видео"
-
-msgid "Goom"
-msgstr ""
-
-msgid "Oscilloscope"
-msgstr ""
-
-msgid "FFT Scope"
-msgstr ""
-
-msgid "FFT Graph"
-msgstr ""
-
-msgid "Image"
-msgstr ""
-
-msgid "Mono 1.0"
-msgstr ""
-
-msgid "Stereo 2.0"
-msgstr ""
-
-msgid "Headphones 2.0"
-msgstr ""
-
-msgid "Stereo 2.1"
-msgstr ""
-
-msgid "Surround 3.0"
-msgstr ""
-
-msgid "Surround 4.0"
-msgstr ""
-
-msgid "Surround 4.1"
-msgstr ""
-
-msgid "Surround 5.0"
-msgstr ""
-
-msgid "Surround 5.1"
-msgstr ""
-
-msgid "Surround 6.0"
-msgstr ""
-
-msgid "Surround 6.1"
-msgstr ""
-
-msgid "Surround 7.1"
-msgstr ""
-
-msgid "Pass Through"
-msgstr ""
-
-msgid "very large"
-msgstr ""
-
-msgid "no"
-msgstr ""
-
-msgid "grayscale"
-msgstr ""
-
-msgid "transparent"
-msgstr ""
-
-msgid "transparent grayscale"
-msgstr ""
-
-msgid "yes"
-msgstr ""
-
-msgid "nearest"
-msgstr ""
-
-msgid "bilinear"
-msgstr ""
-
-msgid "LUT8"
-msgstr ""
-
-msgid "TrueColor"
-msgstr ""
-
-msgid "video stream"
-msgstr ""
-
-msgid "nonref"
-msgstr ""
-
-msgid "bidir"
-msgstr ""
-
-msgid "nonkey"
-msgstr ""
-
-msgid "all"
-msgstr ""
-
-msgid "Frontend initialization failed"
-msgstr ""
-
-msgid "Server initialization failed"
-msgstr ""
-
-msgid "Playlist"
-msgstr ""
-
-msgid "Button$Random"
-msgstr ""
-
-msgid "Button$Normal"
-msgstr ""
-
-msgid "Button$Add files"
-msgstr ""
-
-msgid "Button$Remove"
-msgstr ""
-
-msgid "Button$Mark"
-msgstr ""
-
-msgid "Queued to playlist"
-msgstr ""
-
-msgid "Random play"
-msgstr ""
-
-msgid "Normal play"
-msgstr ""
-
-msgid "DVD Menu"
-msgstr ""
-
-msgid "Exit DVD menu"
-msgstr ""
-
-msgid "DVD Root menu"
-msgstr ""
-
-msgid "DVD Title menu"
-msgstr ""
-
-msgid "DVD SPU menu"
-msgstr ""
-
-msgid "DVD Audio menu"
-msgstr ""
-
-msgid "Close menu"
-msgstr ""
-
-msgid "BluRay Top menu"
-msgstr ""
-
-msgid "Toggle Pop-Up menu"
-msgstr ""
-
-msgid "Next title"
-msgstr ""
-
-msgid "Previous title"
-msgstr ""
-
-msgid "Delete image ?"
-msgstr "Удалить картинку ?"
 
 #~ msgid "normal"
 #~ msgstr "Нормальный"
