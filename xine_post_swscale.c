@@ -1304,21 +1304,6 @@ static int do_warp_yv12(uint8_t *dst, const uint8_t * const src,
 /*#define POST_SLICES*/
 #include "xine/post_util.h"
 
-/* plugin instance functions */
-static void        warp_dispose(post_plugin_t *this_gen);
-
-/* parameter functions */
-static xine_post_api_descr_t *warp_get_param_descr(void);
-
-#if XINE_VERSION_CODE > 10209 || defined(PLUGIN_XINE_MODULE)
-static int                    warp_set_parameters(xine_post_t *this_gen, const void *param_gen);
-#else
-static int                    warp_set_parameters(xine_post_t *this_gen, void *param_gen);
-#endif
-static int                    warp_get_parameters(xine_post_t *this_gen, void *param_gen);
-static char                  *warp_get_help(void);
-
-
 typedef struct warp_parameters_s {
   int    output_width;
   int    output_height;
@@ -1475,91 +1460,6 @@ static void calculate_factors(warp_plugin_t *this)
 
   DBG("factor_x = %1.3lf factor_y = %1.3lf  output ratio = %1.3lf\n", 
       this->factor_x, this->factor_y, this->output_aspect);
-}
-
-/*
- *
- */
-
-#if XINE_VERSION_CODE > 10209 || defined(PLUGIN_XINE_MODULE)
-static void *warp_init_plugin(xine_t *xine, const void *data)
-#else
-static void *warp_init_plugin(xine_t *xine, void *data)
-#endif
-{
-#if !defined(__x86_64__)
-  /* Need at least MMX */
-  if (!(xine_mm_accel() & MM_ACCEL_X86_MMX)) {
-    fprintf(stderr, "warp_init_plugin: ERROR: at least MMX required\n");
-    return NULL;
-  }
-#endif
-
-  return init_plugin(xine, data);
-}
-
-static post_plugin_t *open_plugin(post_class_t *class_gen, int inputs,
-					 xine_audio_port_t **audio_target,
-					 xine_video_port_t **video_target)
-{
-  warp_plugin_t     *this     = calloc(1, sizeof(warp_plugin_t));
-  post_plugin_t     *this_gen = (post_plugin_t *) this;
-  post_in_t         *input;
-  post_out_t        *output;
-  post_video_port_t *port;
-
-  static const xine_post_api_t post_api =  {
-    .set_parameters  = warp_set_parameters,
-    .get_parameters  = warp_get_parameters,
-    .get_param_descr = warp_get_param_descr,
-    .get_help        = warp_get_help,
-  };
-
-  static const xine_post_in_t input_param = {
-    .name = "parameters",
-    .type = XINE_POST_DATA_PARAMETERS,
-    .data = (void *)&post_api,
-  };
-
-  if (!this || !video_target || !video_target[0]) {
-    free(this);
-    return NULL;
-  }
-  
-  _x_post_init(this_gen, 0, 1);
-  
-  port = _x_post_intercept_video_port(this_gen, video_target[0], &input, &output);
-  port->intercept_frame = intercept_frame_yuy;
-  port->new_frame->draw = post_draw;
-  input->xine_in.name   = "video";
-  output->xine_out.name = "video (scaled)";
-  this_gen->xine_post.video_input[0] = &port->new_port;
-
-  this_gen->dispose = warp_dispose;
-
-  xine_list_push_back(this_gen->input, (void *)&input_param);
-
-  this->config.output_aspect  = 0.0; /* -> do not change aspect ratio */
-  this->config.output_width   = 0;   /* -> do not change width */
-  this->config.output_height  = 0;   /* -> do not change height */
-  this->config.no_downscaling = 0;
-
-  this->input_width  = 0; /* not known yet, triggers initialization later */
-  this->input_height = 0;
-
-  return this_gen;
-}
-
-static void warp_dispose(post_plugin_t *this_gen)
-{
-  if (_x_post_dispose(this_gen)) {
-    warp_plugin_t *this = (warp_plugin_t *) this_gen;
-
-    DBG("dispose\n");
-
-    free(this->pMem);
-    free(this);
-  }
 }
 
 static vo_frame_t *got_frame(vo_frame_t *frame)
@@ -1737,6 +1637,94 @@ static char *warp_get_help(void) {
          );
 }
 
+/*
+ *
+ */
+
+static void warp_dispose(post_plugin_t *this_gen)
+{
+  if (_x_post_dispose(this_gen)) {
+    warp_plugin_t *this = (warp_plugin_t *) this_gen;
+
+    DBG("dispose\n");
+
+    free(this->pMem);
+    free(this);
+  }
+}
+
+static post_plugin_t *open_plugin(post_class_t *class_gen, int inputs,
+					 xine_audio_port_t **audio_target,
+					 xine_video_port_t **video_target)
+{
+  warp_plugin_t     *this     = calloc(1, sizeof(warp_plugin_t));
+  post_plugin_t     *this_gen = (post_plugin_t *) this;
+  post_in_t         *input;
+  post_out_t        *output;
+  post_video_port_t *port;
+
+  static const xine_post_api_t post_api =  {
+    .set_parameters  = warp_set_parameters,
+    .get_parameters  = warp_get_parameters,
+    .get_param_descr = warp_get_param_descr,
+    .get_help        = warp_get_help,
+  };
+
+  static const xine_post_in_t input_param = {
+    .name = "parameters",
+    .type = XINE_POST_DATA_PARAMETERS,
+    .data = (void *)&post_api,
+  };
+
+  if (!this || !video_target || !video_target[0]) {
+    free(this);
+    return NULL;
+  }
+  
+  _x_post_init(this_gen, 0, 1);
+  
+  port = _x_post_intercept_video_port(this_gen, video_target[0], &input, &output);
+  port->intercept_frame = intercept_frame_yuy;
+  port->new_frame->draw = post_draw;
+  input->xine_in.name   = "video";
+  output->xine_out.name = "video (scaled)";
+  this_gen->xine_post.video_input[0] = &port->new_port;
+
+  this_gen->dispose = warp_dispose;
+
+  xine_list_push_back(this_gen->input, (void *)&input_param);
+
+  this->config.output_aspect  = 0.0; /* -> do not change aspect ratio */
+  this->config.output_width   = 0;   /* -> do not change width */
+  this->config.output_height  = 0;   /* -> do not change height */
+  this->config.no_downscaling = 0;
+
+  this->input_width  = 0; /* not known yet, triggers initialization later */
+  this->input_height = 0;
+
+  return this_gen;
+}
+
+/*
+ *
+ */
+
+#if XINE_VERSION_CODE > 10209 || defined(PLUGIN_XINE_MODULE)
+static void *warp_init_plugin(xine_t *xine, const void *data)
+#else
+static void *warp_init_plugin(xine_t *xine, void *data)
+#endif
+{
+#if !defined(__x86_64__)
+  /* Need at least MMX */
+  if (!(xine_mm_accel() & MM_ACCEL_X86_MMX)) {
+    fprintf(stderr, "warp_init_plugin: ERROR: at least MMX required\n");
+    return NULL;
+  }
+#endif
+
+  return init_plugin(xine, data);
+}
 
 /*
  * plugin info
