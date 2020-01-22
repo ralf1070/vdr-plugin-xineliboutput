@@ -18,9 +18,6 @@
 #ifndef PACKED
 #  define PACKED  __attribute__((packed))
 #endif
-#ifndef ALIGNED
-#  define ALIGNED __attribute__((aligned))
-#endif
 
 #define MAX_OSD_OBJECT 50
 
@@ -99,18 +96,18 @@ typedef struct osd_command_s {
     osd_rle_elem_t  *data; /* RLE compressed image */
     uint8_t         *raw_data;
     uint64_t         dummy01;
-  } PACKED;
+  };
   uint32_t colors;         /* palette size */
   union {
     osd_clut_t      *palette;  /* palette (YCrCb) */
     uint64_t         dummy02;
-  } PACKED;
+  };
 
   osd_rect_t dirty_area;
   uint8_t    flags;
   uint8_t    scaling;
 
-} PACKED osd_command_t ALIGNED;
+} osd_command_t;
 
 #define ctt_assert(e) ((void)sizeof(char[1 - 2*!(e)]))
 static inline void ctt_assert_cmd_size(void) {
