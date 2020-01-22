@@ -240,7 +240,6 @@ FEATURES="
   opengl
   pthread
   dlfcn
-  vdpau
   i18n
   libcap
   libbluray
@@ -284,7 +283,6 @@ show_help(){
   echo "  --disable-xrender      disable Xrender support (HUD OSD) [no]"
   echo "  --disable-xshape       disable Xshape support (non-transparent HUD OSD without composite manager) [no]"
   echo "  --disable-opengl       disable OpenGL support (transparent HUD OSD without composite manager) [no]"
-  echo "  --disable-vdpau        disable VDPAU support (X11) [no]"
   echo "  --disable-i18n         disable i18n support [no]"
   echo "  --disable-libcap       disable libcap support [no]"
   echo "  --disable-avahi-client disable avahi support [no]"
@@ -341,7 +339,7 @@ done
 
 check_deps(){
   disabled libxine && disable wayland x11 fb libavutil libjpeg libcec
-  disabled x11     && disable dbus-glib-1 xshm xrandr xrender xshape opengl xdpms xinerama vdpau
+  disabled x11     && disable dbus-glib-1 xshm xrandr xrender xshape opengl xdpms xinerama
   disabled vdr     && disable libextractor libcap libbluray avahi-client
   disabled dlfcn   && disable opengl
   disabled pthread && disable opengl
@@ -402,7 +400,6 @@ if enabled libxine; then
     test_library X11  xdpms        "X11/extensions/dpms.h"     "-lXext"      "DPMSDisable(0)"
     test_library X11  xinerama     "X11/extensions/Xinerama.h" "-lXinerama"  "XineramaQueryScreens(0,0)"
     test_library X11  opengl       "GL/glx.h"                  "-lGL -lGLU"  "glXQueryVersion(0,0,0)"
-    test_library none vdpau        "vdpau/vdpau_x11.h"         "-lvdpau"     "vdp_device_create_x11(0,0,0,0)"
     test_library X11  dbus-glib-1  \
       "dbus/dbus-glib.h" \
       "-ldbus-glib-1 -lgobject-2.0 -lglib-2.0" \

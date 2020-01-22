@@ -743,10 +743,8 @@ void cMenuSetupVideo::Set(void)
   Add(new cMenuEditIntItem(tr("Saturation"), &newconfig.saturation,-1,0xffff));
   Add(new cMenuEditIntItem(tr("Contrast"),   &newconfig.contrast, -1, 0xffff));
   Add(new cMenuEditIntItem(tr("Brightness"), &newconfig.brightness,-1,0xffff));
-#ifdef HAVE_VDPAU
   Add(new cMenuEditIntItem(tr("Sharpness"),  &newconfig.sharpness, -1,0xffff));
   Add(new cMenuEditIntItem(tr("Noise Reduction"), &newconfig.noise_reduction, -1,0xffff));
-#endif
 #else
   Add(ctrl_hue = new cMenuEditStraItem(tr("HUE"), &newconfig.hue, 33, 
 				       controls));
@@ -759,14 +757,12 @@ void cMenuSetupVideo::Set(void)
   Add(ctrl_brightness = 
       new cMenuEditStraItem(tr("Brightness"), &newconfig.brightness, 33, 
 			    controls));
-#ifdef HAVE_VDPAU
   Add(ctrl_sharpness = 
       new cMenuEditStraItem(tr("Sharpness"), &newconfig.sharpness, 33, 
 			    controls));
   Add(ctrl_noise_reduction = 
       new cMenuEditStraItem(tr("Noise Reduction"), &newconfig.noise_reduction, 33, 
 			    controls));
-#endif
 #endif
 
 #ifdef DEVICE_SUPPORTS_IBP_TRICKSPEED
