@@ -1,6 +1,19 @@
 VDR Plugin 'xineliboutput' Revision History
 -------------------------------------------
 
+2020-01-22: Version 2.2.0
+- Fix build with xine-lib 1.2.10.
+- Fix leaks.
+- Fix F11 key not usable for controlling VDR.
+- Fix possible deadlock when new client connects.
+- Add Wayland support (vdr-wlfe). Requires xine-lib-1.2.10.
+- Add --waitvdr command line option.
+- Add all found VDR servers to xine autoplay list.
+- Improve ARGB RGB compression.
+- Improve Windows compatibility.
+- Improve stability and error resilence.
+- Improve portability.
+
 2018-01-10: Version 2.1.0
 
 - Fixed HD buffering issues with recent xine-lib versions.
