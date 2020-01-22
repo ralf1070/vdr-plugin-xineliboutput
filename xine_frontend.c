@@ -1713,13 +1713,15 @@ static void *fe_control(frontend_t *this_gen, const char *cmd)
     int quality, width, height, jpeg, size=0;
     jpeg = !strncmp(cmd+5,"JPEG",4);
     if(3 == sscanf(cmd+5+4, "%d %d %d", &quality, &width, &height)) {
-      grab_data_t *result = (grab_data_t*)malloc(sizeof(grab_data_t));   
-      result->data = this->fe.grab((frontend_t*)this, &size, 
-				   jpeg, quality, width, height);
-      if(result->data && (result->size=size)>0)
-	return result;
-      free(result->data);
-      free(result);
+      grab_data_t *result = (grab_data_t*)malloc(sizeof(grab_data_t));
+      if (result) {
+        result->data = this->fe.grab((frontend_t*)this, &size, 
+                                     jpeg, quality, width, height);
+        if(result->data && (result->size=size)>0)
+          return result;
+        free(result->data);
+        free(result);
+      }
     }
 
   } else if(!strncmp(cmd, "OVERSCAN ", 9)) {
