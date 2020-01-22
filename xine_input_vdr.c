@@ -5309,12 +5309,12 @@ static void set_recv_buffer_size(int fd, unsigned max_buf)
   /* try to have larger receiving buffer */
 
   /*while(max_buf) {*/
-  if(setsockopt(fd, SOL_SOCKET, SO_RCVBUF, &max_buf, sizeof(int)) < 0) {
+  if(setsockopt(fd, SOL_SOCKET, SO_RCVBUF, &max_buf, sizeof(max_buf)) < 0) {
     LOGERR("setsockopt(SO_RCVBUF,%d) failed", max_buf);
     /*max_buf >>= 1;*/
   } else {
     unsigned int tmp = 0;
-    socklen_t len = sizeof(int);
+    socklen_t len = sizeof(tmp);
     if(getsockopt(fd, SOL_SOCKET, SO_RCVBUF, &tmp, &len) < 0) {
       LOGERR("getsockopt(SO_RCVBUF,%d) failed", max_buf);
       /*max_buf >>= 1;*/
@@ -5326,7 +5326,7 @@ static void set_recv_buffer_size(int fd, unsigned max_buf)
   /*}*/
   max_buf = 256;
   /* not going to send anything, so shrink send buffer ... */
-  if (setsockopt(fd, SOL_SOCKET, SO_SNDBUF, &max_buf, sizeof(int)) < 0)
+  if (setsockopt(fd, SOL_SOCKET, SO_SNDBUF, &max_buf, sizeof(max_buf)) < 0)
     LOGDBG("Shrinking data socket buffer failed");
 }
 
@@ -5432,7 +5432,7 @@ static int connect_control_stream(vdr_input_plugin_t *this, const char *host,
 
   /* set control socket to deliver data immediately 
      instead of waiting for full TCP segments */
-  if (setsockopt(fd_control, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(int)) < 0)
+  if (setsockopt(fd_control, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(one)) < 0)
     LOGERR("Failed setting control socket TCP_NODELAY");
 
   this->fd_control = saved_fd;
@@ -5831,7 +5831,7 @@ static int vdr_plugin_open_net (input_plugin_t *this_gen)
       LOGERR("Can't connect to tcp://%s:%d", host, iport);
       return 0;
     }
-    if (setsockopt(this->fd_control, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(int)) < 0)
+    if (setsockopt(this->fd_control, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(one)) < 0)
       LOGERR("Failed setting TCP_NODELAY for control socket");
 
     LOGMSG("Connected (control) to tcp://%s:%d", host, iport);
