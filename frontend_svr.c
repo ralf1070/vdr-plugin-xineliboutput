@@ -1621,7 +1621,7 @@ void cXinelibServer::Handle_Control_RTSP(int cli, const char *arg)
     //
     else if(!strcmp(m_State[cli]->Name(), "DESCRIBE")) {
       cHeader *accept = m_State[cli]->Header("Accept");
-      if(accept && strstr(accept->Value(), "application/sdp")) {
+      if(accept && strstr(accept->Value(), SDP_MIME_TYPE)) {
         union {
           struct sockaddr    sa;
           struct sockaddr_in in;
