@@ -269,6 +269,47 @@ void cXinelibServer::CloseConnection(int cli)
   }
 }
 
+static int _write_osdcmd(cxSocket& s, osd_command_t *cmd)
+{
+  size_t len = 0;
+  uint8_t buf[sizeof(osd_command_t)];
+
+#define PACK_FIELD(FIELD)                                               \
+  do {                                                                  \
+    memcpy(buf + len, &cmd->FIELD, sizeof(cmd->FIELD));                 \
+    len += sizeof(cmd->FIELD);                                          \
+  } while (0)
+  PACK_FIELD(size);
+  PACK_FIELD(cmd);
+  PACK_FIELD(wnd);
+  PACK_FIELD(layer);
+  PACK_FIELD(pts);
+  PACK_FIELD(delay_ms);
+  PACK_FIELD(x);
+  PACK_FIELD(y);
+  PACK_FIELD(w);
+  PACK_FIELD(h);
+  PACK_FIELD(datalen);
+  PACK_FIELD(num_rle);
+  PACK_FIELD(dummy01);
+  PACK_FIELD(colors);
+  PACK_FIELD(dummy02);
+  PACK_FIELD(dirty_area.x1);
+  PACK_FIELD(dirty_area.y1);
+  PACK_FIELD(dirty_area.x2);
+  PACK_FIELD(dirty_area.y2);
+  PACK_FIELD(flags);
+  PACK_FIELD(scaling);
+#undef PACK_FIELD
+
+  buf[0] = len;
+
+  if((ssize_t)len != s.write(buf, len, 100)) {
+    return -1;
+  }
+  return 0;
+}
+
 static int write_osd_command(cxSocket& s, osd_command_t *cmd)
 {
   cxPoller p(s, true);
@@ -298,8 +339,7 @@ static int write_osd_command(cxSocket& s, osd_command_t *cmd)
     LOGDBG("write_osd_command: write (command) failed");
     return -1;
   }
-  if((ssize_t)sizeof(osd_command_t) !=
-     s.write(cmd, sizeof(osd_command_t), 100)) {
+  if (_write_osdcmd(s, cmd) < 0) {
     LOGDBG("write_osd_command: write (data) failed");
     return -1;
   }
