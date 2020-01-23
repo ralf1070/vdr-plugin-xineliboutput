@@ -2681,7 +2681,9 @@ static unsigned char *sxfe_display_edid(frontend_t *this_gen, int *size)
             LOGDBG("edid: Found EDID, %ld bytes", nitems);
             *size = nitems;
             edid = malloc(*size);
-            memcpy(edid, prop, *size);
+            if (edid) {
+              memcpy(edid, prop, *size);
+            }
             XFree(atom_name);
             XFree(prop);
             break;
@@ -3286,6 +3288,9 @@ static int sxfe_xine_play(frontend_t *this_gen)
 static frontend_t *sxfe_get_frontend(void)
 {
   sxfe_t *this = calloc(1, sizeof(sxfe_t));
+
+  if (!this)
+    return NULL;
 
   init_fe((fe_t*)this);
 

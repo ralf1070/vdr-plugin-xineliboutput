@@ -287,6 +287,9 @@ static frontend_t *fbfe_get_frontend(void)
 {
   fbfe_t *this = calloc(1, sizeof(fbfe_t));
 
+  if (!this)
+    return NULL;
+
   this->fd_tty = -1;
 
   init_fe((fe_t*)this);
