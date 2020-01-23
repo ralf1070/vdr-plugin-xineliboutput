@@ -287,6 +287,9 @@ typedef struct vdr_input_class_s {
   unsigned        scr_treshold_sd;
   unsigned        scr_treshold_hd;
 
+  xine_mrl_t       **mrls;
+  xine_mrl_t       *m;
+
 } vdr_input_class_t;
 
 struct slave_stream_s {
@@ -6111,6 +6114,69 @@ static char **vdr_class_get_autoplay_list(input_class_t *this_gen, int *num_file
 #endif
 }
 
+static void _free_mrls(vdr_input_class_t *this)
+{
+  if (this->mrls) {
+    for (size_t cnt = 0; this->mrls[cnt]; cnt++)
+      MRL_ZERO(this->mrls[cnt]);
+    _x_freep(&this->mrls);
+  }
+  _x_freep(&this->m);
+}
+
+static void _fill_mrl(vdr_input_class_t *this, size_t n, const char *mrl)
+{
+  xine_mrl_t *m = &this->m[n];
+
+  m->origin = strdup("xvdr://");
+  m->mrl    = strdup(mrl);
+  m->link   = NULL;
+  m->type   = XINE_MRL_TYPE_net;
+  m->size   = 0;
+
+  this->mrls[n] = m;
+  this->mrls[n + 1] = NULL;
+}
+
+static xine_mrl_t **vdr_class_get_dir (input_class_t *this_gen, const char *filename, int *nFiles) {
+  vdr_input_class_t *this = (vdr_input_class_t *) this_gen;
+  vdr_server **svrs;
+  size_t cnt = 0;
+
+  _free_mrls(this);
+
+  svrs = udp_discovery_find_servers(0);
+  if (svrs)
+    while (svrs[cnt++])
+      ;
+
+  this->mrls = calloc(cnt + 3, sizeof(*this->mrls));
+  this->m    = calloc(cnt + 3, sizeof(*this->m));
+
+  if (!this->m || !this->mrls) {
+    udp_discovery_free_servers(&svrs);
+    _x_freep(&this->m);
+    _x_freep(&this->mrls);
+    if (nFiles)
+      *nFiles = 0;
+    return NULL;
+  }
+
+  _fill_mrl(this, 0, this->autoplay_mrls[0]);
+
+  if (svrs) {
+    for (cnt = 0; svrs[cnt]; cnt++) {
+      _fill_mrl(this, cnt + 1, _x_asprintf("xvdr://%s:%d", svrs[cnt]->host, svrs[cnt]->port));
+    }
+    udp_discovery_free_servers(&svrs);
+  }
+
+  if (nFiles)
+    *nFiles = 1 + cnt;
+
+  return this->mrls;
+}
+
 static void vdr_class_dispose (input_class_t *this_gen) 
 {
   vdr_input_class_t *this = (vdr_input_class_t *) this_gen;
@@ -6128,6 +6194,8 @@ static void vdr_class_dispose (input_class_t *this_gen)
   }
   free(this->autoplay_mrls);
   this->autoplay_mrls = NULL;
+
+  _free_mrls(this);
 
   free (this);
 }
@@ -6228,6 +6296,7 @@ void *input_xvdr_init_class (xine_t *xine, void *data)
   this->input_class.description        = N_("VDR (Video Disk Recorder) input plugin");
 #endif
   this->input_class.get_autoplay_list  = vdr_class_get_autoplay_list;
+  this->input_class.get_dir            = vdr_class_get_dir;
   this->input_class.dispose            = vdr_class_dispose;
 
   LOGDBG("init class succeeded");
