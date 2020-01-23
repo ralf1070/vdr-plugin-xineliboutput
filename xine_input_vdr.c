@@ -6238,7 +6238,7 @@ void *input_xvdr_init_class (xine_t *xine, void *data)
   this->autoplay_mrls[ 0 ] = strdup(
     config->register_string(config,
                             "media." MRL_ID ".default_mrl",
-                            MRL_ID "://127.0.0.1#nocache;demux:mpeg_block",
+                            MRL_ID "://127.0.0.1#nocache",
                             _("default VDR host"),
                             _("The default VDR host"),
                             10, vdr_class_default_mrl_change_cb, (void *)this));
