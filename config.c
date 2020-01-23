@@ -390,11 +390,17 @@ static char *strcatrealloc(char *dest, const char *src)
 
   size_t l = (dest ? strlen(dest) : 0) + strlen(src) + 1;
   if(dest) {
-    dest = (char *)realloc(dest, l);
+    char *tmp = (char *)realloc(dest, l);
+    if (!tmp) {
+      free(dest);
+      return NULL;
+    }
+    dest = tmp;
     strcat(dest, src);
   } else {
     dest = (char*)malloc(l);
-    strcpy(dest, src);
+    if (dest)
+      strcpy(dest, src);
   } 
   return dest;
 }
