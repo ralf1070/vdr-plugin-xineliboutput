@@ -28,9 +28,9 @@
 struct CallbackData
 {
   uint8_t *seen_types;
-  char    *text;
+  char     text[4096];
   size_t   text_len;
-  size_t   text_size;
+  const size_t text_size = sizeof(text);
 
   CallbackData(void)
   {
@@ -39,15 +39,12 @@ struct CallbackData
 #else
     seen_types = NULL;
 #endif
-    text_size  = 4096;
-    text       = (char*)malloc(text_size);
     text[0]    = 0;
     text_len   = 0;
   }
   ~CallbackData()
   {
     free(seen_types);
-    free(text);
   }
   void Append(const char *key, const char *data)
   {
@@ -163,7 +160,6 @@ void cMetainfoMenu::Display(void)
 #endif // HAVE_LIBEXTRACTOR
 
   DisplayMenu()->SetText(data.text, false);
-  data.text = NULL;
 
   cStatus::MsgOsdTextItem(cString::sprintf("%s\n%s", tr("Metainfo"), *m_Filename));
 }
