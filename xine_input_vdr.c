@@ -80,6 +80,15 @@
 #include "tools/rle.h"
 #include "tools/vdrdiscovery.h"
 
+#if XINE_VERSION_CODE < 10205
+static inline void _x_freep(void *ptr) {
+  void **p = (void **)ptr;
+  free (*p);
+  *p = NULL;
+}
+#endif
+
+
 /***************************** DEFINES *********************************/
 
 /*#define LOG_UDP*/
