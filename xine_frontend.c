@@ -1183,7 +1183,7 @@ static void fe_post_open(const fe_t *this, const char *name, const char *args)
       }
       /* in finnish locale decimal separator is "," - same as post plugin parameter separator :( */
       sprintf(tmp, "%04d", (int)(r*1000.0));
-      strncpy(pt, tmp, 4); 
+      memcpy(pt, tmp, 4);
     }
   }
 
