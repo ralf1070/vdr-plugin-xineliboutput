@@ -14,7 +14,7 @@ typedef struct {
   const uint32_t width;
   const uint32_t height;
   const uint8_t  pixel_data[32 * 32 * sizeof(uint32_t) + 1];
-} __attribute__((packed)) sxfe_32x32_icon_t;
+} sxfe_32x32_icon_t;
 
 static const sxfe_32x32_icon_t vdrlogo_32x32 = {
   32, 32, /*4,*/
