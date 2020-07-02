@@ -238,6 +238,7 @@ FEATURES="
   xrender
   xshape
   opengl
+  glx
   pthread
   dlfcn
   i18n
@@ -343,6 +344,7 @@ check_deps(){
   disabled vdr     && disable libextractor libcap libbluray avahi-client
   disabled dlfcn   && disable opengl
   disabled pthread && disable opengl
+  disabled glx     && disable opengl
   disabled xrender && disable xshape xshm
   disabled wayland-client && disable wayland
 }
@@ -402,7 +404,8 @@ if enabled libxine; then
     test_library X11  xshape       "X11/extensions/shape.h"    "-lXext"      "XShapeQueryExtension(0,0,0)"
     test_library X11  xdpms        "X11/extensions/dpms.h"     "-lXext"      "DPMSDisable(0)"
     test_library X11  xinerama     "X11/extensions/Xinerama.h" "-lXinerama"  "XineramaQueryScreens(0,0)"
-    test_library X11  opengl       "GL/glx.h"                  "-lGL -lGLU"  "glXQueryVersion(0,0,0)"
+    test_library X11  opengl       "GL/gl.h"                   "-lGL -lGLU"  "glTexCoord2f(0.0,0.0)"
+    test_library X11  glx          "GL/glx.h"                  "-lGLX"       "glXQueryVersion(0,0,0)"
     test_library X11  dbus-glib-1  \
       "dbus/dbus-glib.h" \
       "-ldbus-glib-1 -lgobject-2.0 -lglib-2.0" \
