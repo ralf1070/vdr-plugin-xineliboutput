@@ -252,7 +252,7 @@ int main(int argc, char *argv[])
 {
   int ftcp = 0, fudp = 0, frtp = 0, reconnect = 0, firsttry = 1, waitvdr = 0;
   int fullscreen = 0, hud = 0, opengl = 0, xpos = 0, ypos = 0, width = 720, height = 576;
-  int pes_buffers = 250;
+  int pes_buffers = -1;
   int scale_video = 1, aspect = 1, modeswitch = 0;
   int daemon_mode = 0, nokbd = 0, noxkbd = 0, slave_mode = 0;
   int repeat_emu = 0;
