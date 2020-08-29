@@ -367,6 +367,7 @@ test_library     VDR   libbluray    "libbluray/bluray.h" "-lbluray"    "bd_get_d
 test_library     VDR   avahi-client "avahi-client/publish.h" "-lavahi-common -lavahi-client"    "avahi_client_new"
 test_library     XINE  libxine      "xine.h"             "-lxine"      "xine_init(0)"
 test_library     DLFCN dlfcn        "dlfcn.h"            "-ldl"        "dlopen(0,0)"
+test_library     X11   libm         "math.h"             "-lm"         "floor(0)"
 
 if enabled libxine; then
 
