@@ -2616,10 +2616,10 @@ static void sxfe_toggle_fullscreen(fe_t *this_gen, int fullscreen)
 
 static unsigned char *sxfe_display_edid(frontend_t *this_gen, int *size)
 {
-  sxfe_t *this = (sxfe_t*)this_gen;
   unsigned char *edid = NULL;
 
 #ifdef HAVE_XRANDR
+  sxfe_t *this = (sxfe_t*)this_gen;
 
   XLockDisplay(this->display);
 
