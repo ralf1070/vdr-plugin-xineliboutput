@@ -637,6 +637,7 @@ static int fe_xine_init(frontend_t *this_gen, const char *audio_driver,
 {
   fe_t *this = (fe_t*)this_gen;
   post_plugins_t *posts = NULL;
+  int old_pes_buffers;
 
   if(!this)
     return 0;
@@ -694,6 +695,7 @@ static int fe_xine_init(frontend_t *this_gen, const char *audio_driver,
   make_dirs(this->configfile);
   xine_config_load (this->xine, this->configfile);
 
+  old_pes_buffers =
   x_reg_num ("engine.buffers.video_num_buffers",
 	     500,
 	     _("number of video buffers"),
@@ -706,6 +708,11 @@ static int fe_xine_init(frontend_t *this_gen, const char *audio_driver,
 	       "also increased latency and memory "
 	       "consumption."),
 	     20, NULL, NULL);
+  if (old_pes_buffers < 50 || old_pes_buffers > 10000) {
+    LOGMSG("Fixing invalid buffer size (%d) in config", old_pes_buffers);
+    x_upd_num("engine.buffers.video_num_buffers", 250);
+    old_pes_buffers = 250;
+  }
   x_reg_num ("engine.buffers.audio_num_buffers",
 	     500,
 	     _("number of audio buffers"),
