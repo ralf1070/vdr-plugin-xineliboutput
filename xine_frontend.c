@@ -733,8 +733,10 @@ static int fe_xine_init(frontend_t *this_gen, const char *audio_driver,
     return 0;
 
   x_upd_num("video.device.xv_double_buffer", 1);
-  if (pes_buffers > 50)
+  if (pes_buffers >= 50)
     x_upd_num("engine.buffers.video_num_buffers", pes_buffers);
+  else
+    pes_buffers = old_pes_buffers;
 
   if(this->video_port_name) {
     if(video_driver && !strcmp(video_driver, "fb"))
