@@ -329,6 +329,9 @@ ICECCallbacks callbacks = {
 
 static void _libcec_config_clear(libcec_configuration *p)
 {
+#ifdef HAVE_LIBCEC_4
+  libcec_clear_configuration(p);
+#else
   memset(p, 0, sizeof(*p));
 
   p->iPhysicalAddress = CEC_PHYSICAL_ADDRESS_TV;
@@ -400,6 +403,7 @@ static void _libcec_config_clear(libcec_configuration *p)
 
   p->callbackParam = NULL;
   p->callbacks = NULL;
+#endif /* HAVE_LIBCEC_4 */
 }
 
 static int _cec_parse_edid(uint8_t *edid, int size)
