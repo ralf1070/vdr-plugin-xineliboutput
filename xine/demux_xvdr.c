@@ -1106,7 +1106,10 @@ static void demux_xvdr_parse_pack (demux_xvdr_t *this)
   /* If this is not a block for the demuxer, pass it
    * straight through. */
   if (buf->type != BUF_DEMUX_BLOCK) {
-    ts_data_flush (this->ts_data);
+    if (buf->type == BUF_CONTROL_RESET_DECODER)
+      ts_data_seek (this->ts_data);
+    else
+      ts_data_flush (this->ts_data);
     demux_xvdr_fwd_buf (this, buf);
     return;
   }

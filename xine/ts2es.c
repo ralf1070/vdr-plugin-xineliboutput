@@ -288,6 +288,17 @@ void ts2es_flush(ts2es_t *this)
   }
 }
 
+void ts2es_reset(ts2es_t *this)
+{
+  if (this->buf) {
+    LOGDBG("ts2es: reset, dropping buffer");
+    this->buf->free_buffer(this->buf);
+    this->buf = NULL;
+  }
+  this->pes_error = 1;
+  this->first_pusi_seen = 0;
+}
+
 void ts2es_dispose(ts2es_t *data)
 {
   if (data) {

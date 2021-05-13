@@ -100,6 +100,23 @@ void ts_data_flush(ts_data_t *ts_data)
   }
 }
 
+void ts_data_seek(ts_data_t *ts_data)
+{
+  if (ts_data) {
+
+    int i;
+
+    if (ts_data->video)
+      ts2es_reset(ts_data->video);
+
+    for (i = 0; ts_data->audio[i]; i++)
+      ts2es_reset(ts_data->audio[i]);
+
+    for (i = 0; ts_data->spu[i]; i++)
+      ts2es_reset(ts_data->spu[i]);
+  }
+}
+
 void ts_data_dispose(ts_data_t **ts_data)
 {
   if (*ts_data) {

@@ -4066,6 +4066,8 @@ static void data_stream_parse_control(vdr_input_plugin_t *this, char *cmd)
       this->discard_index_ds = index;
 
       this->block_buffer->clear(this->block_buffer);
+      /* make sure ts demuxer internal queues are properly reset */
+      put_control_buf(this->block_buffer, this->buffer_pool, BUF_CONTROL_RESET_DECODER);
 
       wait_stream_sync(this);
     }

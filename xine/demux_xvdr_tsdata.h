@@ -34,6 +34,7 @@ typedef struct ts_data_s ts_data_t;
 
 void ts_data_ts2es_init (ts_data_t **ts_data, fifo_buffer_t *video_fifo, fifo_buffer_t *audio_fifo);
 void ts_data_flush      (ts_data_t *ts_data);
+void ts_data_seek       (ts_data_t *ts_data);
 void ts_data_dispose    (ts_data_t **ts_data);
 
 void ts_data_reset_audio(ts_data_t *ts_data, fifo_buffer_t *audio_fifo, int keep_channel);
