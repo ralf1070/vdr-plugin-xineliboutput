@@ -81,7 +81,7 @@ typedef struct fe_s {
   uint16_t    height;          /* */
   uint16_t    video_width;     /* size of video frame */
   uint16_t    video_height;    /* */
-  uint16_t    pes_buffers;     /* max. number of PES packets in video fifo */
+  int         pes_buffers;     /* max. number of PES packets in video fifo. -1 = do not change. */
   uint8_t     aspect;          /* aspect ratio of video window (user setting) */
   uint8_t     overscan;        /* overscan in % (crop video borders) */
 /*uint8_t     cropping : 1;*/
