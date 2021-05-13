@@ -23,6 +23,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include <pthread.h>
 
 #include <xine/xine_internal.h>
 #include <xine/xineutils.h>
@@ -85,6 +86,7 @@ typedef struct demux_xvdr_s {
   input_plugin_t       *input;
 
   ts_data_t            *ts_data;        /* MPEG-TS stuff */
+  pthread_mutex_t       ts_data_seek_lock;
 
   int64_t               last_pts[2];
   int64_t               last_vpts;
@@ -357,6 +359,7 @@ static void demux_xvdr_fwd_buf(demux_xvdr_t *this, buf_element_t *buf)
   /* decoder flush --> video_fifo */
   if (buf->type == BUF_CONTROL_FLUSH_DECODER) {
     /* append sequence end code */
+    /* note: ts is already flushed (for all ctrl bufs) */
     post_sequence_end (this->video_fifo, this->video_type);
     this->video_fifo->put (this->video_fifo, buf);
     return;
@@ -405,6 +408,8 @@ static unsigned int vtype_to_xine_buf_type(unsigned vtype)
 
 static void demux_xvdr_parse_ts (demux_xvdr_t *this, buf_element_t *buf)
 {
+  pthread_mutex_lock(&this->ts_data_seek_lock);
+
   if (!this->ts_data)
     this->ts_data = calloc(1, sizeof(ts_data_t));
 
@@ -518,6 +523,8 @@ static void demux_xvdr_parse_ts (demux_xvdr_t *this, buf_element_t *buf)
     buf->content += TS_SIZE;
     buf->size    -= TS_SIZE;
   }
+
+  pthread_mutex_unlock(&this->ts_data_seek_lock);
 
   buf->free_buffer(buf);
 }
@@ -1058,8 +1065,10 @@ static void demux_xvdr_parse_pes (demux_xvdr_t *this, buf_element_t *buf)
   this->stream_id  = p[3];
 
   if (this->ts_data) {
+    pthread_mutex_lock(&this->ts_data_seek_lock);
     ts_data_flush(this->ts_data);
     ts_data_dispose(&this->ts_data);
+    pthread_mutex_unlock(&this->ts_data_seek_lock);
   }
 
   if (IS_VIDEO_PACKET(p)) {
@@ -1096,7 +1105,9 @@ static void demux_xvdr_parse_pack (demux_xvdr_t *this)
   if (!buf) {
     if (errno == EINTR) {
       LOGVERBOSE("input->read_block() was interrupted");
+      pthread_mutex_lock(&this->ts_data_seek_lock);
       ts_data_flush(this->ts_data);
+      pthread_mutex_unlock(&this->ts_data_seek_lock);
     } else if (errno != EAGAIN) {
       LOGDBG("DEMUX_FINISHED (input returns NULL with error)");
       this->status = DEMUX_FINISHED;
@@ -1108,10 +1119,12 @@ static void demux_xvdr_parse_pack (demux_xvdr_t *this)
   /* If this is not a block for the demuxer, pass it
    * straight through. */
   if (buf->type != BUF_DEMUX_BLOCK) {
+    pthread_mutex_lock(&this->ts_data_seek_lock);
     if (buf->type == BUF_CONTROL_RESET_DECODER)
       ts_data_seek (this->ts_data);
     else
       ts_data_flush (this->ts_data);
+    pthread_mutex_unlock(&this->ts_data_seek_lock);
     demux_xvdr_fwd_buf (this, buf);
     return;
   }
@@ -1154,6 +1167,8 @@ static void demux_xvdr_dispose (demux_plugin_t *this_gen)
 
   ts_data_dispose(&this->ts_data);
 
+  pthread_mutex_destroy(&this->ts_data_seek_lock);
+
   free (this);
 }
 
@@ -1162,10 +1177,12 @@ static int demux_xvdr_get_status (demux_plugin_t *this_gen)
   demux_xvdr_t *this = (demux_xvdr_t *) this_gen;
 
   if (this->status != DEMUX_OK) {
+    pthread_mutex_lock(&this->ts_data_seek_lock);
     if (this->ts_data) {
       LOGMSG("demux_xvdr_get_status(): status != DEMUX_OK. -> freeing ts_data");
       ts_data_dispose(&this->ts_data);
     }
+    pthread_mutex_unlock(&this->ts_data_seek_lock);
   }
 
   return this->status;
@@ -1205,7 +1222,10 @@ static int demux_xvdr_seek (demux_plugin_t *this_gen,
   this->audio_type    = 0;
   this->subtitle_type = 0;
   this->bih_posted    = 0;
+
+  pthread_mutex_lock(&this->ts_data_seek_lock);
   ts_data_dispose(&this->ts_data);
+  pthread_mutex_unlock(&this->ts_data_seek_lock);
 
   if (!playing) {
 
@@ -1278,6 +1298,8 @@ static demux_plugin_t *demux_xvdr_open_plugin (demux_class_t *class_gen,
 
   detect_video_decoders(this);
   detect_audio_decoders(this);
+
+  pthread_mutex_init(&this->ts_data_seek_lock, NULL);
 
   return &this->demux_plugin;
 }
