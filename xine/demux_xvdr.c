@@ -466,6 +466,7 @@ static void demux_xvdr_parse_ts (demux_xvdr_t *this, buf_element_t *buf)
         while (vbuf) {
           buf_element_t *next = vbuf->next;
           check_newpts( this, vbuf, PTS_VIDEO );
+          vbuf->next = NULL;
 
           this->stream->video_fifo->put(this->stream->video_fifo, vbuf);
           vbuf = next;
@@ -484,6 +485,7 @@ static void demux_xvdr_parse_ts (demux_xvdr_t *this, buf_element_t *buf)
               buf_element_t *next = abuf->next;
               check_newpts( this, abuf, PTS_AUDIO );
               track_audio_stream_change (this, abuf);
+              abuf->next = NULL;
 
               this->stream->audio_fifo->put(this->stream->audio_fifo, abuf);
               abuf = next;
