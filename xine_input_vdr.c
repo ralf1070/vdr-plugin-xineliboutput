@@ -3628,6 +3628,8 @@ static void *vdr_control_thread(void *this_gen)
   while(bSymbolsFound && counter>0 && ! this->funcs.fe_control) {
     xine_usec_sleep(50*1000);
     counter--;
+    if (!this->control_running)
+      pthread_exit(NULL);
   } 
 
   if (this->osd_manager && this->osd_manager->argb_supported(this->stream)) {
