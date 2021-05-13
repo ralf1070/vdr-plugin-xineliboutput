@@ -6323,13 +6323,17 @@ static const demuxer_info_t demux_info_xvdr = {
   100                      /* priority */
 };
 
+static const input_info_t input_info_xvdr = {
+  100                      /* priority */
+};
+
 /*
  * exported plugin catalog entry
  */
 
 const plugin_info_t xine_plugin_info[] __attribute__((visibility("default"))) = {
   /* type, API, "name", version, special_info, init_function */
-  { PLUGIN_INPUT, INPUT_PLUGIN_IFACE_VERSION,   MRL_ID, XINE_VERSION_CODE, NULL,             input_xvdr_init_class },
+  { PLUGIN_INPUT, INPUT_PLUGIN_IFACE_VERSION,   MRL_ID, XINE_VERSION_CODE, &input_info_xvdr, input_xvdr_init_class },
 
   { PLUGIN_DEMUX, DEMUXER_PLUGIN_IFACE_VERSION, MRL_ID, XINE_VERSION_CODE, &demux_info_xvdr, demux_xvdr_init_class },
 
