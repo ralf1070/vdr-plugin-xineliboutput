@@ -114,6 +114,10 @@ osd_rle_elem_t *rle_scale_nearest(const osd_rle_elem_t *old_rle, int *rle_elems,
   osd_rle_elem_t *new_rle = (osd_rle_elem_t*)malloc(sizeof(osd_rle_elem_t)*rle_size);
   osd_rle_elem_t *new_rle_start = new_rle;
 
+  *rle_elems = 0;
+  if (!new_rle)
+    return NULL;
+
   /* we assume rle elements are breaked at end of line */
   while (old_y < old_h) {
     unsigned elems_current_line = 0;

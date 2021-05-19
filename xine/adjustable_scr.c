@@ -313,6 +313,8 @@ adjustable_scr_t* adjustable_scr_start (xine_t *xine)
   scr_impl_t *this;
 
   this = calloc(1, sizeof(scr_impl_t));
+  if (!this)
+    return NULL;
 
   /* xine scr plugin interface */
   this->scr.interface_version = 3;
