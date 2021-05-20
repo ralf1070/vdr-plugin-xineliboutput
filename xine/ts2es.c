@@ -290,7 +290,14 @@ buf_element_t *ts2es_put(ts2es_t *this, uint8_t *data, fifo_buffer_t *src_fifo)
 
 void ts2es_flush(ts2es_t *this)
 {
+  if (this->first_pusi_seen && !this->buf && !this->frame_end_sent) {
+    /* make sure we emit FRAME_END */
+    this->buf = this->fifo->buffer_pool_alloc(this->fifo);
+    this->buf->type = this->xine_buf_type;
+    this->buf->next = NULL;
+  }
   if (this->buf) {
+    LOGDBG("ts2es: flushing buffer");
 
     this->buf->decoder_flags |= BUF_FLAG_FRAME_END;
 
@@ -299,6 +306,9 @@ void ts2es_flush(ts2es_t *this)
 
     this->fifo->put (this->fifo, this->buf);
     this->buf = NULL;
+
+    this->frame_end_sent = 1;
+    this->first_pusi_seen = 0;
   }
 }
 
