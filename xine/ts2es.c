@@ -256,6 +256,12 @@ buf_element_t *ts2es_put(ts2es_t *this, uint8_t *data, fifo_buffer_t *src_fifo)
       memmove(this->buf->mem, this->buf->content, this->buf->size);
       this->buf->content = this->buf->mem;
     }
+    /* check for invalid header */
+    if (this->pes_error) {
+      this->buf->free_buffer(this->buf);
+      this->buf = NULL;
+      return NULL;
+    }
   }
 
   /* check if PES packet is complete */
