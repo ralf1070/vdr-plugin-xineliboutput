@@ -249,6 +249,13 @@ buf_element_t *ts2es_put(ts2es_t *this, uint8_t *data, fifo_buffer_t *src_fifo)
   /* parse PES header */
   if (pusi) {
     ts2es_parse_pes(this);
+
+    /* drop PES header */
+    size_t hlen = this->buf->content - this->buf->mem;
+    if (hlen) {
+      memmove(this->buf->mem, this->buf->content, this->buf->size);
+      this->buf->content = this->buf->mem;
+    }
   }
 
   /* check if PES packet is complete */
