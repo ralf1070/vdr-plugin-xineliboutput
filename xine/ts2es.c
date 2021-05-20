@@ -180,13 +180,14 @@ buf_element_t *ts2es_put(ts2es_t *this, uint8_t *data, fifo_buffer_t *src_fifo)
   }
 
   /* drop broken PES packets */
-  if (this->pes_error && !pusi) {
+  if (this->pes_error) {
     if (this->buf) {
-      LOGDBG("ts2es: dropping broken PES packet");
+      LOGMSG("ts2es: dropping broken PES packet");
       this->buf->free_buffer(this->buf);
       this->buf = NULL;
     }
-    return NULL;
+    if (!pusi)
+      return NULL;
   }
 
   /* handle new payload unit */
