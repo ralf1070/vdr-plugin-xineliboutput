@@ -4777,27 +4777,6 @@ static off_t vdr_plugin_read (input_plugin_t *this_gen, void *buf_gen, off_t len
 }
 
 /*
- * update_frames()
- *
- * Update frame type counters.
- * Collected information is used to start replay when enough data has been buffered
- */
-static uint8_t update_frames(vdr_input_plugin_t *this, const uint8_t *data, int len)
-{
-  uint8_t type = pes_get_picture_type(data, len);
-
-  if (!this->I_frames)
-    this->P_frames = this->B_frames = 0;
-  switch (type) {
-    case I_FRAME: this->I_frames++; LOGSCR_VERBOSE("I"); break;
-    case P_FRAME: this->P_frames++; LOGSCR_VERBOSE("P"); break;
-    case B_FRAME: this->B_frames++; LOGSCR_VERBOSE("B"); break;
-    default: break;
-  }
-  return type;
-}
-
-/*
  * Preprocess buffer before passing it to demux
  *  - handle discard
  *  - handle display blanking
@@ -4901,29 +4880,6 @@ static void postprocess_buf(vdr_input_plugin_t *this, buf_element_t *buf, int ne
 
     pthread_mutex_unlock(&this->lock);
   }
-
-  if (buf->type != BUF_DEMUX_BLOCK || DATA_IS_TS(buf->content))
-    return;
-
-#if 0
-  /* this is done in demux */
-
-  /* generated still images start with empty video PES, PTS = 0.
-     Reset metronom pts so images will be displayed */
-  if(this->still_mode && buf->size == 14) {
-    int64_t pts = pes_get_pts(buf->content, buf->size);
-    if(pts==0) {
-      vdr_x_demux_control_newpts(this->stream, pts, BUF_FLAG_SEEK);
-      /* delay frame 10ms (9000 ticks) */
-      /*buf->content[12] = (uint8_t)((10*90) >> 7);*/
-    }
-  }
-#endif
-
-  /* Count video frames for SCR tuning algorithm */
-  if(this->live_mode && this->I_frames < 4)
-    if(IS_VIDEO_PACKET(buf->content) && buf->size > 32)
-      update_frames(this, buf->content, buf->size);
 }
 
 static void handle_disconnect(vdr_input_plugin_t *this)
@@ -5259,6 +5215,12 @@ static int vdr_plugin_get_optional_data (input_plugin_t *this_gen,
     return INPUT_OPTIONAL_SUCCESS;
   }
 #endif
+  if (data_type == INPUT_OPTIONAL_DATA_XVDR_FRAMES) {
+    vdr_input_plugin_t *this = (vdr_input_plugin_t *) this_gen;
+    int *idata = data;
+    this->I_frames = idata[0];
+    this->P_frames = idata[1];
+  }
   return INPUT_OPTIONAL_UNSUPPORTED;
 }
 

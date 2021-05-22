@@ -95,6 +95,9 @@ typedef struct demux_xvdr_s {
   uint32_t              audio_type;
   uint32_t              subtitle_type;
 
+  /* recovery point detection and initial buffering */
+  unsigned              I_frames, P_frames, B_frames;
+
   /* current buf_element */
   int64_t               pts;
   int64_t               dts;
@@ -230,7 +233,6 @@ static void check_newpts(demux_xvdr_t *this, buf_element_t *buf, int video )
     if (this->send_newpts || (this->last_pts[video] && abs(diff)>WRAP_THRESHOLD)) {
 
       LOGVERBOSE("New PTS: %"PRId64" (%s)", buf->pts, video ? "VIDEO" : "AUDIO");
-
       if (this->buf_flag_seek) {
         _x_demux_control_newpts(this->stream, buf->pts, BUF_FLAG_SEEK);
         this->buf_flag_seek = 0;
@@ -386,6 +388,44 @@ static void demux_xvdr_fwd_buf(demux_xvdr_t *this, buf_element_t *buf)
 }
 
 /*
+ * Frame counting for initial buffering
+ */
+
+static void count_frames(demux_xvdr_t *this, buf_element_t *buf)
+{
+  uint8_t type = NO_PICTURE;
+
+  if (!buf) {
+    this->I_frames = this->P_frames = this->B_frames = 0;
+    return;
+  }
+  if (this->I_frames > 4 || buf->size < 4) {
+    return;
+  }
+
+  if (buf->type == BUF_VIDEO_MPEG) {
+    type = mpeg2_get_picture_type(buf->content, buf->size);
+  } else if (buf->type == BUF_VIDEO_H264) {
+    type = h264_get_picture_type(buf->content, buf->size);
+  }
+
+  if (type == NO_PICTURE)
+    return;
+
+  switch (type) {
+    case I_FRAME: this->I_frames++; break;
+    case P_FRAME: if (this->I_frames > 0) this->P_frames++; break;
+    case B_FRAME: if (this->I_frames > 0) this->B_frames++; break;
+    default: break;
+  }
+
+  LOGVERBOSE("frames: I %d P %d B %d\n", this->I_frames, this->P_frames, this->B_frames);
+  int data[] = {this->I_frames, this->P_frames, this->B_frames, 0};
+  this->stream->input_plugin->get_optional_data(this->stream->input_plugin, data,
+                                                INPUT_OPTIONAL_DATA_XVDR_FRAMES);
+}
+
+/*
  * demux_xvdr_parse_ts()
  *
  * MPEG-TS demuxing
@@ -449,6 +489,7 @@ static void demux_xvdr_parse_ts (demux_xvdr_t *this, buf_element_t *buf)
         /* PMT changed, reset ts->es converters */
         LOGDBG("PMT changed, resetting demuxer");
         ts_data_ts2es_init(&ts_data, this->stream->video_fifo, this->stream->audio_fifo);
+        count_frames(this, NULL);
 
         this->video_type = vtype_to_xine_buf_type(ts_data->pmt.video_type);
         if (!this->video_type) {
@@ -471,8 +512,8 @@ static void demux_xvdr_parse_ts (demux_xvdr_t *this, buf_element_t *buf)
         while (vbuf) {
           buf_element_t *next = vbuf->next;
           check_newpts( this, vbuf, PTS_VIDEO );
+          count_frames(this, vbuf);
           vbuf->next = NULL;
-
           this->stream->video_fifo->put(this->stream->video_fifo, vbuf);
           vbuf = next;
         }
@@ -1018,6 +1059,7 @@ static int32_t parse_video_stream(demux_xvdr_t *this, uint8_t *p, buf_element_t 
   buf->size      = this->packet_len;
 
   check_newpts( this, buf, PTS_VIDEO );
+  count_frames( this, buf );
 
   this->video_fifo->put (this->video_fifo, buf);
 
@@ -1120,10 +1162,12 @@ static void demux_xvdr_parse_pack (demux_xvdr_t *this)
    * straight through. */
   if (buf->type != BUF_DEMUX_BLOCK) {
     pthread_mutex_lock(&this->ts_data_seek_lock);
-    if (buf->type == BUF_CONTROL_RESET_DECODER)
+    if (buf->type == BUF_CONTROL_RESET_DECODER) {
+      count_frames(this, NULL);
       ts_data_seek (this->ts_data);
-    else
+    } else {
       ts_data_flush (this->ts_data);
+    }
     pthread_mutex_unlock(&this->ts_data_seek_lock);
     demux_xvdr_fwd_buf (this, buf);
     return;
@@ -1226,6 +1270,7 @@ static int demux_xvdr_seek (demux_plugin_t *this_gen,
   this->bih_posted    = 0;
 
   pthread_mutex_lock(&this->ts_data_seek_lock);
+  count_frames(this, NULL);
   ts_data_dispose(&this->ts_data);
   pthread_mutex_unlock(&this->ts_data_seek_lock);
 
