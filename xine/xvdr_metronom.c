@@ -428,6 +428,8 @@ xvdr_metronom_t *xvdr_metronom_init(xine_stream_t *stream)
   }
 
   xvdr_metronom_impl_t *this = calloc(1, sizeof(xvdr_metronom_impl_t));
+  if (!this)
+    return NULL;
 
   this->stream        = stream;
   this->orig_metronom = stream->metronom;
