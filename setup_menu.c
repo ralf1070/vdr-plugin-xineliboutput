@@ -25,6 +25,8 @@
 #define indent(x) Label_Ident(x)
 #define inden2(x) Label_Ident(Label_Ident(x))
 
+template<class T> inline T min_(T a, T b) { return a < b ? a : b; }
+template<class T> inline T max_(T a, T b) { return a > b ? a : b; }
 
 namespace XinelibOutputSetupMenu {
 
@@ -145,11 +147,11 @@ cMenuSetupAudio::cMenuSetupAudio(cXinelibDevice *Dev)
 
   char *pt;
   if(NULL != (pt=strstr(xc.audio_vis_goom_opts, "width=")))
-    goom_width = max(320, min(1920, atoi(pt+6)));
+    goom_width = max_(320, min_(1920, atoi(pt+6)));
   if(NULL != (pt=strstr(xc.audio_vis_goom_opts, "height=")))
-    goom_height = max(240, min(1280, atoi(pt+7)));
+    goom_height = max_(240, min_(1280, atoi(pt+7)));
   if(NULL != (pt=strstr(xc.audio_vis_goom_opts, "fps=")))
-    goom_fps = max(1, min(100, atoi(pt+4)));
+    goom_fps = max_(1, min_(100, atoi(pt+4)));
 
   Set();
 }

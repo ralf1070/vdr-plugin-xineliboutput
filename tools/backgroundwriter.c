@@ -28,6 +28,7 @@
 
 #include "backgroundwriter.h"
 
+template<class T> inline T min_(T a, T b) { return a < b ? a : b; }
 
 #define MAX_OVERFLOWS_BEFORE_DISCONNECT 1000 // ~ 1 second
 
@@ -185,7 +186,7 @@ void cTcpWriter::Action(void)
         // drop only data packets, not control messages
         stream_tcp_header_t *header = (stream_tcp_header_t*)Data;
         if (eStreamId(header->stream) == sidVdr) {
-          Count = min(Count, (int)(StartPos - GetPos));
+          Count = min_<int>(Count, (int)(StartPos - GetPos));
 
           // size of next (complete) packet.
           // drop only one packet at time.
@@ -226,7 +227,7 @@ void cTcpWriter::Action(void)
 
     } else {
       // end of prev frame
-      Count = min(Count, (int)(NextHeaderPos-GetPos));
+      Count = min_<int>(Count, (int)(NextHeaderPos-GetPos));
     }
 
     errno = 0;
@@ -338,7 +339,7 @@ void cRawWriter::Action(void)
       // Discard data ?
       if (StartPos > GetPos) {
         // we're at frame boundary
-        Count = min(Count, (int)(StartPos - GetPos));
+        Count = min_<int>(Count, (int)(StartPos - GetPos));
 
         m_RingBuffer.Del(Count);
         GetPos += Count;
@@ -369,7 +370,7 @@ void cRawWriter::Action(void)
 
     } else {
       // end of prev frame
-      Count = min(Count, (int)(NextHeaderPos-GetPos));
+      Count = min_<int>(Count, (int)(NextHeaderPos-GetPos));
     }
 
     errno = 0;

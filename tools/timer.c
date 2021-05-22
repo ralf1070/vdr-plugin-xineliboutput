@@ -24,6 +24,8 @@
 #  define TRACEF(x)
 #endif
 
+template<class T> inline T max_(T a, T b) { return a > b ? a : b; }
+
 // ---------------------------- cTimerThreadEvent ----------------------------
 
 class cTimerThreadEvent : public cListObject {
@@ -121,7 +123,7 @@ class cTimerThread : public cThread {
       m_Lock.Lock();
       while(m_Events.First()) {
         m_Signal.TimedWait(m_Lock, 
-			   max(1, m_Events.First()->TimeToNextEvent()));
+                           max_<int>(1, m_Events.First()->TimeToNextEvent()));
         TRACE("cTimerThread::Action waked up");
         while(NULL != (m_RunningEvent = m_Events.First()) && 
 	      m_RunningEvent->TimeToNextEvent() <= 0) {
@@ -204,7 +206,7 @@ class cTimerThread : public cThread {
         m_Instance->m_Lock.Lock();
         m_Instance->m_Signal.Broadcast();
       }
-      m_Instance->Add(new cTimerThreadEvent(Handler, max(1U,TimeoutMs), 
+      m_Instance->Add(new cTimerThreadEvent(Handler, max_<unsigned int>(1U,TimeoutMs),
 					    DeleteOnCancel));
       m_Instance->m_Lock.Unlock();
       m_InstanceLock.Unlock();

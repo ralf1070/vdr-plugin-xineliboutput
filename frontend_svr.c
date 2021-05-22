@@ -62,8 +62,8 @@
 #define REMOTE_SYNC_TIMEOUT    1000   /* ms */
 #define REMOTE_STC_TIMEOUT      300   /* ms */
 
-#undef  MIN
-#define MIN(a,b) ( (a) < (b) ? (a) : (b))
+template<class T> inline T min_(T a, T b) { return a < b ? a : b; }
+template<class T> inline T max_(T a, T b) { return a > b ? a : b; }
 
 typedef struct grab_result {
   int    Size;
@@ -324,7 +324,7 @@ static int write_osd_command(cxSocket& s, osd_command_t *cmd)
                  (ssize_t)(sizeof(osd_clut_t) * ntohl(cmd->colors)) +
                  (ssize_t)(ntohl(cmd->datalen));
 
-  if(max > 0 && max < MIN(size, 1024)) {
+  if(max > 0 && max < min_<ssize_t>(size, 1024)) {
 /* #warning TODO: buffer latest failed OSD and retry
                   -> skipped OSDs can be left out but
                   latest will be always delivered */
@@ -594,13 +594,13 @@ int cXinelibServer::Poll(cPoller &Poller, int TimeoutMs)
       if(fd_control[i].open()) {
         if(m_bConfigOk[i]) {
           if(m_Writer[i])
-            Free = min(Free, m_Writer[i]->Free());
+            Free = min_(Free, m_Writer[i]->Free());
           else if(m_bUdp[i])
             Udp++;
           Clients++;
         } else if(m_ConnType[i] & (ctHttp|ctRtspMux)) {
           if(m_Writer[i]) {
-            FreeHttp = min(FreeHttp, m_Writer[i]->Free());
+            FreeHttp = min_(FreeHttp, m_Writer[i]->Free());
             Http++;
           }
         }
@@ -646,13 +646,13 @@ int cXinelibServer::Poll(cPoller &Poller, int TimeoutMs)
         (!Clients && FreeHttp < 8128)) {
 
       if(TimeoutMs > 0)
-        cCondWait::SleepMs(min(TimeoutMs, 5));
+        cCondWait::SleepMs(min_(TimeoutMs, 5));
       TimeoutMs -= 5;
 
     } else {
-      Free = min(Free, FreeHttp) / 2070;
-      Free = min(Free, FreeUdp);
-      return max(0, Free);
+      Free = min_(Free, FreeHttp) / 2070;
+      Free = min_(Free, FreeUdp);
+      return max_(0, Free);
     }
 
   } while(TimeoutMs > 0);
