@@ -143,7 +143,7 @@ uint8_t pes_get_picture_type(const uint8_t *buf, int len)
   }
 
   if (buf[0] == 0x00 && buf[1] == 0x00 && buf[2] == 0x01) {
-    if (buf[3] == NAL_AUD)
+    if ((buf[3] & 0x1f) == NAL_AUD)
       return h264_get_picture_type(buf, len);
     return mpeg2_get_picture_type(buf, len);
   }
@@ -158,7 +158,7 @@ int pes_get_video_size(const uint8_t *buf, int len, video_size_t *size, int h264
   buf += i;
   len -= i;
 
-  if (h264 || IS_NAL_AUD(buf))
+  if (h264 || IS_NAL_AUD(buf) || IS_NAL_AUD(buf+1))
     return h264_get_video_size(buf, len, size);
 
   return mpeg2_get_video_size(buf, len, size);
