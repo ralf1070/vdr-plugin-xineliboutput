@@ -102,6 +102,7 @@ typedef enum {
   HDMV_SPU_91_INTERACTIVE = 0x91 | STREAM_HDMV, /* Interactive Graphics */
   HDMV_SPU_92_TEXT        = 0x92 | STREAM_HDMV, /* Text subtitles */
 
+  STREAM_NONE             = 0,
 } ts_stream_type;
 
 /* stream info descriptors */

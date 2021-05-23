@@ -375,6 +375,7 @@ int ts_parse_pmt (pmt_data_t *pmt, unsigned program_no, const uint8_t *pkt)
   pmt->audio_tracks_count = 0;
   pmt->spu_tracks_count = 0;
   pmt->video_pid = INVALID_PID;
+  pmt->video_type = STREAM_NONE;
 
   /* ES definitions start here */
   program_info_length = ((pmt->pmt[10] << 8) | pmt->pmt[11]) & 0x0fff;
