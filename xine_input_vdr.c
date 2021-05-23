@@ -5886,7 +5886,7 @@ static int vdr_plugin_open_net (input_plugin_t *this_gen)
 
     /* try UDP ? */
 
-    if(this->fd_data < 0 && !this->tcp) {
+    if(this->fd_data < 0 && this->udp) {
       LOGMSG("Connecting (data) to udp://%s ...", host);
       /* flush control buffer (if RTP was tried first) */
       while(0 < recv(this->fd_control, tmpbuf, 255, 0)) ;
