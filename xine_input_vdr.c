@@ -1496,7 +1496,7 @@ static void wait_fifos_empty(xine_stream_t *stream, int timeout_ms)
   LOGMSG("wait_fifos_empty: timeout! video=%d audio=%d", V, A);
 }
 
-static buf_element_t *get_buf_element(vdr_input_plugin_t *this, int size, int force)
+static buf_element_t *get_buf_element(vdr_input_plugin_t *this, int size)
 {
   buf_element_t *buf = NULL;
 
@@ -1504,12 +1504,12 @@ static buf_element_t *get_buf_element(vdr_input_plugin_t *this, int size, int fo
   if (this->hd_stream && size <= HD_BUF_ELEM_SIZE) {
     if (this->hd_buffer->buffer_pool_num_free > (int)this->reserved_buffers)
       buf = this->hd_buffer->buffer_pool_try_alloc(this->hd_buffer);
-    if (!force && !buf)
+    if (!buf)
       return NULL;
   }
 
   /* limit max. buffered data */
-  if(!force && !buf) {
+  if(!buf) {
     if (this->buffer_pool->buffer_pool_num_free < (int)this->reserved_buffers)
       return NULL;
   }
@@ -1544,7 +1544,7 @@ static buf_element_t *get_buf_element(vdr_input_plugin_t *this, int size, int fo
 
 static buf_element_t *get_buf_element_timed(vdr_input_plugin_t *this, int size, int timeout)
 {
-  buf_element_t *buf = get_buf_element (this, size, 0);
+  buf_element_t *buf = get_buf_element (this, size);
   if (!buf) {
     int             result = 0;
     fifo_buffer_t  *fifo   = this->hd_stream ? this->hd_buffer : this->buffer_pool;
@@ -1555,7 +1555,7 @@ static buf_element_t *get_buf_element_timed(vdr_input_plugin_t *this, int size, 
       mutex_lock_cancellable (&fifo->buffer_pool_mutex);
       result = pthread_cond_timedwait (&fifo->buffer_pool_cond_not_empty, &fifo->buffer_pool_mutex, &abstime);
       mutex_unlock_cancellable (&fifo->buffer_pool_mutex);
-      buf = get_buf_element (this, size, 0);
+      buf = get_buf_element (this, size);
     } while (!buf && !result);
   }
   return buf;
@@ -4730,7 +4730,7 @@ static int vdr_plugin_write(vdr_input_plugin_if_t *this_if, int stream, uint64_t
 
   VDR_ENTRY_LOCK(0);
 
-  buf = get_buf_element(this, len, 0);
+  buf = get_buf_element(this, len);
   if(!buf) {
     /* need counter to filter non-fatal overflows
        (VDR is not polling for every PES packet) */
