@@ -1521,13 +1521,10 @@ static buf_element_t *get_buf_element(vdr_input_plugin_t *this, int size)
       LOGDBG("get_buf_element: big PES (%d bytes) !", size);
     }
     else { /* len>64k */
+      buf = this->block_buffer->buffer_pool_try_alloc(this->block_buffer);
       LOGDBG("get_buf_element: jumbo PES (%d bytes) !", size);
     }
   }
-
-  /* final try from audio fifo */
-  if(!buf)
-    buf = this->stream->audio_fifo->buffer_pool_try_alloc(this->stream->audio_fifo);
 
   /* set up defaults */
   if (buf) {
