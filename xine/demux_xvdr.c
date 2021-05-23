@@ -1132,6 +1132,7 @@ static void demux_xvdr_parse_pack (demux_xvdr_t *this)
   p = buf->content; /* len = this->blocksize; */
   buf->decoder_flags = 0;
 
+  if (LIKELY(buf->size > 5)) {
   if (DATA_IS_TS(p)) {
     demux_xvdr_parse_ts (this, buf);
     return;
@@ -1139,6 +1140,7 @@ static void demux_xvdr_parse_pack (demux_xvdr_t *this)
   if (DATA_IS_PES(p)) {
     demux_xvdr_parse_pes (this, buf);
     return;
+  }
   }
 
   LOGMSG("Header %02x %02x %02x (should be 0x000001 or 0x47)", p[0], p[1], p[2]);
