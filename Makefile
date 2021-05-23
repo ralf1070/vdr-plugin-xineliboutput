@@ -340,7 +340,7 @@ $(I18Npot): $(wildcard *.c)
 
 $(I18Nmsgs): $(DESTDIR)$(LOCDIR)/%/LC_MESSAGES/vdr-$(PLUGIN).mo: $(PODIR)/%.mo
 	@echo INSTALL $^
-	install -D -m644 $< $@
+	@install -D -m644 $< $@
 endif
 
 .PHONY: i18n
