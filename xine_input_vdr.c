@@ -1506,16 +1506,14 @@ static buf_element_t *get_buf_element(vdr_input_plugin_t *this, int size)
       buf = this->hd_buffer->buffer_pool_try_alloc(this->hd_buffer);
     if (!buf)
       return NULL;
-  }
+
+  } else {
 
   /* limit max. buffered data */
-  if(!buf) {
     if (this->buffer_pool->buffer_pool_num_free < (int)this->reserved_buffers)
       return NULL;
-  }
 
   /* get smallest possible buffer */
-  if(!buf) {
     if(size < 8000)
       buf = this->buffer_pool->buffer_pool_try_alloc(this->buffer_pool);
     else if(size < 0xffff) {
