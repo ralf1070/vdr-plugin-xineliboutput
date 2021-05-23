@@ -1238,27 +1238,6 @@ static void printf_vdr(vdr_input_plugin_t *this, const char *fmt, ...)
 
 /************************** BUFFER HANDLING ******************************/
 
-static void buffer_pool_free (buf_element_t *element) 
-{
-  fifo_buffer_t *this = (fifo_buffer_t *) element->source;
-
-  pthread_mutex_lock (&this->buffer_pool_mutex);
-
-  element->next = this->buffer_pool_top;
-  this->buffer_pool_top = element;
-
-  this->buffer_pool_num_free++;
-  if (this->buffer_pool_num_free > this->buffer_pool_capacity) {
-    LOGERR("xine-lib:buffer: There has been a fatal error: TOO MANY FREE's");
-    _x_abort();
-  }
-
-  if(this->buffer_pool_num_free > 20)
-    pthread_cond_signal (&this->buffer_pool_cond_not_empty);
-
-  pthread_mutex_unlock (&this->buffer_pool_mutex);
-}
-
 static buf_element_t *fifo_buffer_try_get(fifo_buffer_t *fifo)
 {
   int i;
@@ -1371,6 +1350,28 @@ static void fifo_buffer_dispose (fifo_buffer_t *this)
   pthread_mutex_destroy(&this->buffer_pool_mutex);
   pthread_cond_destroy(&this->buffer_pool_cond_not_empty);
   free (this);
+}
+
+static void buffer_pool_free (buf_element_t *element) 
+{
+  fifo_buffer_t *this = (fifo_buffer_t *) element->source;
+
+  pthread_mutex_lock (&this->buffer_pool_mutex);
+
+  element->next = this->buffer_pool_top;
+  this->buffer_pool_top = element;
+
+  this->buffer_pool_num_free++;
+  if (this->buffer_pool_num_free > this->buffer_pool_capacity) {
+    LOGERR("xine-lib:buffer: There has been a fatal error: TOO MANY FREE's");
+    _x_abort();
+  }
+
+  if(this->buffer_pool_num_free > 20) {
+    pthread_cond_signal (&this->buffer_pool_cond_not_empty);
+  }
+
+  pthread_mutex_unlock (&this->buffer_pool_mutex);
 }
 
 static fifo_buffer_t *fifo_buffer_new (xine_stream_t *stream, int num_buffers, uint32_t buf_size)
@@ -1536,8 +1537,6 @@ static buf_element_t *get_buf_element(vdr_input_plugin_t *this, int size, int fo
     buf->size = 0;
     buf->type = BUF_DEMUX_BLOCK;
     buf->pts  = 0;
-
-    buf->free_buffer = buffer_pool_free;
   }
 
   return buf;
@@ -3621,8 +3620,6 @@ static void *vdr_control_thread(void *this_gen)
   int counter = 100;
 
   LOGDBG("Control thread started");
-
-  /*(void)nice(-1);*/
 
   /* wait until state changes from open to play */
   while(bSymbolsFound && counter>0 && ! this->funcs.fe_control) {
