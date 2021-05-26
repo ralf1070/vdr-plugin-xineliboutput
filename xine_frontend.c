@@ -632,6 +632,7 @@ static int fe_xine_init(frontend_t *this_gen, const char *audio_driver,
 			const char *audio_port,
 			const char *video_driver, 
 			int pes_buffers,
+                        int ffmpeg_threads,
 			const char *static_post_plugins,
 			const char *config_file)
 {
@@ -869,14 +870,18 @@ static int fe_xine_init(frontend_t *this_gen, const char *audio_driver,
 
   /* multithreaded decoding / post processing */
 
-  if(guess_cpu_count() > 1) {
-    if(!xine_check_version(1,1,9))
+  if (!ffmpeg_threads)
+    ffmpeg_threads = guess_cpu_count();
+  if (ffmpeg_threads) {
+    if (ffmpeg_threads == 1)
+      LOGMSG("Disabling FFmpeg multithreaded video decoding");
+    else if (!xine_check_version(1,1,9))
       LOGMSG("FFmpeg multithreaded video decoding is not supported in xine-lib < 1.1.9");
     else
       LOGMSG("Enabling FFmpeg multithreaded video decoding");
 
     /* try to enable anyway, maybe someone is using patched 1.1.8 ... */
-    x_upd_num("video.processing.ffmpeg_thread_count", guess_cpu_count());
+    x_upd_num("video.processing.ffmpeg_thread_count", ffmpeg_threads);
 #if 0
     LOGMSG("Enabling multithreaded post processing");
     vpplugin_parse_and_store_post(posts, "thread");

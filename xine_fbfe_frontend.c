@@ -40,6 +40,7 @@ typedef struct fbfe_s {
                       const char *audio_port,
                       const char *video_driver,
                       int pes_buffers,
+                      int ffmpeg_threads,
                       const char *static_post_plugins,
                       const char *config_file);
 
@@ -271,6 +272,7 @@ static int fbfe_xine_init(frontend_t *this_gen, const char *audio_driver,
                           const char *audio_port,
                           const char *video_driver,
                           int pes_buffers,
+                          int ffmpeg_threads,
                           const char *static_post_plugins,
                           const char *config_file)
 {
@@ -280,7 +282,7 @@ static int fbfe_xine_init(frontend_t *this_gen, const char *audio_driver,
     update_DFBARGS(this->x.video_port_name);
 
   return this->fe_xine_init(this_gen, audio_driver, audio_port,
-                            video_driver, pes_buffers, static_post_plugins, config_file);
+                            video_driver, pes_buffers, ffmpeg_threads, static_post_plugins, config_file);
 }
 
 static frontend_t *fbfe_get_frontend(void)

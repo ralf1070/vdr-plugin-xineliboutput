@@ -100,6 +100,7 @@ struct frontend_s {
                     const char *audio_port,
                     const char *video_driver,
                     int pes_buffers,
+                    int ffmpeg_threads,
                     const char *static_post,
                     const char *config_file);
   int  (*xine_open)(frontend_t*, const char *mrl);

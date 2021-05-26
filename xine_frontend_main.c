@@ -148,6 +148,7 @@ static const char help_str[] =
     "   -g, --geometry=WxH[+X+Y]      Set output window geometry (X style)\n"
 #endif // !IS_FBFE
     "   -B, --buffers=x               Number of PES buffers\n"
+    "       --threads=x               Number of ffmpeg decoding threads (default: auto)\n"
     "   -n, --noscaling               Disable all video scaling\n"
     "   -P, --post=name[:arg=val[,arg=val]]\n"
     "                                 Load and use xine post plugin(s)\n"
@@ -214,6 +215,7 @@ static const struct option long_options[] = {
   { "height",     required_argument, NULL, 'h' },
 #endif
   { "buffers",    required_argument, NULL, 'B' },
+  { "threads",    required_argument, NULL,  10 },
   { "noscaling",  no_argument,       NULL, 'n' },
   { "post",       required_argument, NULL, 'P' },
   { "lirc",       optional_argument, NULL, 'L' },
@@ -253,6 +255,7 @@ int main(int argc, char *argv[])
   int ftcp = 0, fudp = 0, frtp = 0, reconnect = 0, firsttry = 1, waitvdr = 0;
   int fullscreen = 0, hud = 0, opengl = 0, xpos = 0, ypos = 0, width = 720, height = 576;
   int pes_buffers = -1;
+  int ffmpeg_threads = 0;
   int scale_video = 1, aspect = 1, modeswitch = 0;
   int daemon_mode = 0, nokbd = 0, noxkbd = 0, slave_mode = 0;
   int repeat_emu = 0;
@@ -417,6 +420,9 @@ int main(int argc, char *argv[])
 #endif // !IS_FBFE
     case 'B': pes_buffers = atoi(optarg);
               PRINTF("Buffers: %d\n", pes_buffers);
+              break;
+    case 10:  ffmpeg_threads = atoi(optarg);
+              PRINTF("FFmpeg thread count: %d\n", ffmpeg_threads);
               break;
     case 'T': tty = optarg;
 #if 0
@@ -650,7 +656,7 @@ int main(int argc, char *argv[])
 
   /* Initialize xine */
   if (!fe->xine_init(fe, audio_driver, audio_device, video_driver,
-                     pes_buffers, static_post_plugins, config_file)) {
+                     pes_buffers, ffmpeg_threads, static_post_plugins, config_file)) {
     fprintf(stderr, "Error initializing xine\n");
     list_xine_plugins(fe, SysLogLevel>2);
     result = -5;
