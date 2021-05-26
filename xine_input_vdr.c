@@ -4864,24 +4864,6 @@ static buf_element_t *preprocess_buf(vdr_input_plugin_t *this, buf_element_t *bu
   return buf;
 }
 
-/*
- * Postprocess buffer before passing it to demuxer
- * - Signal new pts upstream after stream changes
- * - Special handling for still images
- * - Count video frames for SCR tuning
- * - Special handling for ffmpeg mpeg2 video decoder
- */
-static void postprocess_buf(vdr_input_plugin_t *this, buf_element_t *buf, int need_pause)
-{
-  if (need_pause) {
-    pthread_mutex_lock(&this->lock);
-
-    scr_tuning_set_paused(this);
-
-    pthread_mutex_unlock(&this->lock);
-  }
-}
-
 static void handle_disconnect(vdr_input_plugin_t *this)
 {
   LOGMSG("read_block: no data source, returning NULL");
@@ -5010,7 +4992,11 @@ static buf_element_t *vdr_plugin_read_block (input_plugin_t *this_gen,
 
   } while (!buf);
 
-  postprocess_buf(this, buf, need_pause);
+  if (need_pause) {
+    pthread_mutex_lock(&this->lock);
+    scr_tuning_set_paused(this);
+    pthread_mutex_unlock(&this->lock);
+  }
 
   TRACE("vdr_plugin_read_block: return data, pos end = %" PRIu64, this->curpos);
   return buf;
