@@ -5845,26 +5845,18 @@ static int vdr_plugin_open_net (input_plugin_t *this_gen)
 
     if(this->fd_data < 0) {
       LOGMSG("Connecting (data) to tcp://%s:%d ...", host, iport);
-      this->tcp = 0;
       if((this->fd_data = connect_tcp_data_stream(this, host, iport)) < 0) {
+        /* failed */
 	LOGMSG("Data stream connection failed (TCP)");
-	this->tcp = 0;
-      } else {
-	this->tcp = 1;
-      }
-      if(this->tcp) {
-	/* succeed */
-	this->rtp = this->udp = 0;
-	LOGMSG("Data stream connected (TCP)");
-      } else {
-	/* failed */
-        if (this->fd_data >= 0)
-          closesocket(this->fd_data);
+        this->tcp = 0;
         if (this->fd_control >= 0)
           closesocket(this->fd_control);
-	this->fd_control = this->fd_data = -1;
+        this->fd_control = this->fd_data = -1;
 	return 0;
       }
+      this->tcp = 1;
+      this->rtp = this->udp = 0;
+      LOGMSG("Data stream connected (TCP)");
     }
     
   } else {
