@@ -5736,14 +5736,13 @@ static int connect_pipe_data_stream(vdr_input_plugin_t *this)
     if (_x_io_tcp_write(this->stream, this->fd_control, "PIPE OPEN\r\n", 11) != 11) {
       LOGMSG("Pipe control failed");
     } else if (fd_data < 0) {
-      LOGMSG( (erno == ENOENT) ? "Pipe not found" : "Pipe opening failed");
+      LOGMSG( (errno == ENOENT) ? "Pipe not found" : "Pipe opening failed");
     } else if (readline_control(this, tmpbuf, sizeof(tmpbuf)-1, 4) > 6 &&
                !strncmp(tmpbuf, "PIPE OK", 7)) {
       io_set_nonblock(fd_data);
       return fd_data;
     }
 
-    LOGMSG("Data stream connection failed (PIPE)");
     if (fd_data >= 0) {
       close(fd_data);
     }
