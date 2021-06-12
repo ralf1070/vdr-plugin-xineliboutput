@@ -492,7 +492,7 @@ static void demux_xvdr_parse_ts (demux_xvdr_t *this, buf_element_t *buf)
         count_frames(this, NULL);
 
         this->video_type = vtype_to_xine_buf_type(ts_data->pmt.video_type);
-        if (!this->video_type) {
+        if (ts_data->pmt.video_type && !this->video_type) {
           LOGMSG("unsupported video codec 0x%02x detected (no support in xine-lib ?)", ts_data->pmt.video_type);
           ts_data->pmt.video_pid = INVALID_PID;
         }
