@@ -22,6 +22,7 @@ extern "C" {
 
 
 #define NAL_SPS     0x07 /* Sequence Parameter Set */
+#define NAL_PPS     0x08
 #define NAL_AUD     0x09 /* Access Unit Delimiter */
 #define NAL_END_SEQ 0x0a /* End of Sequence */
 

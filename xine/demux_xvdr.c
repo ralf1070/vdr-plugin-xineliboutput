@@ -96,6 +96,7 @@ typedef struct demux_xvdr_s {
   uint32_t              subtitle_type;
 
   /* recovery point detection and initial buffering */
+  unsigned              wait_recovery_point;
   unsigned              I_frames, P_frames, B_frames;
 
   /* current buf_element */
@@ -425,6 +426,53 @@ static void count_frames(demux_xvdr_t *this, buf_element_t *buf)
                                                 INPUT_OPTIONAL_DATA_XVDR_FRAMES);
 }
 
+static int _detect_recovery_point(buf_element_t *buf)
+{
+  uint8_t *p = buf->content;
+
+  if (buf->size <= 4)
+    return 0;
+
+  if (buf->type == BUF_VIDEO_MPEG) {
+
+    if (mpeg2_is_sequence_header(buf->content, buf->size)) {
+      LOGDBG("MPEG2 sequence header detected");
+      return 1;
+    }
+
+    if (mpeg2_get_picture_type(buf->content, buf->size) == I_FRAME) {
+      LOGMSG("MPEG2 I-frame without sequence header ?");
+    }
+
+    LOGDBG("skipping MPEG2 block: 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x",
+           p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8], p[9], p[10]);
+    return 0;
+  }
+
+  if (buf->type == BUF_VIDEO_H264) {
+    /* scan video packet for sequence parameter set */
+    for (int i = 0; i < buf->size - 4; i++) {
+      if (p[i] == 0 && p[i + 1] == 0 && p[i + 2] == 1) {
+        if ((p[i + 3] & 0x1f) == NAL_SPS) {
+          LOGDBG("detect_recovery_point: found SPS at %d\n", i);
+          return 1;
+        } else if ((p[i + 3] & 0x1f) == NAL_PPS) {
+          LOGDBG("detect_recovery_point: found PPS at %d\n", i);
+        }
+      }
+    }
+    if (h264_get_picture_type(buf->content, buf->size) == I_FRAME) {
+      LOGMSG("H.264 I-frame without SPS ?");
+    }
+    LOGDBG("skipping H.264 block: 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x",
+           p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8], p[9], p[10]);
+    return 0;
+  }
+
+  /* TODO: not implemented for H.265 */
+  return 1;
+}
+
 /*
  * demux_xvdr_parse_ts()
  *
@@ -496,6 +544,7 @@ static void demux_xvdr_parse_ts (demux_xvdr_t *this, buf_element_t *buf)
           LOGMSG("unsupported video codec 0x%02x detected (no support in xine-lib ?)", ts_data->pmt.video_type);
           ts_data->pmt.video_pid = INVALID_PID;
         }
+        this->wait_recovery_point = (this->video_type != 0);
 
         /* Inform UI of channels changes */
         xine_event_t event;
@@ -511,9 +560,23 @@ static void demux_xvdr_parse_ts (demux_xvdr_t *this, buf_element_t *buf)
         buf_element_t *vbuf     = ts2es_put(ts_data->video, buf->content, src_fifo);
         while (vbuf) {
           buf_element_t *next = vbuf->next;
+          vbuf->next = NULL;
+          if (this->wait_recovery_point) {
+            this->wait_recovery_point = (this->wait_recovery_point + 1) * (!_detect_recovery_point(vbuf));
+            if (this->wait_recovery_point > 50) {
+              LOGMSG("detect_recovery_point: WARNING: Skipped 50+ frames !\n");
+              this->wait_recovery_point = 0;
+            }
+            if (this->wait_recovery_point) {
+              if (!next && !(vbuf->decoder_flags & BUF_FLAG_FRAME_END))
+                ts2es_reset(ts_data->video);
+              vbuf->free_buffer(vbuf);
+              vbuf = next;
+              continue;
+            }
+          }
           check_newpts( this, vbuf, PTS_VIDEO );
           count_frames(this, vbuf);
-          vbuf->next = NULL;
           this->stream->video_fifo->put(this->stream->video_fifo, vbuf);
           vbuf = next;
         }
@@ -522,6 +585,7 @@ static void demux_xvdr_parse_ts (demux_xvdr_t *this, buf_element_t *buf)
 
     /* demux audio */
     else {
+      if (!this->wait_recovery_point) {
       int i/*, done = 0*/;
       for (i=0; i < ts_data->pmt.audio_tracks_count; i++)
         if (ts_pid == ts_data->pmt.audio_tracks[i].pid) {
@@ -540,6 +604,7 @@ static void demux_xvdr_parse_ts (demux_xvdr_t *this, buf_element_t *buf)
           /*done = 1;*/
           break;
         }
+      }
 #if 0
       /* demux subtitles */
       if (!done)
