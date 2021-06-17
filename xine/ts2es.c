@@ -204,15 +204,34 @@ buf_element_t *ts2es_put(ts2es_t *this, uint8_t *data, fifo_buffer_t *src_fifo)
       result = this->buf;
       this->buf = NULL;
     }
-
     this->first_pusi_seen = 1;
     this->frame_end_sent = 0;
   }
 
+  /* strip ts header */
+  data += TS_SIZE - bytes;
+
   /* split large packets */
   if (this->buf) {
-    if ((this->video && this->buf->size >= 2048) ||
-        this->buf->size >= this->buf->max_size-2*TS_SIZE) {
+    int room = this->buf->max_size - this->buf->size /* - (this->buf->content - this->buf->mem)*/;
+    if (room < (int)bytes) {
+      if (room > 0) {
+        memcpy(this->buf->content + this->buf->size, data, room);
+        this->buf->size += room;
+        data += room;
+        bytes -= room;
+        if (this->pes_len > 0) {
+          if (this->pes_len > (unsigned)room) {
+            this->pes_len -= room;
+          } else {
+            LOGMSG("invalid PES packet length detected ? pes_len left %u, fragment %d, bytes left %u", this->pes_len, room, bytes);
+            this->buf->decoder_flags |= BUF_FLAG_FRAME_END;
+            this->pes_error = 1; /* to drop rest of data */
+            this->frame_end_sent = 1;
+            this->pes_len = 0;
+          }
+        }
+      }
 
       result = this->buf;
       this->buf = NULL;
@@ -240,10 +259,8 @@ buf_element_t *ts2es_put(ts2es_t *this, uint8_t *data, fifo_buffer_t *src_fifo)
     this->buf->next = NULL;
   }
 
-  /* strip ts header */
-  data += TS_SIZE - bytes;
-
-  /* copy payload */
+  /* copy rest of the payload */
+  ASSERT(bytes > 0, 0);
   memcpy(this->buf->content + this->buf->size, data, bytes);
   this->buf->size += bytes;
 
