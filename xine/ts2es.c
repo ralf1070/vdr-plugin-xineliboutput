@@ -251,7 +251,7 @@ buf_element_t *ts2es_put(ts2es_t *this, uint8_t *data, fifo_buffer_t *src_fifo)
     } else
 #endif
     if (src_fifo && src_fifo != this->fifo) {
-      if (!this->video)
+      if (!this->video && this->fifo->num_free(this->fifo) > 5)
         this->buf = this->fifo->buffer_pool_try_alloc(this->fifo);
       if (!this->buf)
         this->buf = src_fifo->buffer_pool_try_alloc(src_fifo);
