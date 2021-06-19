@@ -11,6 +11,7 @@
 #include <stdlib.h>
 
 #include <xine/buffer.h>
+#include <xine/xine_internal.h> /* XINE_VERSION_CODE */
 
 #include "../tools/ts.h"
 #include "../tools/pes.h"
@@ -244,6 +245,11 @@ buf_element_t *ts2es_put(ts2es_t *this, uint8_t *data, fifo_buffer_t *src_fifo)
     if (!this->first_pusi_seen)
       return NULL;
 
+#if XINE_VERSION_CODE >= 10209
+    if (pusi && data[4] && data[5] && this->fifo->buffer_pool_size_alloc) {
+      this->buf = this->fifo->buffer_pool_size_alloc(this->fifo, ((data[4] << 8) | data[5]) + 6);
+    } else
+#endif
     if (src_fifo && src_fifo != this->fifo) {
       if (!this->video)
         this->buf = this->fifo->buffer_pool_try_alloc(this->fifo);
