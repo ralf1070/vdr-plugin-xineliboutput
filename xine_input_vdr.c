@@ -371,8 +371,8 @@ typedef struct vdr_input_plugin_s {
   uint8_t             threads_initialized;
   uint8_t             tcp, udp, rtp;
   volatile int        control_running;
-  volatile int        fd_data;
-  volatile int        fd_control;
+  int                 fd_data;
+  int                 fd_control;
   udp_data_t         *udp_data;
   int                 client_id;
   int                 token;
