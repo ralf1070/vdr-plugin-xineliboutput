@@ -161,7 +161,7 @@ static void ts2es_parse_pes(ts2es_t *this)
   }
 }
 
-buf_element_t *ts2es_put(ts2es_t *this, uint8_t *data, fifo_buffer_t *src_fifo)
+buf_element_t *ts2es_put(ts2es_t *this, uint8_t *data)
 {
   buf_element_t *result = NULL;
   unsigned       bytes  = ts_PAYLOAD_SIZE(data);
@@ -250,16 +250,7 @@ buf_element_t *ts2es_put(ts2es_t *this, uint8_t *data, fifo_buffer_t *src_fifo)
       this->buf = this->fifo->buffer_pool_size_alloc(this->fifo, ((data[4] << 8) | data[5]) + 6);
     } else
 #endif
-    if (src_fifo && src_fifo != this->fifo) {
-      if (!this->video && this->fifo->num_free(this->fifo) > 5)
-        this->buf = this->fifo->buffer_pool_try_alloc(this->fifo);
-      if (!this->buf)
-        this->buf = src_fifo->buffer_pool_try_alloc(src_fifo);
-      if (!this->buf)
-        this->buf = this->fifo->buffer_pool_alloc(this->fifo);
-    } else {
       this->buf = this->fifo->buffer_pool_alloc(this->fifo);
-    }
 
     this->buf->type = this->xine_buf_type;
     this->buf->next = NULL;
