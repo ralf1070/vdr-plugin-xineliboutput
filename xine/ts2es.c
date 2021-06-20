@@ -447,6 +447,8 @@ ts2es_t *ts2es_init(fifo_buffer_t *dst_fifo, ts_stream_type stream_type, unsigne
   if ((data->xine_buf_type & BUF_MAJOR_MASK) == BUF_VIDEO_BASE)
     data->video = 1;
 
+  data->pes_error = 1;
+
   return data;
 }
 
