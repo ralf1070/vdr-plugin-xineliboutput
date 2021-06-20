@@ -191,6 +191,9 @@ buf_element_t *ts2es_put(ts2es_t *this, uint8_t *data)
       return NULL;
   }
 
+  /* strip ts header */
+  data += TS_SIZE - bytes;
+
   /* handle new payload unit */
   if (pusi) {
 
@@ -207,10 +210,18 @@ buf_element_t *ts2es_put(ts2es_t *this, uint8_t *data)
     }
     this->first_pusi_seen = 1;
     this->frame_end_sent = 0;
-  }
 
-  /* strip ts header */
-  data += TS_SIZE - bytes;
+    /* allocate initial buffer */
+#if XINE_VERSION_CODE >= 10209
+    if (data[4] && data[5]) /* PES size known ? */
+      this->buf = this->fifo->buffer_pool_size_alloc(this->fifo, ((data[4] << 8) | data[5]) + 6);
+    else
+#endif
+      this->buf = this->fifo->buffer_pool_alloc(this->fifo);
+
+    this->buf->type = this->xine_buf_type;
+    this->buf->next = NULL;
+  }
 
   /* split large packets */
   if (this->buf) {
@@ -245,12 +256,7 @@ buf_element_t *ts2es_put(ts2es_t *this, uint8_t *data)
     if (!this->first_pusi_seen)
       return NULL;
 
-#if XINE_VERSION_CODE >= 10209
-    if (pusi && data[4] && data[5] && this->fifo->buffer_pool_size_alloc) {
-      this->buf = this->fifo->buffer_pool_size_alloc(this->fifo, ((data[4] << 8) | data[5]) + 6);
-    } else
-#endif
-      this->buf = this->fifo->buffer_pool_alloc(this->fifo);
+    this->buf = this->fifo->buffer_pool_alloc(this->fifo);
 
     this->buf->type = this->xine_buf_type;
     this->buf->next = NULL;
