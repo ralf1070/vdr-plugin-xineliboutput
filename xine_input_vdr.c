@@ -101,8 +101,6 @@ static inline void _x_freep(void *ptr) {
 /*#define DEBUG_LOCKING*/
 
 #define METRONOM_PREBUFFER_VAL  (4 * 90000 / 25 )
-#define HD_BUF_NUM_BUFS         (2500)  /* 2k payload * 2500 = 5MB */
-#define HD_BUF_ELEM_SIZE        (2048+64)
 #define RADIO_MAX_BUFFERS       10
 
 #define SLAVE_VIDEO_FIFO_SIZE 1000
@@ -292,7 +290,6 @@ typedef struct vdr_input_class_s {
   int             fast_osd_scaling;
   int             smooth_scr_tuning;
   double          scr_tuning_step;
-  int             num_buffers_hd;
   unsigned        scr_treshold_sd;
   unsigned        scr_treshold_hd;
 
@@ -380,7 +377,6 @@ typedef struct vdr_input_plugin_s {
   /* buffer */
   fifo_buffer_t      *block_buffer;  /* blocks to be demuxed */
   fifo_buffer_t      *buffer_pool;   /* stream's video fifo */
-  fifo_buffer_t      *hd_buffer;     /* more buffer for HD streams */
   uint64_t            discard_index; /* index of next byte to feed to demux; 
 					all data before this offset will 
 					be discarded */
@@ -656,10 +652,7 @@ static void vdr_adjust_realtime_speed(vdr_input_plugin_t *this)
 
   /* amount of free buffers */
 
-  if (this->hd_stream)
-    num_free = this->hd_buffer->num_free(this->hd_buffer);
-  else
-    num_free = this->buffer_pool->num_free(this->buffer_pool);
+  num_free = this->buffer_pool->num_free(this->buffer_pool);
 
   if (num_free < this->reserved_buffers)
     num_free = 0;
@@ -1293,11 +1286,6 @@ static void signal_buffer_pool_not_empty(vdr_input_plugin_t *this)
     pthread_cond_broadcast(&this->buffer_pool->buffer_pool_cond_not_empty);
     pthread_mutex_unlock(&this->buffer_pool->buffer_pool_mutex);
   }
-  if (this->hd_buffer) {
-    pthread_mutex_lock(&this->hd_buffer->buffer_pool_mutex);
-    pthread_cond_broadcast(&this->hd_buffer->buffer_pool_cond_not_empty);
-    pthread_mutex_unlock(&this->hd_buffer->buffer_pool_mutex);
-  }
 }
 
 static void signal_buffer_not_empty(vdr_input_plugin_t *this)
@@ -1472,8 +1460,6 @@ static void flush_all_fifos (vdr_input_plugin_t *this, int full)
 
   if (this->block_buffer)
     this->block_buffer->clear(this->block_buffer);
-  if (this->hd_buffer)
-    this->hd_buffer->clear(this->hd_buffer);
 }
 
 static void wait_fifos_empty(xine_stream_t *stream, int timeout_ms)
@@ -1500,16 +1486,6 @@ static buf_element_t *get_buf_element(vdr_input_plugin_t *this, int size)
 {
   buf_element_t *buf = NULL;
 
-  if (this->hd_stream && size <= HD_BUF_ELEM_SIZE) {
-
-    /* HD buffer */
-    if (this->hd_buffer->buffer_pool_num_free <= (int)this->reserved_buffers)
-      return NULL;
-
-    buf = this->hd_buffer->buffer_pool_try_alloc(this->hd_buffer);
-
-  } else {
-
     /* limit max. buffered data */
     if (this->buffer_pool->buffer_pool_num_free < (int)this->reserved_buffers)
       return NULL;
@@ -1525,7 +1501,6 @@ static buf_element_t *get_buf_element(vdr_input_plugin_t *this, int size)
       buf = this->block_buffer->buffer_pool_try_alloc(this->block_buffer);
       LOGDBG("get_buf_element: jumbo PES (%d bytes) !", size);
     }
-  }
 
   /* set up defaults */
   if (buf) {
@@ -1543,7 +1518,7 @@ static buf_element_t *get_buf_element_timed(vdr_input_plugin_t *this, int size, 
   buf_element_t *buf = get_buf_element (this, size);
   if (!buf) {
     int             result = 0;
-    fifo_buffer_t  *fifo   = this->hd_stream ? this->hd_buffer : this->buffer_pool;
+    fifo_buffer_t  *fifo   = this->buffer_pool;
     struct timespec abstime;
     create_timeout_time (&abstime, timeout);
 
@@ -1614,7 +1589,7 @@ static void set_buffer_limits(vdr_input_plugin_t *this)
 {
   CHECK_LOCKED(this->lock);
 
-  int capacity = (this->hd_stream ? this->hd_buffer : this->buffer_pool)->buffer_pool_capacity;
+  int capacity = this->buffer_pool->buffer_pool_capacity;
   int max_buffers;
 
   if (this->no_video) {
@@ -2885,7 +2860,7 @@ static const struct {
 static int vdr_plugin_poll(vdr_input_plugin_t *this, int timeout_ms)
 {
   struct timespec abstime;
-  fifo_buffer_t  *fifo          = this->hd_stream ? this->hd_buffer : this->buffer_pool;
+  fifo_buffer_t  *fifo          = this->buffer_pool;
   int             reserved_bufs = this->reserved_buffers;
   int             result        = 0;
 
@@ -3206,13 +3181,7 @@ static int vdr_plugin_parse_control(vdr_input_plugin_if_t *this_if, const char *
         }
 
       }
-      if(tmp32) {
-	if(!this->hd_buffer)
-	  this->hd_buffer = fifo_buffer_new(this->stream, this->class->num_buffers_hd, HD_BUF_ELEM_SIZE);
-	this->hd_stream = 1;
-      } else {
-	this->hd_stream = 0;
-      }
+      this->hd_stream = !!tmp32;
       set_buffer_limits(this);
       pthread_mutex_unlock(&this->lock);
     }
@@ -5170,8 +5139,6 @@ static void vdr_plugin_dispose (input_plugin_t *this_gen)
 
   if (this->block_buffer)
     this->block_buffer->dispose(this->block_buffer);
-  if (this->hd_buffer)
-    this->hd_buffer->dispose(this->hd_buffer);
 
   restore_video_properties(this);
 
@@ -5249,9 +5216,6 @@ static int vdr_plugin_open(input_plugin_t *this_gen)
   pthread_mutex_init (&this->vdr_entry_lock, NULL);
   pthread_mutex_init (&this->fd_control_lock, NULL);
   pthread_cond_init  (&this->engine_flushed, NULL);
-
-  if (this->class->num_buffers_hd != HD_BUF_NUM_BUFS)
-    LOGMSG("Using non-default \"media." MRL_ID ".num_buffers_hd:%d\"", this->class->num_buffers_hd);
 
   /* check stream audio fifo size and issue a warning if too small */
   e = this->class->xine->config->lookup_entry(this->class->xine->config,
@@ -6213,12 +6177,6 @@ void *input_xvdr_init_class (xine_t *xine, void *data)
                                                   _("Smoother SCR tuning"),
                                                   10, vdr_class_smooth_scr_tuning_cb,
                                                   (void *)this);
-
-  this->num_buffers_hd = config->register_num(config,
-                                              "media." MRL_ID ".num_buffers_hd", HD_BUF_NUM_BUFS,
-                                              _("number of buffers for HD content"),
-                                              _("number of buffers for HD content"),
-                                              10, NULL, NULL);
 
   this->scr_treshold_sd = config->register_num(config,
                                               "media." MRL_ID ".scr_treshold_sd", 50,
