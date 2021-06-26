@@ -4123,7 +4123,7 @@ static buf_element_t *vdr_plugin_read_block_tcp(vdr_input_plugin_t *this)
       n = read(this->fd_data, read_buffer->content + read_buffer->size, todo - read_buffer->size);
     if (n <= 0) {
       if (!n || (errno != EINTR && errno != EAGAIN)) {
-        if (n < 0 && this->fd_data >= 0)
+        if (n < 0)
           LOGERR("TCP read error (data stream %d : %d)", this->fd_data, n);
         if (n == 0)
           LOGMSG("Data stream disconnected");
