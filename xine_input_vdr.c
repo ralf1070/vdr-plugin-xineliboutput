@@ -342,6 +342,7 @@ typedef struct vdr_input_plugin_s {
   uint8_t             hd_stream : 1;        /* true if current stream is HD */
   uint8_t             sw_volume_control : 1;
   uint8_t             config_ok : 1;
+  uint8_t             mpeg_ts : 1;
 
   /* metronom */
   xvdr_metronom_t    *metronom;
@@ -380,6 +381,7 @@ typedef struct vdr_input_plugin_s {
   /* buffer */
   fifo_buffer_t      *block_buffer;  /* blocks to be demuxed */
   fifo_buffer_t      *buffer_pool;   /* stream's video fifo */
+  fifo_buffer_t      *input_buffer;  /* mpeg-ts: input <-> demux */
   uint64_t            discard_index; /* index of next byte to feed to demux; 
 					all data before this offset will 
 					be discarded */
@@ -1509,8 +1511,13 @@ static buf_element_t *get_buf_element(vdr_input_plugin_t *this, int size)
       return NULL;
 
     /* get smallest possible buffer */
-    if(size < 8000)
+
+    if (this->input_buffer && this->mpeg_ts &&
+        NULL != (buf = this->input_buffer->buffer_pool_try_alloc(this->input_buffer))) {
+      ASSERT(size < 2048+64, 0);
+    } else if (size < 8000) {
       buf = this->buffer_pool->buffer_pool_try_alloc(this->buffer_pool);
+    }
     else if(size < 0xffff) {
       buf = this->block_buffer->buffer_pool_try_alloc(this->block_buffer);
       LOGDBG("get_buf_element: big PES (%d bytes) !", size);
@@ -2104,6 +2111,7 @@ static void vdr_flush_engine(vdr_input_plugin_t *this, uint64_t discard_index)
 
   reset_scr_tuning(this);
   this->stream_start = 1;
+  this->mpeg_ts = 0;
   this->I_frames = this->B_frames = this->P_frames = 0;
 }
 
@@ -4824,6 +4832,8 @@ static buf_element_t *preprocess_buf(vdr_input_plugin_t *this, buf_element_t *bu
     memset(&this->scr_buf, 0, sizeof(this->scr_buf));
 
     this->scr->got_pcr(this->scr, -1);
+
+    this->mpeg_ts = DATA_IS_TS(buf->content);
   }
 
   /* live mode clock sync input */
@@ -5158,6 +5168,8 @@ static void vdr_plugin_dispose (input_plugin_t *this_gen)
 
   if (this->block_buffer)
     this->block_buffer->dispose(this->block_buffer);
+  if (this->input_buffer)
+    this->input_buffer->dispose(this->input_buffer);
 
   restore_video_properties(this);
 
@@ -5863,6 +5875,9 @@ static int vdr_plugin_open_net (input_plugin_t *this_gen)
       LOGMSG("WARNING: Video output driver reports it does not support unscaled overlays !");
     _x_unlock_port_rewiring(this->class->xine);
   }
+
+  /* need to keep input_buffer small (to avoid issues with SCR tuning and reserved buffers) */
+  this->input_buffer = fifo_buffer_new(this->stream, 4, 2048+64);
 
   this->threads_initialized = 1;
   return 1;
