@@ -25,7 +25,7 @@ CFLAGS=""
 #
 
 toupper(){
-  echo "$@" | tr abcdefghijklmnopqrstuvwxyz- ABCDEFGHIJKLMNOPQRSTUVWXYZ_
+  echo "$@" | tr abcdefghijklmnopqrstuvwxyz.- ABCDEFGHIJKLMNOPQRSTUVWXYZ__
 }
 
 die(){
@@ -150,6 +150,25 @@ test_library_c(){
   return $err
 }
 
+test_header(){
+  hdr="$1"
+  func="$2"
+  log -n "Checking for $hdr ... "
+  generate_test_c "$hdr" "" "$func"
+  $CC -g testhdr.c -o testhdr $CFLAGS >> $logfile 2>&1
+  err=$?
+  if test $err = 0; then
+    log "yes"
+    enable $hdrname
+  else
+    log "no"
+    logdbg "--------"
+    logdbg "/* $CC -g testhdr.c -o testhdr $CFLAGS */"
+    logdbg `cat testhdr.c`
+    logdbg "--------"
+  fi
+}
+
 #
 # pkg-config tests
 #
@@ -226,6 +245,7 @@ SUBSYSTEMS="
   libxine
 "
 FEATURES="
+  stdatomic_h
   $SUBSYSTEMS
   libextractor
   libavutil
@@ -356,6 +376,8 @@ check_deps
 #
 
 test_pkgconfig
+
+test_header "stdatomic.h" "atomic_int foo, bar = ATOMIC_VAR_INIT(-1); int b; atomic_init(&b,0); atomic_store(&foo, 0); foo += bar"
 
 # fake test that should fail
 [ $debug = yes ] && \
