@@ -8,6 +8,8 @@
  *
  */
 
+#include "features.h"
+
 #ifndef _GNU_SOURCE
 # define _GNU_SOURCE  /* asprintf */
 #endif
@@ -79,6 +81,7 @@
 #include "tools/ts.h"
 #include "tools/rle.h"
 #include "tools/vdrdiscovery.h"
+#include "tools/atomic.h"
 
 #if XINE_VERSION_CODE < 10205
 static inline void _x_freep(void *ptr) {
@@ -367,7 +370,7 @@ typedef struct vdr_input_plugin_s {
   buf_element_t      *read_buffer;
   uint8_t             threads_initialized;
   uint8_t             tcp, udp, rtp;
-  volatile int        control_running;
+  xl_atomic_int       control_running;
   int                 fd_data;
   int                 fd_control;
   udp_data_t         *udp_data;
@@ -960,6 +963,21 @@ static int io_select_rd (int fd)
   return XIO_TIMEOUT;
 }
 
+static int _control_running(vdr_input_plugin_t *this)
+{
+  return _xl_atomic_load(&this->control_running);
+}
+
+static void _set_control_running(vdr_input_plugin_t *this)
+{
+  _xl_atomic_store(&this->control_running, 1);
+}
+
+static void _stop_control(vdr_input_plugin_t *this)
+{
+  _xl_atomic_store(&this->control_running, 0);
+}
+
 /*
  * write_control_data()
  *
@@ -976,7 +994,7 @@ static ssize_t write_control_data(vdr_input_plugin_t *this, const void *str, siz
 
   while (len > 0) {
 
-    if (!this->control_running) {
+    if (!_control_running(this)) {
       LOGMSG("write_control aborted");
       return -1;
     }
@@ -995,11 +1013,11 @@ static ssize_t write_control_data(vdr_input_plugin_t *this, const void *str, siz
         !FD_ISSET(this->fd_control, &fdset) ||
         FD_ISSET(this->fd_control, &eset)) {
       LOGERR("write_control failed (poll timeout or error)");
-      this->control_running = 0;
+      _stop_control(this);
       return -1;
     }
 
-    if (!this->control_running) {
+    if (!_control_running(this)) {
       LOGERR("write_control aborted");
       return -1;
     }
@@ -1020,7 +1038,7 @@ static ssize_t write_control_data(vdr_input_plugin_t *this, const void *str, siz
       } else {
         LOGERR("write_control failed");
       }
-      this->control_running = 0;
+      _stop_control(this);
       return -1;
     }
     len -= ret;
@@ -1089,14 +1107,14 @@ static ssize_t readline_control(vdr_input_plugin_t *this, char *buf, size_t maxl
   *buf = 0;
   while (total_bytes < maxlen - 1) {
 
-    if (!this->control_running && timeout < 0)
+    if (!_control_running(this) && timeout < 0)
       return -1;
 
     pthread_testcancel();
     poll_result = io_select_rd(this->fd_control);
     pthread_testcancel();
 
-    if (!this->control_running && timeout < 0)
+    if (!_control_running(this) && timeout < 0)
       return -1;
 
     if (poll_result == XIO_TIMEOUT) {
@@ -1119,7 +1137,7 @@ static ssize_t readline_control(vdr_input_plugin_t *this, char *buf, size_t maxl
     read_result = recv (this->fd_control, buf + total_bytes, 1, 0);
     pthread_testcancel();
 
-    if (!this->control_running && timeout < 0)
+    if (!_control_running(this) && timeout < 0)
       return -1;
 
     if (read_result <= 0) {
@@ -1165,14 +1183,14 @@ static ssize_t read_socket(vdr_input_plugin_t *this, int fd, uint8_t *buf, size_
 
   while (total_bytes < len) {
 
-    if (!this->control_running)
+    if (!_control_running(this))
       return -1;
 
     pthread_testcancel();
     poll_result = io_select_rd(fd);
     pthread_testcancel();
 
-    if (!this->control_running)
+    if (!_control_running(this))
       return -1;
 
     if (poll_result == XIO_TIMEOUT) {
@@ -1192,7 +1210,7 @@ static ssize_t read_socket(vdr_input_plugin_t *this, int fd, uint8_t *buf, size_
     pthread_testcancel();
 
     if (num_bytes <= 0) {
-      if (this->control_running && num_bytes < 0)
+      if (_control_running(this) && num_bytes < 0)
         LOGERR("read_socket read() error  (%zu of %zu, res %zd)", total_bytes, len, num_bytes);
       return -1;
     }
@@ -2733,7 +2751,7 @@ static int handle_osdcmd(vdr_input_plugin_t *this, int fd)
   uint8_t buf[256];
   int err;
 
-  if (!this->control_running)
+  if (!_control_running(this))
     return CONTROL_DISCONNECTED;
 
   ctt_assert(sizeof(osd_command_t) <= sizeof(buf));
@@ -3590,7 +3608,7 @@ static void *vdr_control_thread(void *this_gen)
   while(bSymbolsFound && counter>0 && ! this->funcs.fe_control) {
     xine_usec_sleep(50*1000);
     counter--;
-    if (!this->control_running)
+    if (!_control_running(this))
       pthread_exit(NULL);
   } 
 
@@ -3601,7 +3619,7 @@ static void *vdr_control_thread(void *this_gen)
 
   write_control(this, "CONFIG\r\n");
   
-  while(this->control_running) {
+  while (_control_running(this)) {
 
     /* read next command */
     line[0] = 0;
@@ -3614,7 +3632,7 @@ static void *vdr_control_thread(void *this_gen)
     LOGCMD("Received command %s",line);
     pthread_testcancel();
     
-    if(!this->control_running) 
+    if (!_control_running(this))
       break;
 
     /* parse */
@@ -3629,7 +3647,7 @@ static void *vdr_control_thread(void *this_gen)
         break;
       case CONTROL_DISCONNECTED:
         LOGMSG("control stream read error - disconnected ?");
-        this->control_running = 0;
+        _stop_control(this);
         break;
       default:
         LOGMSG("parse_control failed with result: %d", err);
@@ -3637,9 +3655,9 @@ static void *vdr_control_thread(void *this_gen)
     }
   }
 
-  if(this->control_running)
+  if (_control_running(this))
     write_control(this, "CLOSE\r\n");
-  this->control_running = 0;
+  _stop_control(this);
 
   if (this->slave.stream) {
     xine_stop(this->slave.stream);
@@ -3889,7 +3907,7 @@ static void vdr_event_cb (void *user_data, const xine_event_t *event)
     case XINE_EVENT_UI_PLAYBACK_FINISHED:
       if(event->stream == this->stream) {
 	LOGDBG("XINE_EVENT_UI_PLAYBACK_FINISHED");
-	this->control_running = 0;
+        _stop_control(this);
 #if 1
         if (SysLogLevel >= SYSLOGLEVEL_DEBUG) {
 	  /* dump whole xine log as we should not be here ... */
@@ -3968,7 +3986,7 @@ static int wait_stream_sync(vdr_input_plugin_t *this)
                this->discard_index, this->discard_index_ds);
 
   counter = 100;
-  while(this->control_running &&
+  while (_control_running(this) &&
         this->discard_index < this->discard_index_ds &&
         !_x_action_pending(this->stream) &&
         --counter > 0) {
@@ -3993,7 +4011,7 @@ static int wait_stream_sync(vdr_input_plugin_t *this)
     return 0;
   }
 
-  if (!this->control_running) {
+  if (!_control_running(this)) {
     errno = ENOTCONN;
   }
   else if (_x_action_pending(this->stream)) {
@@ -4071,7 +4089,7 @@ static buf_element_t *vdr_plugin_read_block_tcp(vdr_input_plugin_t *this)
 
   while (XIO_READY == (result = _x_io_select(this->stream, this->fd_data, XIO_READ_READY, 100))) {
 
-    if (!this->control_running || this->fd_data < 0) {
+    if (!_control_running(this)) {
       errno = ENOTCONN;
       return NULL;
     }
@@ -4180,7 +4198,7 @@ static buf_element_t *read_socket_udp(vdr_input_plugin_t *this)
 
   int result = _x_io_select(this->stream, this->fd_data, XIO_READ_READY, 100);
 
-  if (!this->control_running) {
+  if (!_control_running(this)) {
     errno = ENOTCONN;
     return NULL;
   }
@@ -4514,7 +4532,7 @@ static buf_element_t *vdr_plugin_read_block_udp(vdr_input_plugin_t *this)
 {
   udp_data_t *udp = this->udp_data;
 
-  while (this->control_running && this->fd_data >= 0) {
+  while (_control_running(this)) {
 
     if (this->discard_index < this->discard_index_ds) {
       if (!wait_stream_sync(this))
@@ -4522,7 +4540,7 @@ static buf_element_t *vdr_plugin_read_block_udp(vdr_input_plugin_t *this)
       return NULL;
     }
 
-    if (!this->control_running || this->fd_data < 0) {
+    if (!_control_running(this)) {
       errno = ENOTCONN;
       return NULL;
     }
@@ -4848,7 +4866,7 @@ static void handle_disconnect(vdr_input_plugin_t *this)
   this->stream->emergency_brake = 1;
 #endif
 
-  this->control_running = 0;
+  _stop_control(this);
   errno = ENOTCONN;
 
   pthread_mutex_unlock(&this->lock);
@@ -4905,7 +4923,7 @@ static buf_element_t *vdr_plugin_read_block (input_plugin_t *this_gen,
 
     /* check for disconnection/termination */
     if (!this->funcs.push_input_write /* reading from socket */ &&
-        !this->control_running) {
+        !_control_running(this)) {
       /* disconnected ? */
       handle_disconnect(this);
       return NULL;
@@ -5020,7 +5038,7 @@ static void vdr_plugin_dispose (input_plugin_t *this_gen)
   if(this->fd_control>=0)
     write_control(this, "CLOSE\r\n");
 
-  this->control_running = 0;
+  _stop_control(this);
 
   local = !!this->funcs.push_input_write;
   memset(&this->funcs, 0, sizeof(this->funcs));
@@ -5092,6 +5110,7 @@ static void vdr_plugin_dispose (input_plugin_t *this_gen)
     pthread_mutex_lock(&this->fd_control_lock);
     pthread_mutex_unlock(&this->fd_control_lock);
   }
+  _xl_atomic_destroy(&this->control_running);
 
   signal_buffer_pool_not_empty(this);
   signal_buffer_not_empty(this);
@@ -5216,6 +5235,8 @@ static int vdr_plugin_open(input_plugin_t *this_gen)
   pthread_mutex_init (&this->vdr_entry_lock, NULL);
   pthread_mutex_init (&this->fd_control_lock, NULL);
   pthread_cond_init  (&this->engine_flushed, NULL);
+
+  _xl_atomic_init(&this->control_running, 0);
 
   /* check stream audio fifo size and issue a warning if too small */
   e = this->class->xine->config->lookup_entry(this->class->xine->config,
@@ -5829,7 +5850,7 @@ static int vdr_plugin_open_net (input_plugin_t *this_gen)
 
   queue_nosignal(this);
 
-  this->control_running = 1;
+  _set_control_running(this);
   if ((err = pthread_create (&this->control_thread,
 			     NULL, vdr_control_thread, (void*)this)) != 0) {
     LOGERR("Can't create new thread");
