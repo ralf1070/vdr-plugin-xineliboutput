@@ -444,8 +444,8 @@ static int _detect_recovery_point(buf_element_t *buf)
       LOGMSG("MPEG2 I-frame without sequence header ?");
     }
 
-    LOGDBG("skipping MPEG2 block: 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x",
-           p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8], p[9], p[10]);
+    LOGVERBOSE("skipping MPEG2 block: 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x",
+               p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8], p[9], p[10]);
     return 0;
   }
 
@@ -464,8 +464,8 @@ static int _detect_recovery_point(buf_element_t *buf)
     if (h264_get_picture_type(buf->content, buf->size) == I_FRAME) {
       LOGMSG("H.264 I-frame without SPS ?");
     }
-    LOGDBG("skipping H.264 block: 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x",
-           p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8], p[9], p[10]);
+    LOGVERBOSE("skipping H.264 block: 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x",
+               p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8], p[9], p[10]);
     return 0;
   }
 
