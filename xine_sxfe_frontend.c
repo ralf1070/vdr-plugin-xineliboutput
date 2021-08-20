@@ -2446,6 +2446,7 @@ static int sxfe_display_open(frontend_t *this_gen,
 
   /* Map current window */
   XMapRaised (this->display, this->window[!!this->fullscreen]);
+  XSync(this->display, False);
   XMoveWindow(this->display, this->window[0], this->x.xpos, this->x.ypos);
 
   /* determine display aspect ratio */
@@ -2547,6 +2548,7 @@ static int sxfe_display_config(frontend_t *this_gen,
     else
       set_above(this, this->stay_above);
     XMapRaised(this->display, this->window[this->fullscreen ? 1 : 0]);
+    XSync(this->display, False);
     if(!fullscreen) {
       XResizeWindow(this->display, this->window[0], this->x.width, this->x.height);
       XMoveWindow(this->display, this->window[0], this->x.xpos, this->x.ypos);
