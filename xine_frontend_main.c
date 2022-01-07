@@ -291,6 +291,14 @@ int main(int argc, char *argv[])
 
   LogToSysLog = 0;
 
+  const char *lib_verbosity = getenv("LIBXINE_VERBOSITY");
+  if (lib_verbosity) {
+    int lib_loglevel = atoi(lib_verbosity);
+    if (lib_loglevel > 0 && SysLogLevel <= lib_loglevel) {
+      SysLogLevel = lib_loglevel + 1;
+    }
+  }
+
   if (strrchr(argv[0],'/'))
     exec_name = strrchr(argv[0],'/')+1;
 
