@@ -4122,8 +4122,12 @@ static buf_element_t *vdr_plugin_read_block_tcp(vdr_input_plugin_t *this)
       this->read_buffer = read_buffer = get_buf_element_timed(this, 2048+sizeof(stream_tcp_header_t), 100);
       if (!read_buffer) {
         /* do not drop any data here ; dropping is done only at server side. */
-        if (!this->is_paused && !warnings)
+        if (!this->is_paused && !warnings) {
           LOGDBG("TCP: fifo buffer full");
+          pthread_mutex_lock(&this->lock);
+          reset_scr_tuning(this);
+          pthread_mutex_unlock(&this->lock);
+        }
         warnings++;
         continue; /* must call select to check fd for errors / closing */
       }
