@@ -725,6 +725,11 @@ static void vdr_adjust_realtime_speed(vdr_input_plugin_t *this)
         return;
       }
     }
+    if (!this->no_video && num_free < 10) {
+      LOGMSG("fifo almost full (%d free buffers). Starting playback.", num_free);
+      reset_scr_tuning(this);
+      return;
+    }
 
     unsigned audio_size = this->stream->audio_fifo ? this->stream->audio_fifo->size(this->stream->audio_fifo) : 0;
     unsigned scr_treshold = 100 * num_used / (num_used + num_free);
