@@ -715,6 +715,17 @@ static void vdr_adjust_realtime_speed(vdr_input_plugin_t *this)
    */
 
   if (scr_tuning == SCR_TUNING_PAUSED) {
+
+    /* avoid freezing if audio fifo is filling up */
+    if (this->stream->audio_fifo) {
+      int audio_free = this->stream->audio_fifo->num_free(this->stream->audio_fifo);
+      if (audio_free < 20) {
+        LOGMSG("Audio fifo almost full (%d free buffers). Starting playback.", audio_free);
+        reset_scr_tuning(this);
+        return;
+      }
+    }
+
     unsigned audio_size = this->stream->audio_fifo ? this->stream->audio_fifo->size(this->stream->audio_fifo) : 0;
     unsigned scr_treshold = 100 * num_used / (num_used + num_free);
     unsigned audio_treshold = 100 * audio_size / (audio_size + 500);
