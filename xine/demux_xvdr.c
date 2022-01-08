@@ -329,6 +329,7 @@ static void track_audio_stream_change(demux_xvdr_t *this, buf_element_t *buf)
         b->type = BUF_CONTROL_START;
         b->decoder_flags = BUF_FLAG_GAPLESS_SW;
         this->audio_fifo->put(this->audio_fifo, b);
+        LOGVERBOSE("posted BUF_CONTROL_START to audio fifo");
       }
     }
 
@@ -1347,7 +1348,20 @@ static int demux_xvdr_seek (demux_plugin_t *this_gen,
   } else {
     this->buf_flag_seek = 1;
     this->last_vpts     = INT64_C(-1);
+
+    LOGVERBOSE("demux_xvdr_seek: flushing engine...");
+
+    /* Make sure this sends DISC_STREAMSTART. */
+    int gs = xine_get_param (this->stream, XINE_PARAM_GAPLESS_SWITCH);
+    if (gs)
+      xine_set_param (this->stream, XINE_PARAM_GAPLESS_SWITCH, 0);
+    _x_demux_control_start (this->stream);
+    if (gs)
+      xine_set_param (this->stream, XINE_PARAM_GAPLESS_SWITCH, gs);
+
     _x_demux_flush_engine(this->stream);
+
+    LOGVERBOSE("demux_xvdr_seek: engine flushed");
   }
 
   return this->status;
