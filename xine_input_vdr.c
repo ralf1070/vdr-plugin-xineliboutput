@@ -331,6 +331,7 @@ typedef struct vdr_input_plugin_s {
   pthread_mutex_t     lock;
   pthread_mutex_t     vdr_entry_lock;
   pthread_cond_t      engine_flushed;
+  int                 engine_flushing;
 
   /* Playback */
   uint8_t             read_timeouts;        /* number of timeouts in read_block */
@@ -2119,16 +2120,22 @@ static void vdr_flush_engine(vdr_input_plugin_t *this, uint64_t discard_index)
     _x_set_fine_speed(this->stream, XINE_FINE_SPEED_NORMAL);
   }
 
+  this->engine_flushing = 1;
   pthread_mutex_unlock(&this->lock);
+
+  LOGVERBOSE("flushing engine ...");
 
   _x_demux_seek(this->stream, 0, 0, 1);
 
   pthread_mutex_lock(&this->lock);
+  this->engine_flushing = 0;
 
   reset_scr_tuning(this);
   this->stream_start = 1;
   this->mpeg_ts = 0;
   this->I_frames = this->B_frames = this->P_frames = 0;
+
+  LOGVERBOSE("engine flushed.");
 }
 
 static int set_deinterlace_method(vdr_input_plugin_t *this, const char *method_name)
@@ -4921,7 +4928,20 @@ static int adjust_scr_speed(vdr_input_plugin_t *this)
     if(this->stream_start) {
       reset_scr_tuning(this);
       need_pause = 1;
+      if (this->engine_flushing) {
+        // XXXX this should not be possible ; stream_start skips flush engine.
+        pthread_mutex_unlock(&this->lock);
+        LOGMSG("adjust_scr_speed() aborted: stream start and engine flushing ?!?!");
+        return 0;
+      }
     } else {
+
+      if (this->engine_flushing) {
+        pthread_mutex_unlock(&this->lock);
+        LOGVERBOSE("adjust_scr_speed() aborted: engine flushing");
+        return 0;
+      }
+
       vdr_adjust_realtime_speed(this);
     }
   }
