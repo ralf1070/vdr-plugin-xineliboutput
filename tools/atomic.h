@@ -28,6 +28,30 @@ typedef struct {
 #endif
 } xl_atomic_int;
 
+static inline int _xl_atomic_load(xl_atomic_int *a)
+{
+#ifdef HAVE_STDATOMIC_H
+  return atomic_load(&a->value);
+#else
+  int result;
+  pthread_mutex_lock(&a->lock);
+  result = a->value;
+  pthread_mutex_unlock(&a->lock);
+  return result;
+#endif
+}
+
+static void _xl_atomic_store(xl_atomic_int *a, int value)
+{
+#ifdef HAVE_STDATOMIC_H
+  atomic_store(&a->value, value);
+#else
+  pthread_mutex_lock(&a->lock);
+  a->value = value;
+  pthread_mutex_unlock(&a->lock);
+#endif
+}
+
 static inline void _xl_atomic_init(xl_atomic_int *a, int value)
 {
 #ifdef HAVE_STDATOMIC_H
@@ -46,30 +70,5 @@ static inline void _xl_atomic_destroy(xl_atomic_int *a)
   pthread_mutex_destroy(&a->lock);
 #endif
 }
-
-static inline int _xl_atomic_load(xl_atomic_int *a)
-{
-#ifdef HAVE_STDATOMIC_H
-  return atomic_load(&a->value);
-#else
-  int result;
-  pthread_mutex_lock(&a->control_running_lock);
-  result = a->value;
-  pthread_mutex_unlock(&a->control_running_lock);
-  return result;
-#endif
-}
-
-static void _xl_atomic_store(xl_atomic_int *a, int value)
-{
-#ifdef HAVE_STDATOMIC_H
-  atomic_store(&a->value, value);
-#else
-  pthread_mutex_lock(&a->lock);
-  a->value = value;
-  pthread_mutex_unlock(&a->lock);
-#endif
-}
-
 
 #endif /* _XINELIBOUTPUT_ATOMIC_H_ */
