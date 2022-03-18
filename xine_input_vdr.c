@@ -4093,6 +4093,14 @@ static void data_stream_parse_control(vdr_input_plugin_t *this, char *cmd)
   vdr_plugin_parse_control(&this->iface, cmd);
 }
 
+static void _log_fifo(const char *name, fifo_buffer_t *fifo)
+{
+  int cap  = fifo->buffer_pool_capacity;
+  int used = fifo->size(fifo);
+  int free = fifo->num_free(fifo);
+  LOGDBG("%s: max %d, used %d, free %d, in-flight %d", name, cap, used, free, cap - used - free);
+}
+
 /*
  * vdr_plugin_read_block_tcp()
  *
@@ -4135,7 +4143,10 @@ static buf_element_t *vdr_plugin_read_block_tcp(vdr_input_plugin_t *this)
       if (!read_buffer) {
         /* do not drop any data here ; dropping is done only at server side. */
         if (!this->is_paused && !warnings) {
-          LOGDBG("TCP: fifo buffer full");
+          LOGDBG("TCP: fifo buffer full (reserved_buffers %d)", this->reserved_buffers);
+          LOGDBG("block-buffer: used %d", this->block_buffer->size(this->block_buffer));
+          _log_fifo("audio-fifo", this->stream->audio_fifo);
+          _log_fifo("video-fifo", this->stream->video_fifo);
           pthread_mutex_lock(&this->lock);
           reset_scr_tuning(this);
           pthread_mutex_unlock(&this->lock);
