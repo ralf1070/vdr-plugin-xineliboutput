@@ -1531,8 +1531,8 @@ static buf_element_t *get_buf_element(vdr_input_plugin_t *this, int size)
 
     if (this->input_buffer && this->mpeg_ts &&
         NULL != (buf = this->input_buffer->buffer_pool_try_alloc(this->input_buffer))) {
-      ASSERT(size < 2048+64, 0);
-    } else if (size < 8000) {
+      ASSERT(size < this->input_buffer->buffer_pool_buf_size, 0);
+    } else if (size < this->buffer_pool->buffer_pool_buf_size) {
       buf = this->buffer_pool->buffer_pool_try_alloc(this->buffer_pool);
     }
     else if(size < 0xffff) {
