@@ -1524,8 +1524,16 @@ static buf_element_t *get_buf_element(vdr_input_plugin_t *this, int size)
   buf_element_t *buf = NULL;
 
     /* limit max. buffered data */
+  if (this->no_video) {
+    fifo_buffer_t *f = this->stream->audio_fifo;
+    if (f->buffer_pool_num_free < f->buffer_pool_capacity - 2*RADIO_MAX_BUFFERS)
+      return NULL;
+    if (this->buffer_pool->buffer_pool_num_free < 20)
+      return NULL;
+  } else {
     if (this->buffer_pool->buffer_pool_num_free < (int)this->reserved_buffers)
       return NULL;
+  }
 
     /* get smallest possible buffer */
 
