@@ -41,7 +41,7 @@ static inline int _xl_atomic_load(xl_atomic_int *a)
 #endif
 }
 
-static void _xl_atomic_store(xl_atomic_int *a, int value)
+static inline void _xl_atomic_store(xl_atomic_int *a, int value)
 {
 #ifdef HAVE_STDATOMIC_H
   atomic_store(&a->value, value);
