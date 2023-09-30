@@ -882,12 +882,14 @@ static int wlfe_display_config(frontend_t *this_gen,
   wlfe->x.scale_video = scale_video >= 0 ? scale_video : wlfe->x.scale_video;
   wlfe->fullscreen    = fullscreen >= 0 ? fullscreen : wlfe->fullscreen;
 
+  if (wlfe->shell_surface) {
   if (wlfe->fullscreen) {
     wl_shell_surface_set_fullscreen(wlfe->shell_surface,
                                     WL_SHELL_SURFACE_FULLSCREEN_METHOD_FILL,
                                     0, NULL);
   } else {
     wl_shell_surface_set_toplevel(wlfe->shell_surface);
+  }
   }
 
   return 1;
