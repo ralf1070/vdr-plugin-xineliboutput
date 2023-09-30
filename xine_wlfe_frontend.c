@@ -824,6 +824,7 @@ static int wlfe_display_open(frontend_t *this_gen,
     return 0;
   }
 
+  if (wlfe->shell) {
   wlfe->shell_surface = wl_shell_get_shell_surface(wlfe->shell, wlfe->surface);
   if (!wlfe->shell_surface) {
     LOGERR("Can't create shell surface");
@@ -835,6 +836,10 @@ static int wlfe_display_open(frontend_t *this_gen,
   wl_surface_set_opaque_region(wlfe->surface, NULL);
   wl_shell_surface_set_toplevel(wlfe->shell_surface);
   wl_shell_surface_set_title(wlfe->shell_surface, "VDR");
+  } else {
+    LOGERR("Can't create Wayland shell");
+    return 0;
+  }
 
   /* Window size comes from attached buffer. This is set by EGL deep inside xine. */
   /* -> go to fullscreen later ... to get the initial window size right. */
