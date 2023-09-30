@@ -392,7 +392,7 @@ typedef struct vdr_input_plugin_s {
   unsigned            guard_frame;
   uint64_t            curpos;        /* current position (demux side) */
   unsigned            curframe;
-  unsigned            reserved_buffers;
+  xl_atomic_int       reserved_buffers;
 
   /* media player */
   slave_stream_t      slave;          /* slave stream (media player) data */
@@ -412,6 +412,11 @@ typedef struct vdr_input_plugin_s {
   int     orig_vo_aspect_ratio;
 
 } vdr_input_plugin_t;
+
+static int _reserved_buffers(vdr_input_plugin_t *this)
+{
+  return _xl_atomic_load(&this->reserved_buffers);
+}
 
 
 /***************************** UDP DATA *********************************/
@@ -654,16 +659,16 @@ static void vdr_adjust_realtime_speed(vdr_input_plugin_t *this)
    * Grab current buffer usage
    */
 
-  unsigned num_used, num_free, fill_level;
+  unsigned num_used, num_free, fill_level, reserved_buffers;
 
   /* amount of free buffers */
 
   num_free = this->buffer_pool->num_free(this->buffer_pool);
-
-  if (num_free < this->reserved_buffers)
+  reserved_buffers = _reserved_buffers(this);
+  if (num_free < reserved_buffers)
     num_free = 0;
   else
-    num_free -= this->reserved_buffers;
+    num_free -= reserved_buffers;
 
   /* amount of used buffers */
 
@@ -1531,7 +1536,7 @@ static buf_element_t *get_buf_element(vdr_input_plugin_t *this, int size)
     if (this->buffer_pool->buffer_pool_num_free < 20)
       return NULL;
   } else {
-    if (this->buffer_pool->buffer_pool_num_free < (int)this->reserved_buffers)
+    if (this->buffer_pool->buffer_pool_num_free < _reserved_buffers(this))
       return NULL;
   }
 
@@ -1640,7 +1645,7 @@ static void set_buffer_limits(vdr_input_plugin_t *this)
   CHECK_LOCKED(this->lock);
 
   int capacity = this->buffer_pool->buffer_pool_capacity;
-  int max_buffers;
+  int max_buffers, reserved_buffers;
 
   if (this->no_video) {
 
@@ -1660,17 +1665,18 @@ static void set_buffer_limits(vdr_input_plugin_t *this)
     max_buffers -= 10;
   }
 
-  this->reserved_buffers = capacity - max_buffers;
+  reserved_buffers = capacity - max_buffers;
 
   /* sanity checks */
   if (capacity < max_buffers) {
     LOGMSG("set_buffer_limits(): internal error: max=%d, capacity=%d", max_buffers, capacity);
-    this->reserved_buffers = 10;
+    reserved_buffers = 10;
   }
-  if (this->reserved_buffers < 2) {
-    LOGMSG("set_buffer_limits(): internal error: reserved=%d", this->reserved_buffers);
-    this->reserved_buffers = 2;
+  if (reserved_buffers < 2) {
+    LOGMSG("set_buffer_limits(): internal error: reserved=%d", reserved_buffers);
+    reserved_buffers = 2;
   }
+  _xl_atomic_store(&this->reserved_buffers, reserved_buffers);
 }
 
 /***************************** INTERNAL **********************************/
@@ -2918,7 +2924,7 @@ static int vdr_plugin_poll(vdr_input_plugin_t *this, int timeout_ms)
 {
   struct timespec abstime;
   fifo_buffer_t  *fifo          = this->buffer_pool;
-  int             reserved_bufs = this->reserved_buffers;
+  int             reserved_bufs = _reserved_buffers(this);
   int             result        = 0;
 
   /* Caller must have locked this->vdr_entry_lock ! */
@@ -4151,7 +4157,7 @@ static buf_element_t *vdr_plugin_read_block_tcp(vdr_input_plugin_t *this)
       if (!read_buffer) {
         /* do not drop any data here ; dropping is done only at server side. */
         if (!this->is_paused && !warnings) {
-          LOGDBG("TCP: fifo buffer full (reserved_buffers %d)", this->reserved_buffers);
+          LOGDBG("TCP: fifo buffer full (reserved_buffers %d)", _reserved_buffers(this));
           LOGDBG("block-buffer: used %d", this->block_buffer->size(this->block_buffer));
           _log_fifo("audio-fifo", this->stream->audio_fifo);
           _log_fifo("video-fifo", this->stream->video_fifo);
@@ -5232,6 +5238,8 @@ static void vdr_plugin_dispose (input_plugin_t *this_gen)
 
   restore_video_properties(this);
 
+  _xl_atomic_destroy(&this->reserved_buffers);
+
   free (this);
   LOGDBG("dispose done.");
 
@@ -5278,7 +5286,8 @@ static int vdr_plugin_open(input_plugin_t *this_gen)
 
   this->buffer_pool = this->stream->video_fifo;
 
-  this->reserved_buffers = this->buffer_pool->buffer_pool_capacity - RADIO_MAX_BUFFERS;
+  _xl_atomic_init(&this->reserved_buffers,
+                  this->buffer_pool->buffer_pool_capacity - RADIO_MAX_BUFFERS);
 
   /* enable resample method */
   xine->config->update_num(xine->config, "audio.synchronization.av_sync_method", 1);
