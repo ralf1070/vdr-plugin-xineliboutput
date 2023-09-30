@@ -825,17 +825,18 @@ static int wlfe_display_open(frontend_t *this_gen,
   }
 
   if (wlfe->shell) {
-  wlfe->shell_surface = wl_shell_get_shell_surface(wlfe->shell, wlfe->surface);
-  if (!wlfe->shell_surface) {
-    LOGERR("Can't create shell surface");
-    exit(1);
-  }
-  wl_shell_surface_add_listener(wlfe->shell_surface,
-                                &shell_surface_listener, wlfe);
+    wlfe->shell_surface = wl_shell_get_shell_surface(wlfe->shell, wlfe->surface);
+    if (!wlfe->shell_surface) {
+      LOGERR("Can't create shell surface");
+      exit(1);
+    }
+    wl_shell_surface_add_listener(wlfe->shell_surface,
+                                  &shell_surface_listener, wlfe);
 
-  wl_surface_set_opaque_region(wlfe->surface, NULL);
-  wl_shell_surface_set_toplevel(wlfe->shell_surface);
-  wl_shell_surface_set_title(wlfe->shell_surface, "VDR");
+    wl_surface_set_opaque_region(wlfe->surface, NULL);
+    wl_shell_surface_set_toplevel(wlfe->shell_surface);
+    wl_shell_surface_set_title(wlfe->shell_surface, "VDR");
+
   } else {
     LOGERR("Can't create Wayland shell");
     return 0;
@@ -883,13 +884,13 @@ static int wlfe_display_config(frontend_t *this_gen,
   wlfe->fullscreen    = fullscreen >= 0 ? fullscreen : wlfe->fullscreen;
 
   if (wlfe->shell_surface) {
-  if (wlfe->fullscreen) {
-    wl_shell_surface_set_fullscreen(wlfe->shell_surface,
-                                    WL_SHELL_SURFACE_FULLSCREEN_METHOD_FILL,
-                                    0, NULL);
-  } else {
-    wl_shell_surface_set_toplevel(wlfe->shell_surface);
-  }
+    if (wlfe->fullscreen) {
+      wl_shell_surface_set_fullscreen(wlfe->shell_surface,
+                                      WL_SHELL_SURFACE_FULLSCREEN_METHOD_FILL,
+                                      0, NULL);
+    } else {
+      wl_shell_surface_set_toplevel(wlfe->shell_surface);
+    }
   }
 
   return 1;
