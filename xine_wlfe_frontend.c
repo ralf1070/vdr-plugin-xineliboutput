@@ -8,8 +8,11 @@
  *
  */
 
+#include "features.h"
+
 #include <inttypes.h>
 #include <poll.h>
+#include <pthread.h>
 
 #include <wayland-client.h>
 #include <wayland-cursor.h>
@@ -705,8 +708,10 @@ handle_configure(void *data, struct wl_shell_surface *shell_surface,
   wl_surface_commit(wlfe->surface);
 
   /* Output resolution for xine-lib video */
+  pthread_mutex_lock(&wlfe->x.geom_mutex);
   wlfe->x.width  = width * wlfe->factor;
   wlfe->x.height = height * wlfe->factor;
+  pthread_mutex_unlock(&wlfe->x.geom_mutex);
 
   /* Tell size to VDR (OSD size) */
   char str[64];
@@ -760,10 +765,12 @@ static int wlfe_display_open(frontend_t *this_gen,
   LOGDBG("wlfe_display_open(width=%d, height=%d, fullscreen=%d, display=%s)",
          width, height, fullscreen, video_port);
 
+  pthread_mutex_lock(&wlfe->x.geom_mutex);
   wlfe->x.xpos          = xpos;
   wlfe->x.ypos          = ypos;
   wlfe->x.width         = width;
   wlfe->x.height        = height;
+  pthread_mutex_unlock(&wlfe->x.geom_mutex);
   wlfe->x.aspect        = aspect;
   wlfe->x.scale_video   = scale_video;
   wlfe->x.overscan      = 0;
@@ -874,10 +881,12 @@ static int wlfe_display_config(frontend_t *this_gen,
   if (!wlfe)
     return 0;
 
+  pthread_mutex_lock(&wlfe->x.geom_mutex);
   wlfe->x.xpos        = xpos   >= 0 ? xpos   : wlfe->x.xpos;
   wlfe->x.ypos        = ypos   >= 0 ? ypos   : wlfe->x.ypos;
   wlfe->x.width       = width  >= 0 ? width  : wlfe->x.width;
   wlfe->x.height      = height >= 0 ? height : wlfe->x.height;
+  pthread_mutex_unlock(&wlfe->x.geom_mutex);
 
   wlfe->x.aspect      = aspect;
   wlfe->x.scale_video = scale_video >= 0 ? scale_video : wlfe->x.scale_video;

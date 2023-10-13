@@ -20,6 +20,7 @@
 #include <unistd.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+#include <pthread.h>
 
 #ifdef HAVE_LIBJPEG
 # ifdef boolean
@@ -364,6 +365,8 @@ static void fe_frame_output_cb (void *data,
   if (!this)
     return;
 
+  pthread_mutex_lock(&this->geom_mutex);
+
   *dest_width  = this->width;
   *dest_height = this->height;
   *dest_x = 0;
@@ -408,8 +411,10 @@ static void fe_frame_output_cb (void *data,
   }
 #endif
 
-  if(!this->stream)
+  if (!this->stream) {
+    pthread_mutex_unlock(&this->geom_mutex);
     return;
+  }
 
   _x_stream_info_set(this->stream, XINE_STREAM_INFO_VIDEO_RATIO, 
 		     (int)(10000.0*video_pixel_aspect * 
@@ -453,6 +458,8 @@ static void fe_frame_output_cb (void *data,
       }
     }
   }
+
+  pthread_mutex_unlock(&this->geom_mutex);
 }
 
 static void xine_event_cb (void *user_data, const xine_event_t *event) 
@@ -1403,6 +1410,9 @@ static void fe_free(frontend_t *this_gen)
   if (this_gen) {
     fe_t *this = (fe_t*)this_gen;
     this->fe.fe_display_close(this_gen);
+
+    pthread_mutex_destroy(&this->geom_mutex);
+
     free(this->configfile);
     free(this->shutdown_cmd);
     free(this);
@@ -2217,5 +2227,7 @@ void init_fe(fe_t *fe)
 
   fe->dest_pixel_aspect    = fe_dest_pixel_aspect;
   fe->frame_output_handler = fe_frame_output_cb;
+
+  pthread_mutex_init(&fe->geom_mutex, NULL);
 }
 

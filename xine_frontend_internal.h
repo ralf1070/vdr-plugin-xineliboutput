@@ -11,6 +11,8 @@
 #ifndef XINE_FRONTEND_INTERNAL_H
 #define XINE_FRONTEND_INTERNAL_H
 
+#include <sys/types.h>  // pthread_mutex_t
+
 #include <xine.h>
 #include <xine/input_plugin.h>
 #include <xine/video_out.h>
@@ -76,9 +78,6 @@ typedef struct fe_s {
   double      video_aspect;    /* aspect ratio of video frame */
   double      display_ratio;   /* aspect ratio of video window */
   uint8_t     terminate_key_pressed;
-  uint16_t    xpos, ypos;      /* position of video window */
-  uint16_t    width;           /* size of video window */
-  uint16_t    height;          /* */
   uint16_t    video_width;     /* size of video frame */
   uint16_t    video_height;    /* */
   int         pes_buffers;     /* max. number of PES packets in video fifo. -1 = do not change. */
@@ -88,6 +87,11 @@ typedef struct fe_s {
   uint8_t     scale_video : 1; /* enable/disable all video scaling */
   uint8_t     playback_finished : 1;
   uint8_t     slave_playback_finished : 1;
+
+  pthread_mutex_t geom_mutex;
+  uint16_t    xpos, ypos;      /* position of video window */
+  uint16_t    width;           /* size of video window */
+  uint16_t    height;          /* */
 
   char       *shutdown_cmd;
   int         shutdown_timeout;

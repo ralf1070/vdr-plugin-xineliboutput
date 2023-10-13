@@ -2058,10 +2058,12 @@ static void *opengl_draw_frame_thread(void *arg)
         win_width != this->x.width || win_height != this->x.height) {
 
       // Update sizes
+      pthread_mutex_lock(&this->x.geom_mutex);
       win_x = this->x.xpos;
       win_y = this->x.ypos;
       win_width = this->x.width;
       win_height = this->x.height;
+      pthread_mutex_unlock(&this->x.geom_mutex);
       force_redirect = 1;
 
       // Set the shape of the opengl window
@@ -2345,10 +2347,12 @@ static int sxfe_display_open(frontend_t *this_gen,
 #endif
   }
 
+  pthread_mutex_lock(&this->x.geom_mutex);
   this->x.xpos        = xpos;
   this->x.ypos        = ypos;
   this->x.width       = width;
   this->x.height      = height;
+  pthread_mutex_unlock(&this->x.geom_mutex);
   this->x.aspect      = aspect;
 /*this->x.cropping    = 0;*/
   this->x.overscan    = 0;
@@ -2523,11 +2527,13 @@ static int sxfe_display_config(frontend_t *this_gen,
     fullscreen = this->fullscreen ? 1 : 0;
 
   if(!fullscreen && (this->x.width != width || this->x.height != height)) {
+    pthread_mutex_lock(&this->x.geom_mutex);
     this->x.width      = width;
     this->x.height     = height;
+    pthread_mutex_unlock(&this->x.geom_mutex);
 
     XLockDisplay(this->display);
-    XResizeWindow(this->display, this->window[0], this->x.width, this->x.height);
+    XResizeWindow(this->display, this->window[0], width, height);
     XUnlockDisplay(this->display);
     if(!fullscreen && !this->fullscreen)
       xine_port_send_gui_data(this->x.video_port, XINE_GUI_SEND_DRAWABLE_CHANGED,
@@ -2565,8 +2571,10 @@ static int sxfe_display_config(frontend_t *this_gen,
     if(XTranslateCoordinates(this->display, this->window[this->fullscreen ? 1 : 0],
                              this->root_window,
                              0, 0, &tmp_x, &tmp_y, &tmp_win)) {
+      pthread_mutex_lock(&this->x.geom_mutex);
       this->x.xpos = tmp_x;
       this->x.ypos = tmp_y;
+      pthread_mutex_unlock(&this->x.geom_mutex);
     }
     XUnlockDisplay(this->display);
     xine_port_send_gui_data(this->x.video_port, XINE_GUI_SEND_DRAWABLE_CHANGED,
@@ -2595,6 +2603,7 @@ static void sxfe_toggle_fullscreen(fe_t *this_gen, int fullscreen)
   int force = this->fullscreen_state_forced;
   this->fullscreen_state_forced = 0;
 
+  pthread_mutex_lock(&this->x.geom_mutex);
   if(!this->fullscreen) {
     this->origwidth  = this->x.width;
     this->origheight = this->x.height;
@@ -2604,6 +2613,7 @@ static void sxfe_toggle_fullscreen(fe_t *this_gen, int fullscreen)
     this->x.xpos = this->origxpos;
     this->x.ypos = this->origypos;
   }
+  pthread_mutex_unlock(&this->x.geom_mutex);
 
   if (fullscreen < 0)
     fullscreen = !this->fullscreen;
@@ -2855,13 +2865,15 @@ static void XConfigureEvent_handler(sxfe_t *this, XConfigureEvent *cev)
 
       LOGDBG("Video window size changed from %dx%d to %dx%d", this->x.width, this->x.height, cev->width, cev->height);
 
+      pthread_mutex_lock(&this->x.geom_mutex);
       this->x.width  = cev->width;
       this->x.height = cev->height;
+      pthread_mutex_unlock(&this->x.geom_mutex);
 
       /* inform VDR about new size */
       char str[128];
-      int w = this->x.width;
-      int h = this->x.height;
+      int w = cev->width;
+      int h = cev->height;
 #ifdef HAVE_XRENDER
       // XXX quick fix for UHD displays. Should be fixed in overlay handling, not here.
       if (this->hud) {
@@ -2895,14 +2907,18 @@ static void XConfigureEvent_handler(sxfe_t *this, XConfigureEvent *cev)
       if(XTranslateCoordinates(this->display, cev->window,
                                this->root_window,
                                0, 0, &tmp_x, &tmp_y, &tmp_win)) {
+        pthread_mutex_lock(&this->x.geom_mutex);
         this->x.xpos = tmp_x;
         this->x.ypos = tmp_y;
+        pthread_mutex_unlock(&this->x.geom_mutex);
       }
       XUnlockDisplay(this->display);
     } else {
       /* update video window position */
+      pthread_mutex_lock(&this->x.geom_mutex);
       this->x.xpos = cev->x;
       this->x.ypos = cev->y;
+      pthread_mutex_unlock(&this->x.geom_mutex);
     }
   }
 }
@@ -2935,8 +2951,10 @@ static void XMotionEvent_handler(sxfe_t *this, XMotionEvent *mev)
                           this->root_window,
                           0, 0, &xpos, &ypos, &tmp_win);
 
+    pthread_mutex_lock(&this->x.geom_mutex);
     this->x.xpos = (xpos += mev->x_root - this->dragging_x);
     this->x.ypos = (ypos += mev->y_root - this->dragging_y);
+    pthread_mutex_unlock(&this->x.geom_mutex);
     this->dragging_x = mev->x_root;
     this->dragging_y = mev->y_root;
 

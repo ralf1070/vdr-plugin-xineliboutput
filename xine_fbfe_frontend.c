@@ -8,10 +8,13 @@
  *
  */
 
+#include "features.h"
+
 #include <inttypes.h>
 #include <sys/ioctl.h>
 #include <fcntl.h>
 #include <unistd.h>
+#include <pthread.h>
 
 #if defined(__linux__)
 # include <linux/kd.h>
@@ -58,12 +61,15 @@ static void fbfe_update_display_size(fe_t *this_gen)
 {
   fbfe_t *this = (fbfe_t*)this_gen;
   if(this->fullscreen && this->x.video_port) {
-    this->x.width  = this->x.video_port->get_property(this->x.video_port, 
-						      VO_PROP_WINDOW_WIDTH);
-    this->x.height = this->x.video_port->get_property(this->x.video_port, 
-						      VO_PROP_WINDOW_HEIGHT);
-    LOGDBG("Framebuffer size after initialization: %dx%d",
-	   this->x.width, this->x.height);
+    int w, h;
+    w = this->x.video_port->get_property(this->x.video_port, VO_PROP_WINDOW_WIDTH);
+    h = this->x.video_port->get_property(this->x.video_port,  VO_PROP_WINDOW_HEIGHT);
+    LOGDBG("Framebuffer size after initialization: %dx%d", w, h);
+
+    pthread_mutex_lock(&this->x.geom_mutex);
+    this->x.width = w;
+    this->x.height = h;
+    pthread_mutex_unlock(&this->x.geom_mutex);
   }
 }
 
@@ -140,10 +146,12 @@ static int fbfe_display_open(frontend_t *this_gen,
   LOGDBG("fbfe_display_open(width=%d, height=%d, fullscreen=%d, display=%s)",
 	 width, height, fullscreen, video_port);
 
+  pthread_mutex_lock(&this->x.geom_mutex);
   this->x.xpos          = xpos;
   this->x.ypos          = ypos;
   this->x.width         = width;
   this->x.height        = height;
+  pthread_mutex_unlock(&this->x.geom_mutex);
   this->x.aspect        = aspect;
 /*this->x.cropping      = 0;*/
   this->x.scale_video   = scale_video;
@@ -201,10 +209,13 @@ static int fbfe_display_config(frontend_t *this_gen,
   if(!this)
     return 0;
 
+  pthread_mutex_lock(&this->x.geom_mutex);
   this->x.xpos        = xpos   >= 0 ? xpos   : this->x.xpos;
   this->x.ypos        = ypos   >= 0 ? ypos   : this->x.ypos;
   this->x.width       = width  >= 0 ? width  : this->x.width;
   this->x.height      = height >= 0 ? height : this->x.height;
+  pthread_mutex_unlock(&this->x.geom_mutex);
+
   this->x.aspect      = aspect;
   this->x.scale_video = scale_video;
   this->fullscreen    = fullscreen;
