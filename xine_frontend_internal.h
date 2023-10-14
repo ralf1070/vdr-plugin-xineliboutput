@@ -21,6 +21,8 @@
 #include "xine_input_vdr.h"
 #include "xine/post.h"
 
+#include "tools/atomic.h"
+
 typedef struct fe_s {
   /* base class */
   frontend_t          fe;
@@ -77,7 +79,6 @@ typedef struct fe_s {
   /* frontend */
   double      video_aspect;    /* aspect ratio of video frame */
   double      display_ratio;   /* aspect ratio of video window */
-  uint8_t     terminate_key_pressed;
   uint16_t    video_width;     /* size of video frame */
   uint16_t    video_height;    /* */
   int         pes_buffers;     /* max. number of PES packets in video fifo. -1 = do not change. */
@@ -85,8 +86,10 @@ typedef struct fe_s {
 /*uint8_t     overscan;*/      /* overscan in % (crop video borders) */
 /*uint8_t     cropping : 1;*/
   uint8_t     scale_video : 1; /* enable/disable all video scaling */
-  uint8_t     playback_finished : 1;
   uint8_t     slave_playback_finished : 1;
+
+  xl_atomic_int playback_finished;
+  xl_atomic_int terminate_key_pressed;
 
   pthread_mutex_t geom_mutex;
   uint16_t    xpos, ypos;      /* position of video window */

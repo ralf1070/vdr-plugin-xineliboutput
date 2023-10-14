@@ -243,7 +243,7 @@ static int find_input_plugin(fe_t *this)
 {
   if(!this->input_plugin) {
     if(!this->stream || !this->stream->input_plugin ||
-       !this->stream->input_plugin->input_class || this->playback_finished) {
+       !this->stream->input_plugin->input_class || _xl_atomic_load(&this->playback_finished)) {
       LOGMSG("find_input_plugin: stream not initialized or playback finished !");
       usleep(100*1000);
       return 0;
@@ -472,7 +472,7 @@ static void xine_event_cb (void *user_data, const xine_event_t *event)
       LOGDBG("XINE_EVENT_UI_PLAYBACK_FINISHED");
       if(this) {
 	if(event->stream == this->stream)
-	  this->playback_finished = 1;
+          _xl_atomic_store(&this->playback_finished, 1);
       } else {
 	LOGMSG("xine_event_cb: NO USER DATA !");
       }
@@ -751,7 +751,7 @@ static int fe_xine_init(frontend_t *this_gen, const char *audio_driver,
       x_upd_str("video.device.fb_device", this->video_port_name);
   }
 
-  this->playback_finished = 0;
+  _xl_atomic_store(&this->playback_finished, 0);
 
   /* check X11 video driver type */
   if (this->xine_visual_type == XINE_VISUAL_TYPE_X11) {
@@ -947,8 +947,8 @@ static int fe_xine_open(frontend_t *this_gen, const char *mrl)
     return 0;
 
   this->input_plugin      = NULL;
-  this->playback_finished = 1;
-  this->terminate_key_pressed = 0;
+  _xl_atomic_store(&this->playback_finished, 1);
+  _xl_atomic_store(&this->terminate_key_pressed, 0);
 
   if (asprintf(&url, "%s#nocache", mrl ? : MRL_ID "://") < 0)
     return 0;
@@ -1283,6 +1283,7 @@ static void input_event_cb(frontend_t *this_gen, const char *keymap, const char 
 static int fe_xine_play(frontend_t *this_gen) 
 {
   fe_t *this = (fe_t*)this_gen;
+  int status;
 
   if(!this)
     return 0;
@@ -1290,7 +1291,8 @@ static int fe_xine_play(frontend_t *this_gen)
   fe_post_rewire(this);
 
   this->input_plugin      = NULL;
-  this->playback_finished = xine_play(this->stream, 0, 0) ? 0 : 1;
+  status = xine_play(this->stream, 0, 0) ? 0 : 1;
+  _xl_atomic_store(&this->playback_finished,  status);
 
   if(!find_input_plugin(this))
     return -1;
@@ -1299,14 +1301,14 @@ static int fe_xine_play(frontend_t *this_gen)
   this->input_plugin->f.fe_control = fe_control;
   this->input_plugin->f.fe_handle  = this_gen;
 
-  if(this->playback_finished)
+  if (_xl_atomic_load(&this->playback_finished))
     LOGMSG("Error playing " MRL_ID ":// !");
 
   char str[128];
   snprintf(str, sizeof(str), "INFO WINDOW %dx%d", this->width, this->height);
   this->fe.send_event(&this->fe, str);
 
-  return !this->playback_finished;
+  return !_xl_atomic_load(&this->playback_finished);
 }
 
 static int fe_xine_stop(frontend_t *this_gen) 
@@ -1317,7 +1319,7 @@ static int fe_xine_stop(frontend_t *this_gen)
     return 0;
 
   this->input_plugin      = NULL;
-  this->playback_finished = 1;
+  _xl_atomic_store(&this->playback_finished, 1);
 
   if (!this->stream)
     return 0;
@@ -1359,7 +1361,7 @@ static void fe_xine_exit(frontend_t *this_gen)
 
   if (this && this->xine) {
 
-    if(this->input_plugin || !this->playback_finished)
+    if(this->input_plugin || !_xl_atomic_load(&this->playback_finished))
       fe_xine_close(this_gen);
     fe_post_unload(this);
 
@@ -1425,9 +1427,9 @@ static int fe_is_finished(frontend_t *this_gen, int slave_stream)
 
   if (!this)
     return FE_XINE_ERROR;
-  if (this->terminate_key_pressed)
+  if (_xl_atomic_load(&this->terminate_key_pressed))
     return FE_XINE_EXIT;
-  if (this->playback_finished)
+  if (_xl_atomic_load(&this->playback_finished))
     return FE_XINE_ERROR;
 
   if (slave_stream) {
@@ -1550,7 +1552,7 @@ static int fe_send_event(frontend_t *this_gen, const char *data)
       this->toggle_fullscreen_cb(this, atoi(data+11) ? 1: 0);
 
   } else if (!strcmp(data, "QUIT")) {
-    this->terminate_key_pressed = 1;
+    _xl_atomic_store(&this->terminate_key_pressed, 1);
 
   } else if(!strcmp(data, "TOGGLE_DEINTERLACE")) {
     xine_set_param(this->stream, XINE_PARAM_VO_DEINTERLACE,
@@ -2227,6 +2229,9 @@ void init_fe(fe_t *fe)
 
   fe->dest_pixel_aspect    = fe_dest_pixel_aspect;
   fe->frame_output_handler = fe_frame_output_cb;
+
+  _xl_atomic_init(&fe->playback_finished, 0);
+  _xl_atomic_init(&fe->terminate_key_pressed, 0);
 
   pthread_mutex_init(&fe->geom_mutex, NULL);
 }
