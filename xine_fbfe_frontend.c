@@ -155,7 +155,7 @@ static int fbfe_display_open(frontend_t *this_gen,
   this->x.aspect        = aspect;
 /*this->x.cropping      = 0;*/
   this->x.scale_video   = scale_video;
-  this->x.overscan      = 0;
+/*this->x.overscan      = 0;*/
   this->x.display_ratio = 1.0;
   this->x.aspect_controller = aspect_controller ? strdup(aspect_controller) : NULL;
 

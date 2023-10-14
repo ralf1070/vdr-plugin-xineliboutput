@@ -1755,7 +1755,7 @@ static void *fe_control(frontend_t *this_gen, const char *cmd)
     if(1 == sscanf(cmd+9, "%d", &overscan)) {
       int crop_x = overscan * this->width  / 100 / 2;
       int crop_y = overscan * this->height / 100 / 2;
-      this->overscan = overscan;
+      /*this->overscan = overscan;*/
       xine_set_param(this->stream, XINE_PARAM_VO_CROP_LEFT,   crop_x);
       xine_set_param(this->stream, XINE_PARAM_VO_CROP_TOP,    crop_y);
       xine_set_param(this->stream, XINE_PARAM_VO_CROP_RIGHT,  crop_x);

@@ -2355,7 +2355,7 @@ static int sxfe_display_open(frontend_t *this_gen,
   pthread_mutex_unlock(&this->x.geom_mutex);
   this->x.aspect      = aspect;
 /*this->x.cropping    = 0;*/
-  this->x.overscan    = 0;
+/*this->x.overscan    = 0;*/
   this->x.scale_video = scale_video;
   this->x.aspect_controller = aspect_controller ? strdup(aspect_controller) : NULL;
 

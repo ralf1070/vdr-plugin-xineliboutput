@@ -773,7 +773,7 @@ static int wlfe_display_open(frontend_t *this_gen,
   pthread_mutex_unlock(&wlfe->x.geom_mutex);
   wlfe->x.aspect        = aspect;
   wlfe->x.scale_video   = scale_video;
-  wlfe->x.overscan      = 0;
+/*wlfe->x.overscan      = 0;*/
   wlfe->x.display_ratio = 1.0;
   wlfe->x.aspect_controller = aspect_controller ? strdup(aspect_controller) : NULL;
 
