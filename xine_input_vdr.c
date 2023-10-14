@@ -1527,9 +1527,15 @@ static void wait_fifos_empty(xine_stream_t *stream, int timeout_ms)
 static buf_element_t *get_buf_element(vdr_input_plugin_t *this, int size)
 {
   buf_element_t *buf = NULL;
+  int no_video, mpeg_ts;
+
+  pthread_mutex_lock(&this->lock);
+  no_video = this->no_video;
+  mpeg_ts = this->mpeg_ts;
+  pthread_mutex_unlock(&this->lock);
 
     /* limit max. buffered data */
-  if (this->no_video) {
+  if (no_video) {
     fifo_buffer_t *f = this->stream->audio_fifo;
     if (f->buffer_pool_num_free < f->buffer_pool_capacity - 2*RADIO_MAX_BUFFERS)
       return NULL;
@@ -1542,7 +1548,7 @@ static buf_element_t *get_buf_element(vdr_input_plugin_t *this, int size)
 
     /* get smallest possible buffer */
 
-    if (this->input_buffer && this->mpeg_ts &&
+    if (this->input_buffer && mpeg_ts &&
         NULL != (buf = this->input_buffer->buffer_pool_try_alloc(this->input_buffer))) {
       ASSERT(size < this->input_buffer->buffer_pool_buf_size, 0);
     } else if (size < this->buffer_pool->buffer_pool_buf_size) {
@@ -3008,10 +3014,13 @@ static int vdr_plugin_flush(vdr_input_plugin_t *this, int timeout_ms)
 	this->stream->video_out->get_property(this->stream->video_out, 
 					      VO_PROP_BUFS_IN_FIFO));
 
+  pthread_mutex_lock(&this->lock);
   if(this->live_mode /*&& this->fd_control < 0*/) {
     /* No flush in live mode */
+    pthread_mutex_unlock(&this->lock);
     return 1; 
   }
+  pthread_mutex_unlock(&this->lock);
 
   if (_x_lock_port_rewiring(this->class->xine, 100)) {
     result = MAX(0, pool->size(pool)) +
@@ -3335,8 +3344,11 @@ static int vdr_plugin_parse_control(vdr_input_plugin_if_t *this_if, const char *
     }
 
   } else if(!strncasecmp(cmd, "MASTER ", 7)) {
-    if(1 == sscanf(cmd+7, "%d", &tmp32))
+    if(1 == sscanf(cmd+7, "%d", &tmp32)) {
+      pthread_mutex_lock(&this->lock);
       this->fixed_scr = !!tmp32;
+      pthread_mutex_unlock(&this->lock);
+    }
     else
       err = CONTROL_PARAM_ERROR;
 
@@ -4023,6 +4035,7 @@ static int wait_stream_sync(vdr_input_plugin_t *this)
 {
   int counter = 100;
   int synced = 0;
+  uint64_t sync_index;
 
   mutex_lock_cancellable(&this->lock);
 
@@ -4047,12 +4060,13 @@ static int wait_stream_sync(vdr_input_plugin_t *this)
   }
 
   synced = this->discard_index == this->discard_index_ds;
+  sync_index = this->discard_index;
 
   mutex_unlock_cancellable(&this->lock);
 
   if (synced) {
     LOGVERBOSE("wait_stream_sync: streams synced at %"PRIu64"/%"PRIu64,
-               this->discard_index_ds, this->discard_index);
+               this->discard_index_ds, sync_index);
     return 0;
   }
 
@@ -4065,7 +4079,7 @@ static int wait_stream_sync(vdr_input_plugin_t *this)
   }
   else if (counter <= 0) {
     LOGMSG("wait_stream_sync: Timed out ! diff %"PRId64,
-           (int64_t)(this->discard_index - this->discard_index_ds));
+           (int64_t)(sync_index - this->discard_index_ds));
     errno = EAGAIN;
   }
 
@@ -4115,6 +4129,14 @@ static void _log_fifo(const char *name, fifo_buffer_t *fifo)
   LOGDBG("%s: max %d, used %d, free %d, in-flight %d", name, cap, used, free, cap - used - free);
 }
 
+static uint64_t _get_discard_index(vdr_input_plugin_t *this)
+{
+  uint64_t res;
+  pthread_mutex_lock(&this->lock);
+  res = this->discard_index;
+  pthread_mutex_unlock(&this->lock);
+  return res;
+}
 /*
  * vdr_plugin_read_block_tcp()
  *
@@ -4130,8 +4152,9 @@ static buf_element_t *vdr_plugin_read_block_tcp(vdr_input_plugin_t *this)
   int            todo        = sizeof(stream_tcp_header_t);
   int            warnings    = 0;
   int            result, n;
+  uint64_t       discard_index = _get_discard_index(this);
 
-  if (this->discard_index < this->discard_index_ds) {
+  if (discard_index < this->discard_index_ds) {
     if (!wait_stream_sync(this))
       errno = EAGAIN;
     return NULL;
@@ -4290,7 +4313,9 @@ static buf_element_t *read_socket_udp(vdr_input_plugin_t *this)
       LOGDBG("UDP Fifo buffer full !");
       if (this->scr && !udp->scr_jump_done) {
         this->scr->jump (this->scr, 40*90);
+        pthread_mutex_lock(&this->lock);
         LOGMSG("SCR jump: +40 ms (live=%d, tuning=%d)", this->live_mode, this->scr_tuning);
+        pthread_mutex_unlock(&this->lock);
         udp->scr_jump_done = 50;
       }
     }
@@ -4593,8 +4618,9 @@ static buf_element_t *vdr_plugin_read_block_udp(vdr_input_plugin_t *this)
   udp_data_t *udp = this->udp_data;
 
   while (_control_running(this)) {
+    uint64_t discard_index = _get_discard_index(this);
 
-    if (this->discard_index < this->discard_index_ds) {
+    if (discard_index < this->discard_index_ds) {
       if (!wait_stream_sync(this))
         errno = EAGAIN;
       return NULL;
@@ -5091,7 +5117,8 @@ static uint32_t vdr_plugin_get_blocksize (input_plugin_t *this_gen)
 static off_t vdr_plugin_get_current_pos (input_plugin_t *this_gen)
 {
   vdr_input_plugin_t *this = (vdr_input_plugin_t *) this_gen;
-  return this->discard_index > this->curpos ? this->discard_index : this->curpos;
+  uint64_t discard_index = _get_discard_index(this);
+  return discard_index > this->curpos ? discard_index : this->curpos;
 }
 
 static void vdr_plugin_dispose (input_plugin_t *this_gen) 
