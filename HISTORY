@@ -1,6 +1,17 @@
 VDR Plugin 'xineliboutput' Revision History
 -------------------------------------------
 
+2023-11-05: Version 2.3.0
+- Fix build with xine-lib < 1.2.5.
+- Fix resetting engine.buffers.video_num_buffers to 250 when it is not given in command line.
+- Add --threads command line option (ffmpeg thread count).
+- List all found VDR servers in xine-ui.
+- Improve stability and error resilence.
+- Rework initial buffering.
+- Fix missing window with WSL.
+- Use TCP connection by default (was UDP).
+- Build fixes with recent compilers.
+
 2020-01-22: Version 2.2.0
 - Fix build with xine-lib 1.2.10.
 - Fix leaks.
