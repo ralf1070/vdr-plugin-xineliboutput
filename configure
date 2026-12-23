@@ -501,6 +501,6 @@ echo "LIBS_JPEG   += $LIBS_JPEG">>$makefile
 echo "LIBS_AVUTIL += $LIBS_AVUTIL">>$makefile
 echo "LIBS_PTHREAD += $LIBS_PTHREAD">>$makefile
 echo "LIBS_VDR    += $LIBS_VDR">>$makefile
-echo "LIBS_X11    += $LIBS_X11">>$makefile
+echo "LIBS_X11    += $LIBS_X11 -lGL -lGLU">>$makefile
 echo "LIBS_WAYLAND+= $LIBS_WAYLAND">>$makefile
 echo "LIBS_CEC    += $LIBS_CEC">>$makefile
