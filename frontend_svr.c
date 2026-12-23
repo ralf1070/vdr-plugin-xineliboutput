@@ -515,6 +515,25 @@ void cXinelibServer::SetHeader(const uchar *Data, int Length, bool Reset)
   }
 }
 
+/*
+ * A copy of the cached PAT/PMT (free() it), or NULL if none.
+ */
+uchar *cXinelibServer::GetHeader(int &Length)
+{
+  LOCK_THREAD; // Lock control thread out
+
+  Length = 0;
+  if (!m_Header || !m_HeaderLength)
+    return NULL;
+
+  uchar *Copy = (uchar*)malloc(m_HeaderLength);
+  if (Copy) {
+    memcpy(Copy, m_Header, m_HeaderLength);
+    Length = m_HeaderLength;
+  }
+  return Copy;
+}
+
 int cXinelibServer::Play(const uchar *data, int len, eStreamId StreamId)
 {
   int TcpClients = 0, UdpClients = 0, RtpClients = 0;

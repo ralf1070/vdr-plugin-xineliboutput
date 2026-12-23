@@ -652,10 +652,31 @@ void cXinelibDevice::SetTvMode(int ChannelNumber)
   m_SkipAudio  = false;
   m_AudioCount = 0;
 
+  /* Since vdr 2.8.4, cDevice::SetChannel() attaches the transfer player
+   * before it reports the switch. The player sends the new channel's
+   * PAT/PMT only once, when it is attached, so they are already here -
+   * and Clear() drops them. Without them clients can not demux live TV
+   * ("no signal"). Keep them and play them again after Clear().
+   * With older vdr versions the cache is empty here (StopOutput() at the
+   * start of the switch cleared it), and nothing is replayed. */
+  int HeaderLength = 0;
+  uchar *Header = m_server ? m_server->GetHeader(HeaderLength) : NULL;
+
   Clear();
   ForEach(m_clients, &cXinelibThread::SetNoVideo, m_RadioStream);
   ForEach(m_clients, &cXinelibThread::SetLiveMode, true);
   ForEach(m_clients, &cXinelibThread::ResumeOutput);
+
+  if (Header) {
+    for (int i = 0; i + TS_SIZE <= HeaderLength; i += TS_SIZE) {
+      m_server->SetHeader(Header + i, TS_SIZE, i == 0);
+      if (PlayTsAny(Header + i, TS_SIZE) != TS_SIZE)
+        LOGMSG("SetTvMode: lost PAT/PMT fragment !");
+    }
+    TsBufferFlush();
+    LOGDBG("SetTvMode: replayed %d bytes of PAT/PMT", HeaderLength);
+    free(Header);
+  }
 }
 
 void cXinelibDevice::SetReplayMode(void)

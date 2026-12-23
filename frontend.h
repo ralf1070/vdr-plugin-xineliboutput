@@ -84,6 +84,7 @@ class cXinelibThread : public cThread, public cListObject
     virtual int64_t GetSTC(void) { return -1; }
     virtual void    SetHDMode(bool On) { (void)Xine_Control("HDMODE", m_bHDMode = On); };
     virtual void    SetHeader(const uchar *data, int length, bool reset = false) {};
+    virtual uchar  *GetHeader(int &length) { length = 0; return NULL; };
 
     // Stream type conversions
     int     Play_Mpeg1_PES(const uchar *data, int len);
