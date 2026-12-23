@@ -151,6 +151,7 @@ protected:
     size_t   m_HeaderSize;   // bytes allocated
   public:
     void SetHeader(const uchar *Data, int Length, bool Reset = false);
+    uchar *GetHeader(int &Length);
 };
 
 #endif // __XINELIB_FRONTEND_SVR_H
